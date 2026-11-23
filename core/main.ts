@@ -226,6 +226,15 @@ let resolver: ResolverDriver | null = null;
 let desktopProxy: DesktopStreamProxy | null = null;
 let downloads: DownloadService | null = null;
 
+/** The computer player's last state, for phones (shared/player-remote.ts). */
+let playerNow: PlayerState = { active: false };
+/** The page went away without saying so (reload, crash, window closed). */
+function playerGone(): void {
+  if (!playerNow.active) return;
+  playerNow = { active: false, at: Date.now() };
+  emitEvent('player:state', playerNow);
+}
+
 /** "<Title>: Episode N downloaded", batched over a few seconds (notifications on). */
 const autoDone: Array<{ title: string; number: number; media: string }> = [];
 let autoDoneTimer: ReturnType<typeof setTimeout> | null = null;
@@ -383,6 +392,13 @@ function createWindow(): void {
       sandbox: false
     }
   });
+  // a player that disappears with its page must not stay "playing" for phones
+  win.webContents.on('did-start-navigation', (e, _url, inPlace, isMainFrame) => {
+    const d = e as unknown as { isMainFrame?: boolean; isSameDocument?: boolean };
+    if ((d.isMainFrame ?? isMainFrame) && !(d.isSameDocument ?? inPlace)) playerGone();
+  });
+  win.webContents.on('render-process-gone', () => playerGone());
+  win.on('closed', () => playerGone());
   if (saved?.maximized && !TEST_RUN) win.maximize();
   if (TEST_RUN) win.showInactive();
   win.setMenuBarVisibility(false);
@@ -922,7 +938,6 @@ function startApp(): void {
   // app updates from the GitHub Releases (core/updater.ts)
   initUpdater({ logger: appLog, onStatus: (st) => emitEvent('update:status', st, { desktopOnly: true }) });
   // the phone remote for the computer's player (shared/player-remote.ts)
-  let playerNow: PlayerState = { active: false };
   const controlAllowed = (e: unknown): boolean => !(e as { remote?: boolean })?.remote || loadSettings(dataDirPath).remoteControlPlayback !== false;
   ipcMain.handle('player:state', (e, raw: unknown) => {
     if ((e as { remote?: boolean })?.remote) return;

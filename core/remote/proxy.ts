@@ -653,10 +653,14 @@ export function rewriteStreamForRemote(
   // (cookie jar + captured Referer/Origin/UA) while that partition is still
   // alive; otherwise the plain fetcher with the captured headers.
   const partition = r.resolved === true ? proxy.sessionPartition(r.url) : null;
+  // a download on the computer is already a /local/ address on this server
+  const isLocal = (u: string): boolean => u.startsWith('/local/') || u.startsWith('sakugalocal:');
   const doIssue = (u: string): string =>
-    partition !== null
-      ? proxy.issueSession(u, headers, partition)
-      : proxy.issue(u, headers);
+    isLocal(u)
+      ? u
+      : partition !== null
+        ? proxy.issueSession(u, headers, partition)
+        : proxy.issue(u, headers);
   const out: Record<string, unknown> = { ...r, url: doIssue(r.url) };
   if (Array.isArray(r.subtitles)) {
     out.subtitles = (r.subtitles as Array<Record<string, unknown>>).map(

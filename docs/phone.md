@@ -80,7 +80,7 @@ Over HTTPS, the phone's **Downloads** page shows **On this phone**:
   the computer and copies it to the phone when it is ready.
 - Saving runs only while the app is open; mobile browsers suspend it in the background.
 - **Keep on this phone** in the download menu keeps the next 1-5 unwatched episodes of a
-  title on the phone and removes watched copies after a set time (right away, 1 day or
+  title on the phone and removes watched copies after a set time (soon after watching, 1 day or
   7 days). Episodes the computer does not have yet are downloaded there first.
 - **Keep my downloads** asks the browser to make the storage persistent. iOS may still clear
   website storage under severe storage pressure.

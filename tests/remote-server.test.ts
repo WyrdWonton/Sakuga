@@ -91,7 +91,7 @@ const ok = (x: { status: number; body: string } | Error): asserts x is { status:
   assert.ok(!(x instanceof Error), x instanceof Error ? (x as Error).message : 'ok');
 };
 
-test('1b: static UI with security headers and SPA fallback', async () => {
+test('static UI with security headers and SPA fallback', async () => {
   const dir = tmpRenderer();
   const srv = new RemoteServer(makeDeps(dir));
   await srv.start(0);
@@ -130,7 +130,7 @@ test('1b: static UI with security headers and SPA fallback', async () => {
   fs.rmSync(dir, { recursive: true, force: true });
 });
 
-test('1b: path traversal is impossible', async () => {
+test('path traversal is impossible', async () => {
   const dir = tmpRenderer();
   const secret = path.join(path.dirname(dir), 'secret-1b.txt');
   fs.writeFileSync(secret, 'TOP SECRET');
@@ -159,7 +159,7 @@ test('1b: path traversal is impossible', async () => {
   fs.rmSync(secret, { force: true });
 });
 
-test('1b: DNS-rebinding Host check', async () => {
+test('DNS-rebinding Host check', async () => {
   const dir = tmpRenderer();
   const srv = new RemoteServer(makeDeps(dir, { machineHost: 'machine' }));
   await srv.start(0);
@@ -182,7 +182,7 @@ test('1b: DNS-rebinding Host check', async () => {
   fs.rmSync(dir, { recursive: true, force: true });
 });
 
-test('1b: per-IP rate limit and oversized body', async () => {
+test('per-IP rate limit and oversized body', async () => {
   const dir = tmpRenderer();
   const srv = new RemoteServer(
     makeDeps(dir, { rateLimit: { max: 3, windowMs: 5000 } })
@@ -207,7 +207,7 @@ test('1b: per-IP rate limit and oversized body', async () => {
   fs.rmSync(dir, { recursive: true, force: true });
 });
 
-test('1b: busy port reports a clear error, stop closes connections', async () => {
+test('busy port reports a clear error, stop closes connections', async () => {
   const dir = tmpRenderer();
   const a = new RemoteServer(makeDeps(dir));
   await a.start(0);
@@ -234,7 +234,7 @@ test('1b: busy port reports a clear error, stop closes connections', async () =>
   fs.rmSync(dir, { recursive: true, force: true });
 });
 
-test('1b: protected API routes are 501 until steps 1c/1d wire them', async () => {
+test('protected API routes are 501 until steps 1c/1d wire them', async () => {
   const dir = tmpRenderer();
   const srv = new RemoteServer(makeDeps(dir));
   await srv.start(0);
@@ -251,7 +251,7 @@ test('1b: protected API routes are 501 until steps 1c/1d wire them', async () =>
   fs.rmSync(dir, { recursive: true, force: true });
 });
 
-test('1b: range checks (modes, IPv4-mapped IPv6, tailscale, lan)', () => {
+test('range checks (modes, IPv4-mapped IPv6, tailscale, lan)', () => {
   // local: loopback only
   assert.ok(isAllowedRemoteAddress('127.0.0.1', 'local'));
   assert.ok(isAllowedRemoteAddress('::1', 'local'));
@@ -282,7 +282,7 @@ test('1b: range checks (modes, IPv4-mapped IPv6, tailscale, lan)', () => {
   assert.equal(parseIpv6('nope'), null);
 });
 
-test('1b: hostAllowed accepts exactly the documented names', () => {
+test('hostAllowed accepts exactly the documented names', () => {
   const extra = ['my.home.lan'];
   assert.ok(hostAllowed('192.168.1.10:47800', extra, 'myhost'));
   assert.ok(hostAllowed('[::1]:47800', extra, 'myhost'));
@@ -297,7 +297,7 @@ test('1b: hostAllowed accepts exactly the documented names', () => {
   assert.ok(!hostAllowed('myhost.local.evil', extra, 'myhost'));
 });
 
-test('1b: settings sanitizers', () => {
+test('settings sanitizers', () => {
   assert.equal(clampRemotePort(undefined), 47800);
   assert.equal(clampRemotePort(0), 1);
   assert.equal(clampRemotePort(999999), 65535);

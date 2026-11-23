@@ -37,6 +37,8 @@ export interface ExtensionInfo {
   sha256?: string;
   /** The URL the user entered when the extension was installed. */
   sourceUrl?: string;
+  /** installed from an extension repository (updates come from there) */
+  fromRepo?: boolean;
   /** Present when the extension failed to load (bad code, missing methods). */
   loadError?: string;
   /** what the extension says it offers (metadata.audio /.player). */

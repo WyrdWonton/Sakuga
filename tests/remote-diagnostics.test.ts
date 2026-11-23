@@ -260,7 +260,7 @@ test('server records rejected requests and diagnostics masks them (3c)', async (
 // unmasked client address.
 // ---------------------------------------------------------------------------
 
-test('5a: the self-test summary passes through the collector, capped and masked', () => {
+test('the self-test summary passes through the collector, capped and masked', () => {
   const selftest = {
     at: 1700000000000,
     server: { running: true, port: 47800, mode: 'tailscale', error: null, connections: 1 },

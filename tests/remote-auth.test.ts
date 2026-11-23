@@ -88,7 +88,7 @@ function fakeReq(
   } as never;
 }
 
-test('1c: pairing is single use, expires after 5 minutes', () => {
+test('pairing is single use, expires after 5 minutes', () => {
   const { svc, clock } = makeSvc();
   const p = svc.createPairing();
   assert.match(p.code, /^\d{6}$/, 'code is 6 digits');
@@ -115,7 +115,7 @@ test('1c: pairing is single use, expires after 5 minutes', () => {
   db.closeDb();
 });
 
-test('1c: per-IP brute-force lockout, other IPs unaffected', () => {
+test('per-IP brute-force lockout, other IPs unaffected', () => {
   const { svc } = makeSvc();
   const p = svc.createPairing();
   const ip = '10.1.1.1';
@@ -129,7 +129,7 @@ test('1c: per-IP brute-force lockout, other IPs unaffected', () => {
   db.closeDb();
 });
 
-test('1c: 10 total failures invalidate the active pairing', () => {
+test('10 total failures invalidate the active pairing', () => {
   const { svc } = makeSvc();
   const p = svc.createPairing();
   for (let i = 0; i < 5; i++) pairErr(svc.tryPair({ value: '000000', ip: '10.2.0.1' }), 401);
@@ -139,7 +139,7 @@ test('1c: 10 total failures invalidate the active pairing', () => {
   db.closeDb();
 });
 
-test('1c: tokens stored as SHA-256 only; checkToken touches last_seen', () => {
+test('tokens stored as SHA-256 only; checkToken touches last_seen', () => {
   const { svc, clock } = makeSvc();
   const p = svc.createPairing();
   const { token } = pairOk(
@@ -177,7 +177,7 @@ test('1c: tokens stored as SHA-256 only; checkToken touches last_seen', () => {
   db.closeDb();
 });
 
-test('1c: device cap, revoke one frees a slot, revocation is immediate', () => {
+test('device cap, revoke one frees a slot, revocation is immediate', () => {
   const { svc, clock } = makeSvc();
   for (let i = 0; i < MAX_DEVICES; i++) {
     insertRemoteDevice({
@@ -220,7 +220,7 @@ test('1c: device cap, revoke one frees a slot, revocation is immediate', () => {
   db.closeDb();
 });
 
-test('1c: handlePair HTTP flow, cookie flags, Secure only over HTTPS', async () => {
+test('handlePair HTTP flow, cookie flags, Secure only over HTTPS', async () => {
   const { svc } = makeSvc();
   const p = svc.createPairing();
 
@@ -275,7 +275,7 @@ test('1c: handlePair HTTP flow, cookie flags, Secure only over HTTPS', async () 
   db.closeDb();
 });
 
-test('1c: verify() accepts Bearer and cookie, rejects missing/garbage', async () => {
+test('verify() accepts Bearer and cookie, rejects missing/garbage', async () => {
   const { svc } = makeSvc();
   const p = svc.createPairing();
   const { token, device } = pairOk(
@@ -302,7 +302,7 @@ test('1c: verify() accepts Bearer and cookie, rejects missing/garbage', async ()
   db.closeDb();
 });
 
-test('1c: helpers — constant-time compare, labels, secure detection', () => {
+test('helpers — constant-time compare, labels, secure detection', () => {
   assert.equal(constantTimeEqual('abc', 'abc'), true);
   assert.equal(constantTimeEqual('abc', 'abd'), false);
   assert.equal(constantTimeEqual('abc', 'ab'), false);

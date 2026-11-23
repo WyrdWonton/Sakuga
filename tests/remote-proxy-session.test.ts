@@ -131,7 +131,7 @@ const MEDIA_HOST_HEADERS = {
   'User-Agent': 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X)'
 };
 
-test('3b: resolved streams ride the resolver session; non-resolved stay plain', async () => {
+test('resolved streams ride the resolver session; non-resolved stay plain', async () => {
   const playlist = [
     '#EXTM3U',
     '#EXT-X-TARGETDURATION:6',
@@ -223,7 +223,7 @@ test('3b: resolved streams ride the resolver session; non-resolved stay plain', 
   }
 });
 
-test('3b: every HLS URI form is rewritten and served through the session', async () => {
+test('every HLS URI form is rewritten and served through the session', async () => {
   const master = [
     '#EXTM3U',
     '#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID="subs",NAME="English",DEFAULT=YES,AUTOSELECT=YES,URI="subs/en.vtt"',
@@ -386,7 +386,7 @@ test('3b: every HLS URI form is rewritten and served through the session', async
   }
 });
 
-test('3b: the session arm keeps Range/custom headers, never raw Referer/Origin/UA', async () => {
+test('the session arm keeps Range/custom headers, never raw Referer/Origin/UA', async () => {
   const seg = 'https://media.example/streams/seg0.ts';
   const ses = makeFakeSessionFetch((_p, u) =>
     u === seg
@@ -432,7 +432,7 @@ test('3b: the session arm keeps Range/custom headers, never raw Referer/Origin/U
   }
 });
 
-test('3b: SSRF rules still apply to via-session entries', async () => {
+test('SSRF rules still apply to via-session entries', async () => {
   const ses = makeFakeSessionFetch((_p, u) =>
     u === 'http://ok.example/a'
       ? { status: 302, headers: { location: 'http://192.168.1.5/secret' }, body: Buffer.alloc(0) }
@@ -479,7 +479,7 @@ test('3b: SSRF rules still apply to via-session entries', async () => {
   );
 });
 
-test('3b: a dead session (cleared cookie jar) fails cleanly and the proxy stays up', async () => {
+test('a dead session (cleared cookie jar) fails cleanly and the proxy stays up', async () => {
   // Arm 1: the session itself rejects (partition gone / fetch failure).
   let failures = 0;
   const plainUrl = 'http://plain.example/s.m3u8';
@@ -545,7 +545,7 @@ test('3b: a dead session (cleared cookie jar) fails cleanly and the proxy stays 
   }
 });
 
-test('3b: tampered signatures are rejected on via-session entries', async () => {
+test('tampered signatures are rejected on via-session entries', async () => {
   const seg = 'https://media.example/streams/seg0.ts';
   const ses = makeFakeSessionFetch((_p) => ({
     status: 200,

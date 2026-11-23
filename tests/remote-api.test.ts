@@ -184,7 +184,7 @@ async function stop(env: ApiEnv): Promise<void> {
   db.closeDb();
 }
 
-test('1d: protected routes require auth; /api/hello is public', async () => {
+test('protected routes require auth; /api/hello is public', async () => {
   const env = await startApi();
   try {
     const invokeNoAuth = await req(env.port, 'POST', '/api/invoke', {
@@ -212,7 +212,7 @@ test('1d: protected routes require auth; /api/hello is public', async () => {
   }
 });
 
-test('1d: invoke runs allowed handlers with a synthetic remote event', async () => {
+test('invoke runs allowed handlers with a synthetic remote event', async () => {
   const env = await startApi();
   try {
     const res = await req(env.port, 'POST', '/api/invoke', {
@@ -240,7 +240,7 @@ test('1d: invoke runs allowed handlers with a synthetic remote event', async () 
   }
 });
 
-test('1d: denied, unknown, prefix-denied and unregistered channels share the generic error', async () => {
+test('denied, unknown, prefix-denied and unregistered channels share the generic error', async () => {
   const env = await startApi();
   try {
     const denied = await req(env.port, 'POST', '/api/invoke', {
@@ -285,7 +285,7 @@ test('1d: denied, unknown, prefix-denied and unregistered channels share the gen
   }
 });
 
-test('1d: handler failures and malformed bodies produce generic errors, never stacks', async () => {
+test('handler failures and malformed bodies produce generic errors, never stacks', async () => {
   const env = await startApi();
   try {
     env.handlers.set('bookshelves:list', () => {
@@ -322,7 +322,7 @@ test('1d: handler failures and malformed bodies produce generic errors, never st
   }
 });
 
-test('1d: oversized invoke body refused; upload channel passes the 2 MB allow cap', async () => {
+test('oversized invoke body refused; upload channel passes the 2 MB allow cap', async () => {
   const env = await startApi();
   try {
     const big = await req(env.port, 'POST', '/api/invoke', {
@@ -368,7 +368,7 @@ test('1d: oversized invoke body refused; upload channel passes the 2 MB allow ca
   }
 });
 
-test('1d: download channels pass { filename, mime, content } through invoke', async () => {
+test('download channels pass { filename, mime, content } through invoke', async () => {
   const env = await startApi();
   try {
     const res = await req(env.port, 'POST', '/api/invoke', {
@@ -386,7 +386,7 @@ test('1d: download channels pass { filename, mime, content } through invoke', as
   }
 });
 
-test('1d: SSE delivers emitEvent, skips desktopOnly, ignores Last-Event-ID, cleans up', async () => {
+test('SSE delivers emitEvent, skips desktopOnly, ignores Last-Event-ID, cleans up', async () => {
   const env = await startApi();
   try {
     const sse = await openSSE(env.port, env.token);
@@ -426,7 +426,7 @@ test('1d: SSE delivers emitEvent, skips desktopOnly, ignores Last-Event-ID, clea
   }
 });
 
-test('1d: per-device SSE stream cap', async () => {
+test('per-device SSE stream cap', async () => {
   const env = await startApi({ maxStreamsPerDevice: 2 });
   try {
     const a = await openSSE(env.port, env.token);
@@ -444,7 +444,7 @@ test('1d: per-device SSE stream cap', async () => {
   }
 });
 
-test('1d: capabilities shape for the remote UI', async () => {
+test('capabilities shape for the remote UI', async () => {
   const env = await startApi();
   try {
     const res = await req(env.port, 'GET', '/api/capabilities', {

@@ -56,6 +56,15 @@ export interface RemoteApiDeps {
  * a download's address on the computer (sakugalocal://media/<id>) is
  * /local/<id> for a phone, in any answer (streams, pages, covers, lists).
  */
+/**
+ * An invoke answer as a phone receives it. Downloads first: their /local/
+ * address is served by this server, never by the stream proxy (which only
+ * fetches web addresses); then web streams become signed proxy addresses.
+ */
+export function answerForRemote(channel: string, result: { ok: boolean; result?: unknown }, proxy: StreamProxy): { ok: boolean; result?: unknown } {
+  return rewriteStreamForRemote(channel, rewriteLocalForRemote(result) as { ok: boolean; result?: unknown }, proxy);
+}
+
 export function rewriteLocalForRemote(v: unknown, depth = 0): unknown {
   if (typeof v === 'string') return v.startsWith('sakugalocal://media/') ? '/local/' + v.slice('sakugalocal://media/'.length) : v;
   if (depth > 12 || v === null || typeof v !== 'object') return v;
@@ -108,7 +117,7 @@ export function createRemoteApi(deps: RemoteApiDeps): ApiHooks {
       const result = await dispatch(deps.handlers(), channel, args);
       // Remote clients get hls/mp4 stream + subtitle URLs
       // rewritten to signed proxy URLs (embed streams are never proxied).
-      json(res, 200, rewriteLocalForRemote(rewriteStreamForRemote(channel, result, proxy)));
+      json(res, 200, answerForRemote(channel, result, proxy));
     },
 
     events(req, res, device) {

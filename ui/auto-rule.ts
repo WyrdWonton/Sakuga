@@ -27,7 +27,7 @@ export interface RuleEditor {
 
 const DELETE_LABELS: Array<[string, string]> = [
   ['never', 'Never'],
-  ['0', 'Right away'],
+  ['0', 'Soon after watching'],
   ['1', 'After 1 day'],
   ['7', 'After 7 days'],
   ['30', 'After 30 days']
@@ -138,7 +138,7 @@ export function openRuleSheet(rule: DownloadRule, onDone: () => void): void {
 
 const PHONE_REMOVE_LABELS: Array<[string, string]> = [
   ['never', 'Never'],
-  ['0', 'Right away'],
+  ['0', 'Soon after watching'],
   ['1', 'After 1 day'],
   ['7', 'After 7 days']
 ];

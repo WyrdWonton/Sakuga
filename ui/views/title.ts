@@ -64,14 +64,14 @@ import {
   showActionSheet
 } from '../mobile-ui';
 import { loadHealthMap } from '../source-health';
-import { sourceName } from '../sources';
+import { sourceName, missingSourceBox, sourceInstalled } from '../sources';
 import { recordSearch } from '../cross-links';
 import { requestSearch } from '../pending-search';
 import { getMode, setMode, type MediaMode } from '../media-mode';
 import { openDownloadMenu } from '../download-menu';
 import { episodesOfSource } from '../download-sources';
 import { playHashFor } from './downloads';
-import { readerHashOf } from './browse';
+import { noSourcesNote, readerHashOf } from './browse';
 import type { MangaChapterInfo } from '../../shared/manga-api';
 
 /** the kind of manga, in the words readers use. */
@@ -874,13 +874,30 @@ export function titleView(
     // the Downloads row is drawn by paintDownloadsRow, from the
     // download records themselves (not from the source rows).
     found = { ...found, aliases: found.aliases.filter((a) => a.sourceId !== 'anilist' && a.sourceId !== 'local') };
+    // rows remembered from sources that are not installed any more are not
+    // places to watch; they are named below with a way to install them
+    const missing = [...new Set(found.aliases.filter((a) => !sourceInstalled(a.sourceId)).map((a) => a.sourceId))];
+    found = { ...found, aliases: found.aliases.filter((a) => sourceInstalled(a.sourceId)) };
     downloadable = found.aliases;
     skeleton.remove();
     sourcesSec.hidden = false;
     sourcesSec.replaceChildren(sectionHead(isManga ? 'Where to read' : 'Where to watch', found.aliases.length || null));
+    if (missing.length && found.aliases.length) sourcesSec.appendChild(missingSourcesLine(missing));
     if (!isManga && found.aliases.length) {
       const t = playOnComputerToggle();
       if (t) sourcesSec.appendChild(t);
+    }
+    if (found.aliases.length === 0 && missing.length) {
+      sourcesSec.appendChild(missingSourceBox(missing[0], 'missing'));
+      if (missing.length > 1) sourcesSec.appendChild(missingSourcesLine(missing.slice(1)));
+      void paintDownloadsRow();
+      return;
+    }
+    if (found.aliases.length === 0 && Number(found.stats.sourcesTried) === 0 && !found.stats.errors.length) {
+      // nothing to search with: no source is installed (or all are off)
+      sourcesSec.appendChild(noSourcesNote(isManga));
+      void paintDownloadsRow();
+      return;
     }
     if (found.aliases.length === 0) {
       const p = document.createElement('p');
@@ -905,6 +922,8 @@ export function titleView(
         void runManualSearch();
       });
       sourcesSec.appendChild(btn);
+      // downloaded episodes play whether or not a source has the title
+      void paintDownloadsRow();
       return;
     }
     // The session cross-link table is what gives the source-level page its
@@ -1224,4 +1243,20 @@ export function titleView(
   void loadAll();
 
   return wrap;
+}
+
+/** "Also on AnimeHeaven, ReAnime: not installed" with a way to install them. */
+function missingSourcesLine(ids: string[]): HTMLElement {
+  const p = document.createElement('p');
+  p.className = 'xp-hint missing-sources';
+  p.textContent = `Also matched on ${ids.map((i) => sourceName(i)).join(', ')}, which ${ids.length === 1 ? 'is' : 'are'} not installed. `;
+  if ((window as unknown as { sakugaRemote?: boolean }).sakugaRemote !== true) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'btn-ghost';
+    b.textContent = 'Get sources';
+    b.addEventListener('click', () => void import('../get-sources-dialog').then((m) => m.openGetSources()));
+    p.appendChild(b);
+  }
+  return p;
 }

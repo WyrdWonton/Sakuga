@@ -346,7 +346,7 @@ test('sanitizeLibraryView: view options keep valid parts, default otherwise (12e
   assert.deepEqual(v2.badges, { unwatched: false, status: true, score: false });
 });
 
-test('2a: phone view state defaults and sanitization', () => {
+test('phone view state defaults and sanitization', () => {
   const d = defaultLibraryViewPhone();
   assert.equal(d.viewMode, 'grid');
   assert.equal(d.gridSize, 'medium');
@@ -370,7 +370,7 @@ test('2a: phone view state defaults and sanitization', () => {
   );
 });
 
-test('2a: key selection matches the current layout', () => {
+test('key selection matches the current layout', () => {
   const desktop = {
     viewMode: 'list' as const,
     gridSize: 'small' as const
@@ -391,7 +391,7 @@ test('2a: key selection matches the current layout', () => {
   );
 });
 
-test('2a: phone persist keeps desktop viewMode/gridSize untouched', () => {
+test('phone persist keeps desktop viewMode/gridSize untouched', () => {
   const desktopStored = {
     statuses: [] as never[],
     bookshelf: null,

@@ -135,7 +135,7 @@ function openStream(port: number, token: string) {
   });
 }
 
-test('5b: an SSE stream outlives a requestTimeout far shorter than its life', async () => {
+test('an SSE stream outlives a requestTimeout far shorter than its life', async () => {
   const env = await startEnv({ heartbeatMs: 60, httpTimeouts: { requestMs: 300, headersMs: 250 } });
   const stream = await openStream(env.port, env.token);
   assert.equal(stream.status, 200, 'the stream opened');
@@ -146,7 +146,7 @@ test('5b: an SSE stream outlives a requestTimeout far shorter than its life', as
   db.closeDb();
 });
 
-test('5b: the heartbeat actually frames the idle stream', async () => {
+test('the heartbeat actually frames the idle stream', async () => {
   const env = await startEnv({ heartbeatMs: 60, httpTimeouts: { requestMs: 300, headersMs: 250 } });
   const stream = await openStream(env.port, env.token);
   await new Promise((r) => setTimeout(r, 700));
@@ -159,7 +159,7 @@ test('5b: the heartbeat actually frames the idle stream', async () => {
   db.closeDb();
 });
 
-test('5b: a real event still rides the stream after heartbeats have flowed', async () => {
+test('a real event still rides the stream after heartbeats have flowed', async () => {
   const env = await startEnv({ heartbeatMs: 50 });
   const stream = await openStream(env.port, env.token);
   await new Promise((r) => setTimeout(r, 200));
@@ -173,7 +173,7 @@ test('5b: a real event still rides the stream after heartbeats have flowed', asy
   db.closeDb();
 });
 
-test('5b: closing the client frees the server-side stream (no leak across reconnects)', async () => {
+test('closing the client frees the server-side stream (no leak across reconnects)', async () => {
   const env = await startEnv({ heartbeatMs: 50 });
   const a = await openStream(env.port, env.token);
   await new Promise((r) => setTimeout(r, 150));

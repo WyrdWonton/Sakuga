@@ -172,7 +172,7 @@ async function stop(env: SecEnv): Promise<void> {
   fs.rmSync(env.dataDir, { recursive: true, force: true });
 }
 
-test('1h: unauthenticated access to every route is refused', async () => {
+test('unauthenticated access to every route is refused', async () => {
   const env = await startSec({ t: Date.now() });
   try {
     const routes: Array<[string, string]> = [
@@ -206,7 +206,7 @@ test('1h: unauthenticated access to every route is refused', async () => {
   }
 });
 
-test('1h: wrong or revoked token is refused on every protected route', async () => {
+test('wrong or revoked token is refused on every protected route', async () => {
   const env = await startSec({ t: Date.now() });
   try {
     // Wrong token.
@@ -247,7 +247,7 @@ test('1h: wrong or revoked token is refused on every protected route', async () 
   }
 });
 
-test('1h: expired pairing code is refused over HTTP', async () => {
+test('expired pairing code is refused over HTTP', async () => {
   const clock = { t: Date.now() };
   const env = await startSec(clock);
   try {
@@ -264,7 +264,7 @@ test('1h: expired pairing code is refused over HTTP', async () => {
   }
 });
 
-test('1h: brute force lockout — 5 failures block the IP even with the right code', async () => {
+test('brute force lockout — 5 failures block the IP even with the right code', async () => {
   const env = await startSec({ t: Date.now() });
   try {
     const p = env.service.createPairing();
@@ -285,7 +285,7 @@ test('1h: brute force lockout — 5 failures block the IP even with the right co
   }
 });
 
-test('1h: DNS rebinding — Host: evil.example is refused on every route', async () => {
+test('DNS rebinding — Host: evil.example is refused on every route', async () => {
   const env = await startSec({ t: Date.now() });
   try {
     for (const [m, u] of [
@@ -310,7 +310,7 @@ test('1h: DNS rebinding — Host: evil.example is refused on every route', async
   }
 });
 
-test('1h: cross-origin POST without the header cannot be used by a browser', async () => {
+test('cross-origin POST without the header cannot be used by a browser', async () => {
   const env = await startSec({ t: Date.now() });
   try {
     // No CORS headers are ever sent, so a cross-origin read is impossible;
@@ -344,7 +344,7 @@ test('1h: cross-origin POST without the header cannot be used by a browser', asy
   }
 });
 
-test('1h: disallowed address (pure range check, incl. IPv4-mapped IPv6)', () => {
+test('disallowed address (pure range check, incl. IPv4-mapped IPv6)', () => {
   // tailscale mode: loopback + Tailscale ranges only.
   assert.equal(isAllowedRemoteAddress('127.0.0.1', 'tailscale'), true);
   assert.equal(isAllowedRemoteAddress('100.64.0.1', 'tailscale'), true);
@@ -393,7 +393,7 @@ test('1h: disallowed address (pure range check, incl. IPv4-mapped IPv6)', () => 
   assert.equal(isAllowedRemoteAddress('2001:db8::1', 'lan'), false);
 });
 
-test('1h: path traversal in the static server is impossible (all encodings)', async () => {
+test('path traversal in the static server is impossible (all encodings)', async () => {
   const dir = tmpRenderer();
   const secret = path.join(path.dirname(dir), 'sec-secret.txt');
   fs.writeFileSync(secret, 'TOP SECRET 1H');
@@ -452,7 +452,7 @@ test('1h: path traversal in the static server is impossible (all encodings)', as
   }
 });
 
-test('1h: oversized body is refused', async () => {
+test('oversized body is refused', async () => {
   const env = await startSec({ t: Date.now() });
   try {
     const big = 'x'.repeat(2 * 1024 * 1024 + 1); // over the 2 MB pair cap
@@ -467,7 +467,7 @@ test('1h: oversized body is refused', async () => {
   }
 });
 
-test('1h: denied and unclassified channels are refused with the generic error', async () => {
+test('denied and unclassified channels are refused with the generic error', async () => {
   const env = await startSec({ t: Date.now() });
   try {
     const denied = await req(env.port, 'POST', '/api/invoke', {
@@ -493,7 +493,7 @@ test('1h: denied and unclassified channels are refused with the generic error', 
   }
 });
 
-test('1h: SSRF in the proxy — private targets refused even with a valid signature', async () => {
+test('SSRF in the proxy — private targets refused even with a valid signature', async () => {
   const env = await startSec({ t: Date.now() });
   try {
     const targets = [
@@ -528,7 +528,7 @@ test('1h: SSRF in the proxy — private targets refused even with a valid signat
   }
 });
 
-test('1h: tokens and codes never appear in the logs or the Diagnostics report', async () => {
+test('tokens and codes never appear in the logs or the Diagnostics report', async () => {
   const env = await startSec({ t: Date.now() });
   try {
     // Generate fresh material and exercise the flows that log around it:

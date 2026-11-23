@@ -16,19 +16,19 @@ const range = (a: number, b: number) => Array.from({ length: b - a + 1 }, (_, i)
 
 test('new episodes: the first check only records the baseline', () => {
   const p = planRule({ newEps: true, keepAhead: 0, baseline: null, listed: range(1, 8), watched: new Set(), have: new Set() });
-  assert.deepEqual(p, { queue: [], baseline: 8 });
+  assert.deepEqual(p, { queue: [], baseline: 8, skippedNew: 0 });
 });
 
 test('new episodes: later checks queue what is above the baseline and raise it', () => {
   const p = planRule({ newEps: true, keepAhead: 0, baseline: 8, listed: range(1, 10), watched: new Set(), have: new Set() });
-  assert.deepEqual(p, { queue: [9, 10], baseline: 10 });
+  assert.deepEqual(p, { queue: [9, 10], baseline: 10, skippedNew: 0 });
   const same = planRule({ newEps: true, keepAhead: 0, baseline: 10, listed: range(1, 10), watched: new Set(), have: new Set() });
-  assert.deepEqual(same, { queue: [], baseline: 10 });
+  assert.deepEqual(same, { queue: [], baseline: 10, skippedNew: 0 });
 });
 
 test('new episodes: a shorter list (source hiccup) never lowers the baseline', () => {
   const p = planRule({ newEps: true, keepAhead: 0, baseline: 10, listed: range(1, 3), watched: new Set(), have: new Set() });
-  assert.deepEqual(p, { queue: [], baseline: 10 });
+  assert.deepEqual(p, { queue: [], baseline: 10, skippedNew: 0 });
 });
 
 test('keep ahead: the next N after the highest watched episode', () => {
@@ -44,10 +44,17 @@ test('keep ahead stops at the end of the list', () => {
 });
 
 test('both together, without duplicates, capped per check', () => {
-  const p = planRule({ newEps: true, keepAhead: 2, baseline: 3, listed: range(1, 30), watched: new Set([3]), have: new Set() });
-  assert.equal(p.queue.length, 12);
-  assert.deepEqual(p.queue.slice(0, 3), [4, 5, 6]);
-  assert.equal(p.baseline, 30);
+  const p = planRule({ newEps: true, keepAhead: 2, baseline: 10, listed: range(1, 16), watched: new Set([3]), have: new Set() });
+  assert.deepEqual(p.queue, [4, 5, 11, 12, 13, 14, 15, 16]);
+  assert.equal(p.baseline, 16);
+  const many = planRule({ newEps: false, keepAhead: 12, baseline: null, listed: range(1, 30), watched: new Set(), have: new Set() });
+  assert.equal(many.queue.length, 12);
+});
+
+test('a short first list does not make the back catalogue new', () => {
+  // the first check saw 3 of 12 (site hiccup); the next lists all 12
+  const p = planRule({ newEps: true, keepAhead: 0, baseline: 3, listed: range(1, 12), watched: new Set(), have: new Set() });
+  assert.deepEqual(p, { queue: [], baseline: 12, skippedNew: 9 });
 });
 
 test('clean up: watched long enough, never inside the keep window', () => {
@@ -58,7 +65,8 @@ test('clean up: watched long enough, never inside the keep window', () => {
     [3, now - 1000]
   ]);
   assert.deepEqual(planCleanup({ deleteAfterDays: 7, keepAhead: 0, downloaded: [1, 2, 3, 4], watchedAt, now }), [1]);
-  assert.deepEqual(planCleanup({ deleteAfterDays: 0, keepAhead: 0, downloaded: [1, 2, 3, 4], watchedAt, now }), [1, 2, 3]);
+  // "right away" waits out the grace period: episode 3 was finished a second ago
+  assert.deepEqual(planCleanup({ deleteAfterDays: 0, keepAhead: 0, downloaded: [1, 2, 3, 4], watchedAt, now }), [1, 2]);
   assert.deepEqual(planCleanup({ deleteAfterDays: null, keepAhead: 0, downloaded: [1, 2, 3], watchedAt, now }), []);
 });
 

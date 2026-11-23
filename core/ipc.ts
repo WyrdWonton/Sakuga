@@ -409,6 +409,12 @@ function selfTestDeps(ctx: AppContext): SelfTestDeps {
 }
 
 
+/** Loaded, or turned off by the user (an extension that is off is not loaded, and not broken). */
+function extensionLoadedOrOff(ctx: AppContext, id: string): boolean {
+  if (ctx.byId.has(id) || ctx.mangaById.has(id)) return true;
+  return !ctx.failures[id] && ctx.registry.some((r) => r.folder === id && r.enabled === false);
+}
+
 /**
  * Store an extension file as a user extension: it is staged in a temp
  * folder, required and metadata-checked there, and only then moved into
@@ -450,9 +456,11 @@ export function installSnapshot(
       ...(p.repo ? { repo: p.repo } : {})
     });
     if (!res.ok) throw new Error(res.message);
+    // a batch reloads once at its end and checks every file then
+    if (p.reload === false) return { id: meta.id, name: String(meta.name ?? meta.id) };
     const report = loadExtensions(ctx.extensionsRoot, 30000, ctx.dataDirPath);
     ctx.applyReport?.(report);
-    if (!ctx.byId.has(meta.id) && !ctx.mangaById.has(meta.id)) {
+    if (!extensionLoadedOrOff(ctx, meta.id)) {
       removeUserExtension(ctx.dataDirPath, meta.id);
       ctx.applyReport?.(loadExtensions(ctx.extensionsRoot, 30000, ctx.dataDirPath));
       throw new Error((ctx.failures[meta.id] ? ctx.failures[meta.id] + ': ' : '') + 'the extension was stored but failed to load.');
@@ -679,6 +687,7 @@ export function registerIpc(ctx: AppContext): void {
           : undefined,
         player: ext.metadata.player === 'app' || ext.metadata.player === 'site' || ext.metadata.player === 'mixed' ? ext.metadata.player : undefined,
         userInstalled: userMeta.has(ext.metadata.id),
+        fromRepo: !!userMeta.get(ext.metadata.id)?.repo,
         sha256: userMeta.get(ext.metadata.id)?.sha256,
         sourceUrl: userMeta.get(ext.metadata.id)?.sourceUrl
       });
@@ -696,6 +705,7 @@ export function registerIpc(ctx: AppContext): void {
         enabled: reg.enabled,
         hasLatest: false,
         userInstalled: userMeta.has(reg.folder),
+        fromRepo: !!userMeta.get(reg.folder)?.repo,
         sha256: userMeta.get(reg.folder)?.sha256,
         sourceUrl: userMeta.get(reg.folder)?.sourceUrl,
         loadError: ctx.failures[reg.folder]
@@ -838,7 +848,15 @@ export function registerIpc(ctx: AppContext): void {
           out.push({ id, ok: false, message: e instanceof Error ? e.message : String(e) });
         }
       }
+      // one reload for the batch; a stored file that does not load is removed again
       applyExtensionsReport(loadExtensions(ctx.extensionsRoot, 30000, ctx.dataDirPath));
+      const broken = out.filter((o) => o.ok && !extensionLoadedOrOff(ctx, o.id));
+      for (const b of broken) {
+        removeUserExtension(ctx.dataDirPath, b.id);
+        b.ok = false;
+        b.message = (ctx.failures[b.id] ? ctx.failures[b.id] + ': ' : '') + 'the extension was stored but failed to load.';
+      }
+      if (broken.length) applyExtensionsReport(loadExtensions(ctx.extensionsRoot, 30000, ctx.dataDirPath));
       emitEvent('repos:changed', null, { desktopOnly: true });
       return out;
     });
@@ -2119,7 +2137,10 @@ export function registerIpc(ctx: AppContext): void {
   // manga cache, which sends the honest client name those hosts ask for.
   ipcMain.handle('covers:url', (_e, url: string): string => {
     const u = String(url);
-    if (u.startsWith('sakugalocal://')) return u; // a downloaded title's own cover
+    // only web addresses go through the cache: a downloaded title's own
+    // cover (sakugalocal://, or /local/ as a phone sees it) and anything else
+    // is returned as it is
+    if (!/^https?:\/\//i.test(u)) return u;
     if (ctx.mangaCache && isMangaImageHost(ctx, u)) return ctx.mangaCache.urlFor(u);
     return ctx.covers.urlFor(u);
   });

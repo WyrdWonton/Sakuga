@@ -246,7 +246,7 @@ async function withFixture(): Promise<Env> {
   return env;
 }
 
-test('3d: a paired phone client gets a resolved hls stream of proxy URLs', async () => {
+test('a paired phone client gets a resolved hls stream of proxy URLs', async () => {
   const e = await withFixture();
   const r = await req(e.port, 'POST', '/api/invoke', {
     body: JSON.stringify({ channel: 'anime:stream', args: ['resolved'] }),
@@ -264,7 +264,7 @@ test('3d: a paired phone client gets a resolved hls stream of proxy URLs', async
   assert.equal(j.result.resolved, true);
 });
 
-test('3d: playlist, key and segment are served through the proxy (valid sig)', async () => {
+test('playlist, key and segment are served through the proxy (valid sig)', async () => {
   const e = await withFixture();
   const auth = { Authorization: `Bearer ${e.token}` };
 
@@ -329,7 +329,7 @@ test('3d: playlist, key and segment are served through the proxy (valid sig)', a
   assert.equal(e.fixture.media.stats.forbidden, 0, 'no 403s: the gate was satisfied');
 });
 
-test('3d: a tampered signature is rejected on the proxy chain', async () => {
+test('a tampered signature is rejected on the proxy chain', async () => {
   const e = await withFixture();
   const auth = { Authorization: `Bearer ${e.token}` };
   const r = await req(e.port, 'POST', '/api/invoke', {
@@ -351,7 +351,7 @@ test('3d: a tampered signature is rejected on the proxy chain', async () => {
   assert.equal(tampered.status, 403, 'tampered signature must be rejected');
 });
 
-test('3d: the fixture gate still refuses a cookie-less fetch (control)', async () => {
+test('the fixture gate still refuses a cookie-less fetch (control)', async () => {
   const e = await withFixture();
   const noCookie = await control(e.fixture.media.base + '/master.m3u8', {
     Referer: e.fixture.player.base + '/click'

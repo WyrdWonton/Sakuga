@@ -98,7 +98,7 @@ const FLAG_SRC =
 
 // ---- URL normalization (blob -> raw) ---------------------------------------
 
-test('5e: toRawUrl converts GitHub blob URLs to raw.githubusercontent.com', () => {
+test('toRawUrl converts GitHub blob URLs to raw.githubusercontent.com', () => {
   assert.equal(
     toRawUrl('https://github.com/o/r/blob/main/ext/index.js'),
     'https://raw.githubusercontent.com/o/r/main/ext/index.js'
@@ -120,7 +120,7 @@ test('5e: toRawUrl converts GitHub blob URLs to raw.githubusercontent.com', () =
 
 // ---- https-only ------------------------------------------------------------
 
-test('5e: non-https input URLs are refused before any fetch', async () => {
+test('non-https input URLs are refused before any fetch', async () => {
   const calls = { n: 0 };
   const r = await fetchExtensionSource('http://example.com/a.js', {
     fetchImpl: seqFetcher([resp(200, 'x')], calls)
@@ -135,7 +135,7 @@ test('5e: non-https input URLs are refused before any fetch', async () => {
   assert.equal(r2.ok, false);
 });
 
-test('5e: a redirect that leaves https: is refused', async () => {
+test('a redirect that leaves https: is refused', async () => {
   const seq = [resp(302, '', { location: 'http://example.com/next.js' })];
   const r = await fetchExtensionSource('https://example.com/a.js', {
     fetchImpl: seqFetcher(seq, { n: 0 })
@@ -146,7 +146,7 @@ test('5e: a redirect that leaves https: is refused', async () => {
 
 // ---- redirect limit ---------------------------------------------------------
 
-test('5e: at most 3 redirects are followed (4th is refused)', async () => {
+test('at most 3 redirects are followed (4th is refused)', async () => {
   // Exactly 3 redirects: allowed.
   const ok3 = [
     resp(302, '', { location: 'https://h1.example/a.js' }),
@@ -180,7 +180,7 @@ test('5e: at most 3 redirects are followed (4th is refused)', async () => {
 
 // ---- size limit -------------------------------------------------------------
 
-test('5e: files larger than 512 KB are refused', async () => {
+test('files larger than 512 KB are refused', async () => {
   const big = 'a'.repeat(EXT_MAX_BYTES + 1);
   const r = await fetchExtensionSource('https://example.com/big.js', {
     fetchImpl: seqFetcher([resp(200, big)], { n: 0 })
@@ -211,7 +211,7 @@ test('5e: files larger than 512 KB are refused', async () => {
 
 // ---- id validation + bundled collision ---------------------------------------
 
-test('5e: id validation and bundled-id collision are refused', () => {
+test('id validation and bundled-id collision are refused', () => {
   const root = tmp('root');
   const dataDir = tmp('data');
   const bad = installUserExtension({
@@ -265,7 +265,7 @@ test('5e: id validation and bundled-id collision are refused', () => {
 
 // ---- exact snapshot + hash stored -------------------------------------------
 
-test('5e: the exact snapshot is stored with its SHA-256 and size', () => {
+test('the exact snapshot is stored with its SHA-256 and size', () => {
   const root = tmp('root');
   const dataDir = tmp('data');
   const contents = 'const v = "snapshot-v1";\n' + MINIMAL;
@@ -299,7 +299,7 @@ test('5e: the exact snapshot is stored with its SHA-256 and size', () => {
 
 // ---- changed remote file / nothing fetches at startup ------------------------
 
-test('5e: a changed remote file does not alter the installed copy; startup fetches nothing', () => {
+test('a changed remote file does not alter the installed copy; startup fetches nothing', () => {
   const root = tmp('root');
   const dataDir = tmp('data');
   const v1 = 'const v = "snapshot-v1";\n' + MINIMAL;
@@ -345,7 +345,7 @@ test('5e: a changed remote file does not alter the installed copy; startup fetch
 
 // ---- code NOT executed before confirmation ------------------------------------
 
-test('5e: the source is never executed during the fetch/preview path', async () => {
+test('the source is never executed during the fetch/preview path', async () => {
   delete (globalThis as Record<string, unknown>).__sakuga_ext_flag;
   const r = await fetchExtensionSource('https://example.com/flag.js', {
     fetchImpl: seqFetcher([resp(200, FLAG_SRC)], { n: 0 })
@@ -363,7 +363,7 @@ test('5e: the source is never executed during the fetch/preview path', async () 
 
 // ---- removal cleans files + registry ------------------------------------------
 
-test('5e: removal deletes the files and the registry entry', () => {
+test('removal deletes the files and the registry entry', () => {
   const root = tmp('root');
   const dataDir = tmp('data');
   const res = installUserExtension({
@@ -403,7 +403,7 @@ const NEW_CHANNELS = [
   'extensions:install:confirm'
 ];
 
-test('5e: every new install channel is denied to remote clients (generic error)', async () => {
+test('every new install channel is denied to remote clients (generic error)', async () => {
   assert.equal(NEW_CHANNELS.length, 3);
   for (const c of NEW_CHANNELS) {
     assert.equal(classify(c), 'deny', c + ' must be denied in the remote policy');
@@ -418,7 +418,7 @@ test('5e: every new install channel is denied to remote clients (generic error)'
 
 // ---- 5g: malformed inputs for the new IPC channels ---------------------------
 
-test('5g: install:preview pipeline never throws or writes on malformed input', async () => {
+test('install:preview pipeline never throws or writes on malformed input', async () => {
   const junk: Array<unknown> = [
     null,
     undefined,
@@ -440,7 +440,7 @@ test('5g: install:preview pipeline never throws or writes on malformed input', a
   }
 });
 
-test('5g: install:confirm storage pipeline rejects malformed meta without writing', () => {
+test('install:confirm storage pipeline rejects malformed meta without writing', () => {
   const root = tmp('root');
   const dataDir = tmp('data');
   // The confirm channel coerces name/version to strings before this call;
@@ -472,7 +472,7 @@ test('5g: install:confirm storage pipeline rejects malformed meta without writin
   fs.rmSync(dataDir, { recursive: true, force: true });
 });
 
-test('5g: extensions:remove pipeline rejects malformed ids without side effects', () => {
+test('extensions:remove pipeline rejects malformed ids without side effects', () => {
   const dataDir = tmp('data');
   const ids: Array<unknown> = [null, undefined, '', {}, 42, 'a/b', 'UPPER', '..'];
   for (const id of ids) {

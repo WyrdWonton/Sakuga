@@ -2466,8 +2466,8 @@ function rowSlotsNeeded(row: HTMLElement): number {
 /** A document-level click handler that closes one search popover. */
 type PopClose = (e: MouseEvent) => void;
 
-/** Browse without any source installed. */
-function noSourcesNote(manga: boolean): HTMLElement {
+/** Browse (and a title page) without any source installed. */
+export function noSourcesNote(manga: boolean): HTMLElement {
   const box = document.createElement('div');
   box.className = 'no-sources';
   const remote = (window as unknown as { sakugaRemote?: boolean }).sakugaRemote === true;

@@ -29,6 +29,7 @@ import {
 import { renderSourceHealthRow } from '../source-health';
 import { getMode, modeSwitch } from '../media-mode';
 import { getSourcesCard } from './get-sources';
+import { refreshSourceNames } from '../sources';
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: string): HTMLElementTagNameMap[K] {
   const e = document.createElement(tag);
@@ -159,7 +160,7 @@ export function extensionsView(root: HTMLElement): HTMLElement {
     const offers = offerWords(x);
     for (const w of offers) words.appendChild(el('div', 'xp-row-meta src-offer', w));
     if (x.loadError) words.appendChild(el('div', 'error-text small', `Did not load: ${x.loadError}`));
-    words.appendChild(el('div', 'xp-row-meta src-version', `${x.userInstalled ? (x.sourceUrl && /\/index\.js$/.test(x.sourceUrl) ? 'Installed' : 'Installed from a URL') : 'Built in'} · v${x.version || '?'}`));
+    words.appendChild(el('div', 'xp-row-meta src-version', `${x.userInstalled ? (x.fromRepo ? 'From a repository' : 'Installed from a URL: no updates') : 'Built in (test source)'} · v${x.version || '?'}`));
     top.appendChild(words);
 
     const ctl = el('div', 'xp-row-ctl src-ctl');
@@ -291,6 +292,7 @@ export function extensionsView(root: HTMLElement): HTMLElement {
           enabled: m.enabled,
           hasLatest: m.hasLatest,
           userInstalled: m.userInstalled,
+          fromRepo: m.fromRepo,
           loadError: m.loadError
         }));
       } else {
@@ -304,6 +306,8 @@ export function extensionsView(root: HTMLElement): HTMLElement {
       return;
     }
     status.textContent = '';
+    // title pages and menus read the installed set from the same names
+    void refreshSourceNames();
     paint();
   }
 

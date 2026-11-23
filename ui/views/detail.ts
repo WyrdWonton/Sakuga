@@ -18,7 +18,7 @@ import type {
 } from '../../shared/ipc';
 import { findMatches } from '../cross-links';
 import { requestSearch } from '../pending-search';
-import { sourceName } from '../sources';
+import { sourceName, missingSourceBox, sourceState } from '../sources';
 import { titleSim } from '../match';
 import { malUrl, type AnimeMeta } from '../../shared/mal';
 import { STATUS_LABELS, STATUS_ORDER, toggleFixedMenu } from '../status';
@@ -147,9 +147,16 @@ export function detailView(root: HTMLElement, params?: string[]): HTMLElement {
   void init();
 
   async function init(): Promise<void> {
+    const st = await sourceState(sourceId);
+    if (destroyed) return;
+    if (st !== 'ok') {
+      body.replaceChildren(missingSourceBox(sourceId, st));
+      return;
+    }
+    const failed = (e: unknown) => ({ error: true as const, message: e instanceof Error ? e.message.replace(/^Error invoking remote method '[^']+': (Error: )?/, '') : String(e) });
     const [det, eps, prog, lib] = await Promise.all([
-      window.sakuga.getDetails(sourceId, animeId),
-      window.sakuga.getEpisodes(sourceId, animeId),
+      window.sakuga.getDetails(sourceId, animeId).catch(failed),
+      window.sakuga.getEpisodes(sourceId, animeId).catch(failed),
       window.sakuga.getProgress(sourceId, animeId).catch(() => ({})),
       window.sakuga.getLibraryEntry(sourceId, animeId).catch(() => null)
     ]);

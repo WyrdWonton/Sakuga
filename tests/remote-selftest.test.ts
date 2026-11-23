@@ -56,7 +56,7 @@ const check = (r: Awaited<ReturnType<typeof runSelfTest>>, id: string) => {
   return c;
 };
 
-test('5a: parses the real tailscale serve output', () => {
+test('parses the real tailscale serve output', () => {
   assert.equal(parseServeStatus(SERVE_OUT).name, 'cachyos-wonwon.tail73b578.ts.net');
   assert.equal(parseServeStatus(SERVE_OUT).backendPort, 47800);
   assert.deepEqual(parseServeStatus(SERVE_OFF), { name: null, backendPort: null });
@@ -72,7 +72,7 @@ test('5a: parses the real tailscale serve output', () => {
   assert.equal(parseTailscaleIp(''), null);
 });
 
-test('5a: the healthy machine - every check passes and the URL has NO port', async () => {
+test('the healthy machine - every check passes and the URL has NO port', async () => {
   const r = await runSelfTest(mkDeps());
   assert.equal(check(r, 'server').ok, true);
   assert.match(check(r, 'server').detail, /listening on port 47800/);
@@ -93,7 +93,7 @@ test('5a: the healthy machine - every check passes and the URL has NO port', asy
   assert.ok(direct && direct.url === 'http://100.98.125.37:47800', 'direct tailnet URL offered');
 });
 
-test('5a: serve forwards to another port -> flagged, and both ports named', async () => {
+test('serve forwards to another port -> flagged, and both ports named', async () => {
   // The mis-configuration a user gets after changing the app port: serve
   // still points at the old one, so https://<name>.ts.net serves nothing.
   const r = await runSelfTest(
@@ -107,7 +107,7 @@ test('5a: serve forwards to another port -> flagged, and both ports named', asyn
   assert.equal(r.tailscale?.servePortMismatch, true);
 });
 
-test('5a: the WRONG URL FORM is visible as a mismatch too (README bug)', async () => {
+test('the WRONG URL FORM is visible as a mismatch too (README bug)', async () => {
   // The README told users to open https://<name>.ts.net:47800. Nothing speaks
   // TLS on that port (the app is plain HTTP), so the browser fails the
   // handshake and shows a blank page - the reported symptom. The self-test
@@ -125,7 +125,7 @@ test('5a: the WRONG URL FORM is visible as a mismatch too (README bug)', async (
   }
 });
 
-test('5a: a firewall dropping the tailnet probe fails ONLY the tailnet row', async () => {
+test('a firewall dropping the tailnet probe fails ONLY the tailnet row', async () => {
   // Case 2: server fine, loopback fine, INPUT on
   // tailscale0 blocked. The two rows separate the causes for the user.
   const r = await runSelfTest(
@@ -142,7 +142,7 @@ test('5a: a firewall dropping the tailnet probe fails ONLY the tailnet row', asy
   assert.match(t.detail, /100\.98\.125\.37:47800 unreachable: timeout/);
 });
 
-test('5a: an HTTP status below 200 still counts as "the server answered"', async () => {
+test('an HTTP status below 200 still counts as "the server answered"', async () => {
   // A 403/401 from the address/Host checks proves the bytes arrived; the
   // white screen is then a client-side or rejection problem, not a route
   // problem - and the rejections row says which.
@@ -151,7 +151,7 @@ test('5a: an HTTP status below 200 still counts as "the server answered"', async
   assert.match(check(r, 'loopback')!.detail, /HTTP 403/);
 });
 
-test('5a: remote access off -> probes are skipped, not failed', async () => {
+test('remote access off -> probes are skipped, not failed', async () => {
   const r = await runSelfTest(
     mkDeps({ status: () => ({ running: false, port: 0, error: null }) })
   );
@@ -165,7 +165,7 @@ test('5a: remote access off -> probes are skipped, not failed', async () => {
   assert.deepEqual(r.urls, [], 'no URLs are suggested while off');
 });
 
-test('5a: a listen error is reported verbatim in the server row', async () => {
+test('a listen error is reported verbatim in the server row', async () => {
   const r = await runSelfTest(
     mkDeps({
       status: () => ({ running: false, port: 0, error: 'listen EADDRINUSE: 47800 already in use' })
@@ -174,7 +174,7 @@ test('5a: a listen error is reported verbatim in the server row', async () => {
   assert.match(check(r, 'server').detail, /EADDRINUSE/);
 });
 
-test('5a: tailscale absent -> reported as "not detected", never as an error', async () => {
+test('tailscale absent -> reported as "not detected", never as an error', async () => {
   const r = await runSelfTest(mkDeps({ run: async () => MISSING }));
   const c = check(r, 'tailscale-cli');
   assert.equal(c.skipped, true);
@@ -185,7 +185,7 @@ test('5a: tailscale absent -> reported as "not detected", never as an error', as
   assert.ok(r.urls.some((u) => u.url === 'http://100.98.125.37:47800'));
 });
 
-test('5a: serve not configured -> the direct URL is the answer', async () => {
+test('serve not configured -> the direct URL is the answer', async () => {
   const r = await runSelfTest(
     mkDeps({ run: async (_c, args) => (args[0] === 'serve' ? { missing: false, stdout: SERVE_OFF } : { missing: false, stdout: IP_OUT }) })
   );
@@ -196,7 +196,7 @@ test('5a: serve not configured -> the direct URL is the answer', async () => {
   assert.equal(r.urls[0].url, 'http://100.98.125.37:47800');
 });
 
-test('5a: no tailnet address (tailscale down) -> the probe row says so', async () => {
+test('no tailnet address (tailscale down) -> the probe row says so', async () => {
   const r = await runSelfTest(
     mkDeps({
       addresses: async () => ({ tailscale: [], lan: ['192.168.1.20'], magicDns: null }),
@@ -210,7 +210,7 @@ test('5a: no tailnet address (tailscale down) -> the probe row says so', async (
   assert.equal(check(r, 'tailscale-cli')!.ok, false);
 });
 
-test('5a: rejected traffic is surfaced with masked addresses only', async () => {
+test('rejected traffic is surfaced with masked addresses only', async () => {
   const rej: RawRejection[] = [
     { reason: 'not-a-tailnet-address', ip: '::ffff:203.0.113.7', at: 1 },
     { reason: 'host-not-allowed', ip: '::ffff:100.98.125.99', at: 2 }
@@ -229,7 +229,7 @@ test('5a: rejected traffic is surfaced with masked addresses only', async () => 
   assert.ok(joined.includes('100.98.x.x'), 'the tailnet range stays recognisable');
 });
 
-test('5a: the result never carries a secret shape', async () => {
+test('the result never carries a secret shape', async () => {
   const r = await runSelfTest(mkDeps());
   const s = JSON.stringify(r);
   // pairing codes look like XXXX-XXXX and device tokens are long hex/base64;
@@ -239,7 +239,7 @@ test('5a: the result never carries a secret shape', async () => {
   assert.ok(!/secret|passcode|pin\b/i.test(s), 'no secret field');
 });
 
-test('5c: the self-test channel is desktop-only and its name is registered', async () => {
+test('the self-test channel is desktop-only and its name is registered', async () => {
   // policy: deny (a paired phone must never probe this machine's network)
   const { classify } = await import('../core/remote/policy');
   assert.equal(classify('remote:selftest'), 'deny');

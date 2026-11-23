@@ -636,6 +636,8 @@ void (async () => {
 
 // Source display names (browse labels, "also available on" buttons).
 void refreshSourceNames();
+// installs, updates and removals change which sources exist
+window.sakuga.onReposChanged?.(() => void refreshSourceNames());
 
 // Footer info
 window.sakuga

@@ -6747,3 +6747,24 @@ body.is-phone .offline-banner .offline-close {
 .gs-view {
   flex: none;
 }
+.player-missing-source {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-5);
+  text-align: center;
+  background: var(--bg);
+}
+.missing-sources {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-2);
+}
+.title-sources > .no-sources {
+  grid-column: 1 / -1;
+}

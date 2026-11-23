@@ -71,7 +71,7 @@ function get(
   });
 }
 
-test('4a: desktop loopback proxy is loopback-only, signed, and stops cleanly', async () => {
+test('desktop loopback proxy is loopback-only, signed, and stops cleanly', async () => {
   const fetchStreamImpl = (_url: string, _opts: FetchOptions = {}) => {
     return Promise.resolve(fakeFetch(_url));
   };

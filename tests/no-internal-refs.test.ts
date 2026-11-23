@@ -22,6 +22,7 @@ const PATTERNS: Array<[RegExp, string]> = [
   [/\b[vV]0\d{2}(?![\d.])/, 'release tag'],
   [/\bstep \d+[a-z]\b/i, 'step tag'],
   [/(\/\/|\*) ?\d[a-z]: /, 'step tag'],
+  [/test\((['`"])\d[a-z]{0,2}[:—-] /, 'step tag'],
   [/(old|current)-specs/, 'spec folder'],
   [/\b(PROGRESS|RESUME|DECISIONS|BUGS)\.md\b/, 'internal notes file'],
   [/prompt\.txt/, 'internal notes file']

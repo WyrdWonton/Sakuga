@@ -88,7 +88,7 @@ async function freePort(): Promise<number> {
   });
 }
 
-test('5b: isRetriableListenError only fires for a busy port', () => {
+test('isRetriableListenError only fires for a busy port', () => {
   assert.equal(isRetriableListenError({ running: false, port: 0, error: 'listen EADDRINUSE :::47800' }), true);
   assert.equal(isRetriableListenError({ running: false, port: 0, error: 'already in use' }), true);
   // EACCES (a port < 1024 without privileges) will never succeed on retry
@@ -97,7 +97,7 @@ test('5b: isRetriableListenError only fires for a busy port', () => {
   assert.equal(isRetriableListenError({ running: true, port: 47800, error: null }), false);
 });
 
-test('5b: rapid port changes are serialized - the last one wins, no EADDRINUSE', async () => {
+test('rapid port changes are serialized - the last one wins, no EADDRINUSE', async () => {
   const { ctl, statuses } = mkCtl();
   try {
     // Three saves landing before any of them has finished closing/listening.
@@ -123,7 +123,7 @@ test('5b: rapid port changes are serialized - the last one wins, no EADDRINUSE',
   }
 });
 
-test('5b: enable -> disable -> enable in one tick ends running and answering', async () => {
+test('enable -> disable -> enable in one tick ends running and answering', async () => {
   const { ctl, statuses } = mkCtl();
   try {
     ctl.sync(settings({ remotePort: 47811 }));
@@ -141,7 +141,7 @@ test('5b: enable -> disable -> enable in one tick ends running and answering', a
   }
 });
 
-test('5b: a busy port is retried, and the failure is reported once, honestly', async () => {
+test('a busy port is retried, and the failure is reported once, honestly', async () => {
   const port = await freePort();
   // occupy the port for the whole test
   const blocker = net.createServer();
@@ -171,7 +171,7 @@ test('5b: a busy port is retried, and the failure is reported once, honestly', a
   }
 });
 
-test('5b: a port that frees up is caught by the retry (resume-from-sleep case)', async () => {
+test('a port that frees up is caught by the retry (resume-from-sleep case)', async () => {
   const port = await freePort();
   const blocker = net.createServer();
   await new Promise<void>((r) => blocker.listen(port, '127.0.0.1', r));
@@ -199,7 +199,7 @@ test('5b: a port that frees up is caught by the retry (resume-from-sleep case)',
   }
 });
 
-test('5b: sync while already running on the same port+mode does not re-listen', async () => {
+test('sync while already running on the same port+mode does not re-listen', async () => {
   const { ctl, statuses } = mkCtl();
   try {
     ctl.sync(settings({ remotePort: 47821 }));
@@ -217,7 +217,7 @@ test('5b: sync while already running on the same port+mode does not re-listen', 
   }
 });
 
-test('5b: mode change restarts the server on the same port', async () => {
+test('mode change restarts the server on the same port', async () => {
   const { ctl } = mkCtl();
   try {
     ctl.sync(settings({ remotePort: 47831, remoteMode: 'tailscale' }));
@@ -235,7 +235,7 @@ test('5b: mode change restarts the server on the same port', async () => {
   }
 });
 
-test('5b: the queue never throws into the settings path', async () => {
+test('the queue never throws into the settings path', async () => {
   // A deps object that explodes must be logged, not thrown: sync() is called
   // from the settings-save path.
   const renderer = tmpRenderer();

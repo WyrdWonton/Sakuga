@@ -61,7 +61,7 @@ with source, audio, quality and folder.
 | --- | --- |
 | New episodes | Each episode the source lists after the rule is saved is downloaded |
 | Keep next | The next 1-10 unwatched episodes stay downloaded; finishing one queues the next |
-| Delete watched | Watched episodes of the title are deleted right away or after 1, 7 or 30 days |
+| Delete watched | Watched episodes of the title are deleted soon after watching (30 minutes) or after 1, 7 or 30 days |
 
 Episode lists are checked about every 30 minutes while Sakuga runs. Rules are listed, edited
 and paused under **Automatic** on the Downloads page. Manga rules work the same with

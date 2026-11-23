@@ -11,6 +11,13 @@ export const MAX_KEEP_AHEAD = 12;
 /** At most this many episodes are queued by one rule in one check. */
 export const MAX_QUEUE_PER_CHECK = 12;
 const DAY_MS = 24 * 60 * 60 * 1000;
+/**
+ * "Right away" still waits this long after an episode counts as watched: it
+ * counts at the watched threshold, while its ending may still be playing
+ * (and on Windows a file that is open cannot be deleted).
+ */
+export const DELETE_GRACE_MS = 30 * 60 * 1000;
+const waitFor = (days: number): number => Math.max(DELETE_GRACE_MS, days * DAY_MS);
 
 export interface DownloadRule {
   id: number;
@@ -79,7 +86,16 @@ export interface PlanInput {
 export interface Plan {
   queue: number[];
   baseline: number | null;
+  /** "new" episodes not queued because too many appeared at once */
+  skippedNew: number;
 }
+
+/**
+ * More "new" episodes than this in one check is not a release: the first
+ * list was short (a site hiccup) or a whole season was added. They are
+ * recorded as seen, not downloaded (keep-ahead still applies).
+ */
+export const MAX_NEW_AT_ONCE = 6;
 
 /** The numbers to queue for one rule, and its new baseline. */
 export function planRule(p: PlanInput): Plan {
@@ -87,10 +103,13 @@ export function planRule(p: PlanInput): Plan {
   const max = listed.length ? listed[listed.length - 1] : null;
   const want = new Set<number>();
   let baseline = p.baseline;
+  let skippedNew = 0;
   if (p.newEps) {
     if (baseline === null) baseline = max;
     else {
-      for (const n of listed) if (n > baseline) want.add(n);
+      const fresh = listed.filter((n) => n > (baseline as number));
+      if (fresh.length > MAX_NEW_AT_ONCE) skippedNew = fresh.length;
+      else for (const n of fresh) want.add(n);
       if (max !== null && max > baseline) baseline = max;
     }
   }
@@ -102,7 +121,7 @@ export function planRule(p: PlanInput): Plan {
     .filter((n) => !p.have.has(n))
     .sort((a, b) => a - b)
     .slice(0, MAX_QUEUE_PER_CHECK);
-  return { queue, baseline };
+  return { queue, baseline, skippedNew };
 }
 
 export function highestWatched(watched: Set<number>): number {
@@ -130,7 +149,7 @@ export function planCleanup(p: {
     const at = p.watchedAt.get(n);
     if (at === undefined) continue;
     if (p.keepAhead > 0 && n > h && n <= h + p.keepAhead) continue;
-    if (p.now - at >= p.deleteAfterDays * DAY_MS) out.push(n);
+    if (p.now - at >= waitFor(p.deleteAfterDays)) out.push(n);
   }
   return out.sort((a, b) => a - b);
 }
@@ -206,7 +225,7 @@ export function planPhoneKeep(p: {
     for (const n of phone) {
       if (!p.watched.has(n) || inWindow(n)) continue;
       const since = p.watchedSince.get(n);
-      if (since !== undefined && p.now - since >= p.removeAfterDays * DAY_MS) remove.push(n);
+      if (since !== undefined && p.now - since >= waitFor(p.removeAfterDays)) remove.push(n);
     }
   }
   return { save, queue, remove: remove.sort((a, b) => a - b) };

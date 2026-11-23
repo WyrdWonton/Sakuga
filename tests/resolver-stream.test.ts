@@ -19,7 +19,7 @@ import {
 import { classify } from '../core/remote/policy';
 import type { Stream } from '../shared/extension-api';
 
-test('3a: shouldResolveEmbed decision matrix', () => {
+test('shouldResolveEmbed decision matrix', () => {
   // non-embed results never resolve (they already play natively)
   assert.equal(shouldResolveEmbed('hls', 'always', true, false), false);
   assert.equal(shouldResolveEmbed('mp4', 'always', false, false), false);
@@ -37,7 +37,7 @@ test('3a: shouldResolveEmbed decision matrix', () => {
   assert.equal(shouldResolveEmbed('embed', 'auto', true, true), false);
 });
 
-test('4b: per-server override wins over scope + failure memory (off still wins)', () => {
+test('per-server override wins over scope + failure memory (off still wins)', () => {
   // force resolver: works even on a desktop auto scope, and overrides a
   // remembered failure (the user explicitly wants this server resolved)
   assert.equal(shouldResolveEmbed('embed', 'auto', false, false, true), true);
@@ -54,12 +54,12 @@ test('4b: per-server override wins over scope + failure memory (off still wins)'
   assert.equal(shouldResolveEmbed('embed', 'off', true, false, true), false);
 });
 
-test('3a: streamKey is ids only, never a URL', () => {
+test('streamKey is ids only, never a URL', () => {
   assert.equal(streamKey('anikoto', 'server-1'), 'anikoto::server-1');
   assert.equal(streamKey('reanime', 's2'), 'reanime::s2');
 });
 
-test('3a: toResolvedStream marks resolved and keeps the embed url', () => {
+test('toResolvedStream marks resolved and keeps the embed url', () => {
   const s = toResolvedStream(
     {
       kind: 'hls',
@@ -80,7 +80,7 @@ test('3a: toResolvedStream marks resolved and keeps the embed url', () => {
   ]);
 });
 
-test('3a: toFallbackStream keeps the embed url and records the reason', () => {
+test('toFallbackStream keeps the embed url and records the reason', () => {
   const embed: Stream = { url: 'https://embed.example/v.html', type: 'embed' };
   const out = toFallbackStream(embed, 'timeout');
   assert.equal(out.type, 'embed');
@@ -91,7 +91,7 @@ test('3a: toFallbackStream keeps the embed url and records the reason', () => {
   assert.equal(embed.resolverFailed, undefined);
 });
 
-test('3a: stream:get takes ids only (no URL argument exists)', () => {
+test('stream:get takes ids only (no URL argument exists)', () => {
   // The handler in core/ipc.ts must keep the ids-only signature
   // (extensionId, serverId) and validate both before doing anything else.
   const src = fs.readFileSync(path.join(__dirname, '../core/ipc.ts'), 'utf8');
@@ -113,7 +113,7 @@ test('3a: stream:get takes ids only (no URL argument exists)', () => {
   );
 });
 
-test('3a: stream:cancel is remote-allowed and stream:get stays allow', () => {
+test('stream:cancel is remote-allowed and stream:get stays allow', () => {
   // phones must be able to cancel an in-flight resolve; the stream call
   // itself stays allow (it only ever takes ids).
   assert.equal(classify('stream:cancel'), 'allow');

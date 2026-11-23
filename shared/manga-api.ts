@@ -123,6 +123,8 @@ export interface MangaSourceInfo {
   enabled: boolean;
   loadError?: string;
   userInstalled?: boolean;
+  /** installed from an extension repository */
+  fromRepo?: boolean;
 }
 export interface MangaDetailsInfo {
   title: string;

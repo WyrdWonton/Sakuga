@@ -79,3 +79,19 @@ test('a phone gets /local/ addresses in every answer', () => {
   const out = rewriteLocalForRemote({ ok: true, result: { url: 'sakugalocal://media/abc', list: [{ cover: 'sakugalocal://media/def' }], keep: 'https://x' } });
   assert.deepEqual(out, { ok: true, result: { url: '/local/abc', list: [{ cover: '/local/def' }], keep: 'https://x' } });
 });
+
+test('a phone plays a download from /local/, not through the stream proxy', async () => {
+  const { answerForRemote } = await import('../core/remote/api');
+  const { StreamProxy } = await import('../core/remote/proxy');
+  const proxy = new StreamProxy({ allowPrivateHosts: false });
+  const out = answerForRemote(
+    'anime:stream',
+    { ok: true, result: { url: 'sakugalocal://media/abc', type: 'mp4', subtitles: [{ url: 'sakugalocal://media/sub', lang: 'en', label: 'English' }] } },
+    proxy
+  ) as { result: { url: string; subtitles: Array<{ url: string }> } };
+  assert.equal(out.result.url, '/local/abc');
+  assert.equal(out.result.subtitles[0].url, '/local/sub');
+  // a web stream is still proxied
+  const web = answerForRemote('anime:stream', { ok: true, result: { url: 'https://cdn.example/v.mp4', type: 'mp4' } }, proxy) as { result: { url: string } };
+  assert.match(web.result.url, /^\/proxy\//);
+});

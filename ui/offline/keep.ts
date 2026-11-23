@@ -74,12 +74,18 @@ export async function runPhoneRules(): Promise<void> {
           if (it.present && !computer.has(it.number)) computer.set(it.number, { t, it });
         }
       }
-      // the phone's copies of this title (matched by the computer's item ids)
-      const mine = phoneItems.filter((i) => i.media === r.media && ids.has(i.id));
+      // the phone's copies of this title: by the computer's item ids, and by
+      // title, so a copy the computer has since deleted is still this title's
+      const keys = new Set(titles.map((t) => t.key));
+      if (r.anilistId) keys.add(`a${r.anilistId}`);
+      const mine = phoneItems.filter((i) => i.media === r.media && (ids.has(i.id) || keys.has(i.titleKey)));
       const watchedSince = new Map<number, number>();
       for (const i of mine) {
-        if (!watched.has(i.number)) continue;
-        seen[i.id] ??= now;
+        // watched: the computer says so, or the phone saw it watched before
+        // (a copy the computer no longer lists has no mark there)
+        if (watched.has(i.number)) seen[i.id] ??= now;
+        if (seen[i.id] === undefined) continue;
+        watched.add(i.number);
         watchedSince.set(i.number, seen[i.id]);
       }
       let listed: number[] | null = null;

@@ -39,7 +39,7 @@ function registeredChannels(): string[] {
 
 const registered = registeredChannels();
 
-test('1a: every registered channel is classified in the remote policy', () => {
+test('every registered channel is classified in the remote policy', () => {
   assert.ok(registered.length > 90, 'sanity: the parse must find the real channels');
   const unclassified = registered.filter((c) => classify(c) === undefined);
   assert.deepEqual(
@@ -49,13 +49,13 @@ test('1a: every registered channel is classified in the remote policy', () => {
   );
 });
 
-test('2a: remote:overview is desktop-only', () => {
+test('remote:overview is desktop-only', () => {
   // The combined panel poll replaces the four remote:* calls on desktop;
   // remote clients never poll it (the phone Settings shows a note).
   assert.equal(classify('remote:overview'), 'deny');
 });
 
-test('4b: embed ad-free control channels are remote-allowed (phone + desktop)', () => {
+test('embed ad-free control channels are remote-allowed (phone + desktop)', () => {
   // The embed view control (override + failure read + Try again) must work
   // on the phone too; all three are ids-only, no URLs.
   assert.equal(classify('resolver:override-get'), 'allow');
@@ -67,7 +67,7 @@ test('4b: embed ad-free control channels are remote-allowed (phone + desktop)', 
   assert.equal(classify('resolver:attempts'), 'deny');
 });
 
-test('1a: deny channels are refused by the dispatcher (generic error)', async () => {
+test('deny channels are refused by the dispatcher (generic error)', async () => {
   const deny = registered.filter((c) => classify(c) === 'deny');
   assert.ok(deny.length >= 7, 'sanity: expected the deny set');
   const handlers = new Map<string, IpcHandler>();
@@ -82,7 +82,7 @@ test('1a: deny channels are refused by the dispatcher (generic error)', async ()
   }
 });
 
-test('1a: unknown and unclassified channels get the same generic error', async () => {
+test('unknown and unclassified channels get the same generic error', async () => {
   const handlers = new Map<string, IpcHandler>();
   const expected = genericInvokeError();
   const r1 = await dispatch(handlers, 'nope:never-registered', []);
@@ -94,7 +94,7 @@ test('1a: unknown and unclassified channels get the same generic error', async (
   if (!r2.ok) assert.deepEqual(r2.error, expected);
 });
 
-test('1a: allow channels dispatch with a synthetic remote event', async () => {
+test('allow channels dispatch with a synthetic remote event', async () => {
   let sawEvent: unknown = null;
   let sawArgs: unknown[] = [];
   const handlers = new Map<string, IpcHandler>();
@@ -113,7 +113,7 @@ test('1a: allow channels dispatch with a synthetic remote event', async () => {
   assert.deepEqual(sawArgs, ['arg1']);
 });
 
-test('1a: argument size caps (2 MB default, 20 MB for upload)', async () => {
+test('argument size caps (2 MB default, 20 MB for upload)', async () => {
   const handlers = new Map<string, IpcHandler>();
   const big3mb = 'x'.repeat(3 * 1024 * 1024);
   handlers.set('progress:save', () => ({ ok: true }));
@@ -129,7 +129,7 @@ test('1a: argument size caps (2 MB default, 20 MB for upload)', async () => {
   assert.equal(upload.ok, true, '5 MB into an upload channel is under the 20 MB cap');
 });
 
-test('1a: handler errors come back as a clean message, no stack', async () => {
+test('handler errors come back as a clean message, no stack', async () => {
   const handlers = new Map<string, IpcHandler>();
   handlers.set('settings:get', () => {
     throw new Error('boom ' + new Error().stack);

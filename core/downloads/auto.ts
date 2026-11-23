@@ -11,6 +11,8 @@ import { planCleanup, planRule, type DownloadRule } from '../../shared/auto-down
 export const LIST_TTL_MS = 30 * 60 * 1000;
 const TICK_MS = 5 * 60 * 1000;
 const FETCH_AT_A_TIME = 2;
+/** a rule's job that has not finished within a week is no longer "its" for the notice */
+const QUEUED_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 
 export interface EpisodeRef {
   number: number;
@@ -46,8 +48,8 @@ export class AutoDownloads {
   private again = false;
   private timer: ReturnType<typeof setInterval> | null = null;
   private startTimer: ReturnType<typeof setTimeout> | null = null;
-  /** media|source|episodeId of jobs a rule queued (for the "downloaded" notice) */
-  private queued = new Set<string>();
+  /** media|source|episodeId -> when a rule queued it (for the "downloaded" notice) */
+  private queued = new Map<string, number>();
 
   constructor(private readonly d: AutoDeps) {}
 
@@ -75,7 +77,10 @@ export class AutoDownloads {
 
   /** True once for a job a rule queued. */
   takeQueued(media: string, sourceId: string, episodeId: string): boolean {
-    return this.queued.delete(`${media}|${sourceId}|${episodeId}`);
+    const k = `${media}|${sourceId}|${episodeId}`;
+    const at = this.queued.get(k);
+    this.queued.delete(k);
+    return at !== undefined && this.now() - at < QUEUED_TTL_MS;
   }
 
   /** Run every rule (coalesced: a kick during a run runs once more after it). */
@@ -144,11 +149,14 @@ export class AutoDownloads {
         have: this.d.have(r)
       });
       baseline = plan.baseline;
+      if (plan.skippedNew) error = `${plan.skippedNew} older ${r.media === 'manga' ? 'chapters' : 'episodes'} appeared at once and were not downloaded as new ones. Use Download for them.`;
       const items = plan.queue.map((n) => byNumber.get(n)).filter((e): e is EpisodeRef => !!e);
       if (items.length) {
         try {
           const res = this.d.enqueue(r, items);
-          for (const it of items) this.queued.add(`${r.media}|${r.sourceId}|${it.episodeId}`);
+          const now = this.now();
+          for (const [k, at] of this.queued) if (now - at >= QUEUED_TTL_MS) this.queued.delete(k);
+          for (const it of items) this.queued.set(`${r.media}|${r.sourceId}|${it.episodeId}`, now);
           this.d.log?.('auto: queued', { rule: r.id, numbers: items.map((i) => i.number), added: res.added });
         } catch (e) {
           error = e instanceof Error ? e.message : String(e);

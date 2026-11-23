@@ -145,7 +145,7 @@ function makeBridge(opts: {
 // Name parity — preload and remote bridge expose the same method names.
 // ---------------------------------------------------------------------------
 
-test('1e: preload and remote bridge expose exactly the same method names', () => {
+test('preload and remote bridge expose exactly the same method names', () => {
   // The type contract: every method signature declared on SakugaApi.
   const dts = fs.readFileSync(path.join(ROOT, 'ui', 'global.d.ts'), 'utf8');
   const dtsNames = [...dts.matchAll(/^  ([a-zA-Z0-9]+)\(/gm)].map(
@@ -212,7 +212,7 @@ test('1e: preload and remote bridge expose exactly the same method names', () =>
 // Call round-trip through the fake server.
 // ---------------------------------------------------------------------------
 
-test('1e: remote bridge round-trips calls through POST /api/invoke', async () => {
+test('remote bridge round-trips calls through POST /api/invoke', async () => {
   const { bridge, fetchEnv, esEnv } = makeBridge({});
   void esEnv; // stream left unopened: no timers
   fetchEnv.set((channel, args) => ({
@@ -259,7 +259,7 @@ test('1e: remote bridge round-trips calls through POST /api/invoke', async () =>
 // Events over the multiplexed SSE stream.
 // ---------------------------------------------------------------------------
 
-test('1e: remote bridge receives events over the stream and supports unsubscribe', async () => {
+test('remote bridge receives events over the stream and supports unsubscribe', async () => {
   const { bridge, states, esEnv } = makeBridge({});
   const es = esEnv.last();
   assert.strictEqual(es.url, '/api/events');
@@ -300,7 +300,7 @@ test('1e: remote bridge receives events over the stream and supports unsubscribe
 // 401 handling (pairing page trigger).
 // ---------------------------------------------------------------------------
 
-test('1e: 401 fires onUnauthenticated once and rejects the call', async () => {
+test('401 fires onUnauthenticated once and rejects the call', async () => {
   let unauth = 0;
   const { bridge, fetchEnv } = makeBridge({
     onUnauthenticated: () => {
@@ -324,7 +324,7 @@ test('1e: 401 fires onUnauthenticated once and rejects the call', async () => {
 // Reconnect with backoff after a stream failure.
 // ---------------------------------------------------------------------------
 
-test('1e: remote bridge reconnects with backoff after a stream failure', async () => {
+test('remote bridge reconnects with backoff after a stream failure', async () => {
   const { bridge, states, esEnv } = makeBridge({});
   void bridge;
   const es1 = esEnv.last();
@@ -341,7 +341,7 @@ test('1e: remote bridge reconnects with backoff after a stream failure', async (
   assert.deepStrictEqual(states, ['online', 'offline', 'connecting', 'online']);
 });
 
-test('1e: EventSource construction failure degrades to offline and recovers', async () => {
+test('EventSource construction failure degrades to offline and recovers', async () => {
   const base = makeFakeEventSource();
   let attempts = 0;
   class FlakyEventSource extends base.Class {
@@ -376,7 +376,7 @@ test('1e: EventSource construction failure degrades to offline and recovers', as
 // Per-bridge special handling.
 // ---------------------------------------------------------------------------
 
-test('1e: coverUrl remaps covercache:// URLs to /cover/', async () => {
+test('coverUrl remaps covercache:// URLs to /cover/', async () => {
   const coverUrl = 'https://img.example.com/anime/cover-123.jpg';
   const hash = crypto
     .createHash('sha256')
@@ -404,7 +404,7 @@ test('1e: coverUrl remaps covercache:// URLs to /cover/', async () => {
   assert.deepStrictEqual(parsed.args, [coverUrl]);
 });
 
-test('1e: special methods wrap positional args into objects', async () => {
+test('special methods wrap positional args into objects', async () => {
   const { bridge, fetchEnv } = makeBridge({});
   fetchEnv.set((channel, args) => ({ body: { ok: true, result: { channel, args } } }));
 
@@ -437,7 +437,7 @@ test('1e: special methods wrap positional args into objects', async () => {
   });
 });
 
-test('1e: remote log() is a no-op and bootTheme is null', async () => {
+test('remote log() is a no-op and bootTheme is null', async () => {
   const { bridge, fetchEnv } = makeBridge({});
   assert.strictEqual(bridge.bootTheme, null);
   const before = fetchEnv.calls.length;
@@ -457,7 +457,7 @@ test('1e: remote log() is a no-op and bootTheme is null', async () => {
 // browser stand-in for the denied channel.
 // ---------------------------------------------------------------------------
 
-test('2e: download results become browser downloads, content is stripped', async () => {
+test('download results become browser downloads, content is stripped', async () => {
   const fetchEnv = makeFakeFetch();
   fetchEnv.set((channel: string) => {
     if (channel === 'backup:export') {
@@ -532,7 +532,7 @@ test('2e: download results become browser downloads, content is stripped', async
   ]);
 });
 
-test('2e: openExternal opens https links only', async () => {
+test('openExternal opens https links only', async () => {
   const fetchEnv = makeFakeFetch();
   const esEnv = makeFakeEventSource();
   const opened: string[] = [];
@@ -558,7 +558,7 @@ test('2e: openExternal opens https links only', async () => {
   assert.deepEqual(opened, ['https://myanimelist.net/import.php']);
 });
 
-test('2f: serverProtectionRemoteList forwards to its channel', async () => {
+test('serverProtectionRemoteList forwards to its channel', async () => {
   const fetchEnv = makeFakeFetch();
   fetchEnv.set((channel: string) => {
     if (channel === 'server-protection:remote:list') {
@@ -593,7 +593,7 @@ test('2f: serverProtectionRemoteList forwards to its channel', async () => {
 // Retry force-reconnects the event stream immediately.
 // ---------------------------------------------------------------------------
 
-test('3d: registerRetry exposes an immediate stream reconnect', () => {
+test('registerRetry exposes an immediate stream reconnect', () => {
   let retry: (() => void) | null = null;
   const { states, esEnv } = makeBridge({
     registerRetry: (fn) => {
@@ -662,7 +662,7 @@ function makeQuietBridge(o: { silenceLimitMs?: number; watchdogMs?: number } = {
   return { bridge, states, esEnv, advance, settle, retry: () => retry, now: () => t };
 }
 
-test('5b: a stream that goes silent is reconnected without an error event', async () => {
+test('a stream that goes silent is reconnected without an error event', async () => {
   const b = makeQuietBridge();
   b.esEnv.last().emitOpen();
   assert.equal(b.states[b.states.length - 1], 'online');
@@ -677,7 +677,7 @@ test('5b: a stream that goes silent is reconnected without an error event', asyn
   assert.equal(b.states[b.states.length - 1], 'online', 'and it comes back online');
 });
 
-test('5b: a stream with traffic is never touched by the watchdog', async () => {
+test('a stream with traffic is never touched by the watchdog', async () => {
   const b = makeQuietBridge();
   const first = b.esEnv.last();
   first.emitOpen();
@@ -690,7 +690,7 @@ test('5b: a stream with traffic is never touched by the watchdog', async () => {
   assert.equal(b.esEnv.instances.length, 1, 'a live stream is left alone');
 });
 
-test('5b: the watchdog fires once per silence, not once per poll', async () => {
+test('the watchdog fires once per silence, not once per poll', async () => {
   const b = makeQuietBridge();
   b.esEnv.last().emitOpen();
   const before = b.esEnv.instances.length;
@@ -702,7 +702,7 @@ test('5b: the watchdog fires once per silence, not once per poll', async () => {
   assert.ok(created <= 2, `watchdog storm: ${created} streams opened`);
 });
 
-test('5b: a foreground return rewinds the silence clock (boot.ts glue)', async () => {
+test('a foreground return rewinds the silence clock (boot.ts glue)', async () => {
   const b = makeQuietBridge();
   b.esEnv.last().emitOpen();
   const before = b.esEnv.instances.length;
@@ -718,7 +718,7 @@ test('5b: a foreground return rewinds the silence clock (boot.ts glue)', async (
   );
 });
 
-test('5b: boot.ts reconnects the stream when the phone returns to the foreground', () => {
+test('boot.ts reconnects the stream when the phone returns to the foreground', () => {
   const src = fs.readFileSync(path.join(ROOT, 'ui', 'remote', 'boot.ts'), 'utf8');
   assert.match(src, /addEventListener\(\s*'visibilitychange'/, 'the listener exists');
   assert.match(src, /visibilityState\s*===\s*'visible'/, 'only on becoming visible');

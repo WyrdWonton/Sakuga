@@ -53,9 +53,12 @@ export function registerMangaIpc(ctx: AppContext): void {
   // Every manga source the app knows: loaded ones, and switched-off or
   // broken ones from the registry (so the Sources page can turn them back on).
   ipcMain.handle('manga:sources', () => {
-    const user = new Set(readUserRegistry(ctx.dataDirPath).map((m) => m.id));
+    const userList = readUserRegistry(ctx.dataDirPath);
+    const user = new Set(userList.map((m) => m.id));
+    const fromRepo = new Set(userList.filter((m) => m.repo).map((m) => m.id));
     const out = ctx.mangaLoaded.map((m) => ({
       userInstalled: user.has(m.metadata.id),
+      fromRepo: fromRepo.has(m.metadata.id),
       id: m.metadata.id,
       name: m.metadata.name,
       version: String(m.metadata.version ?? ''),
@@ -68,6 +71,7 @@ export function registerMangaIpc(ctx: AppContext): void {
       if (reg.kind !== 'manga' || ctx.mangaById.has(reg.folder)) continue;
       out.push({
         userInstalled: user.has(reg.folder),
+        fromRepo: fromRepo.has(reg.folder),
         id: reg.folder,
         name: reg.name || reg.folder,
         version: reg.version || '',

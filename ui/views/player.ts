@@ -10,7 +10,7 @@
  */
 import { PlayerUpscaler } from '../anime4k/player-upscale';
 import { openDownloadMenu } from '../download-menu';
-import { sourceName } from '../sources';
+import { sourceName, missingSourceBox, sourceState } from '../sources';
 import { ANIME4K_MODES, type Anime4kMode } from '../../shared/anime4k';
 import { viewScope } from '../lifecycle';
 import type Hls from 'hls.js';
@@ -2538,10 +2538,14 @@ export function playerView(root: HTMLElement, params?: string[]): HTMLElement {
           v?.pause();
           break;
         case 'seek':
-          if (v && c.value !== undefined) v.currentTime = Math.min(v.duration || c.value, c.value);
+          if (v && c.value !== undefined) v.currentTime = Number.isFinite(v.duration) && v.duration > 0 ? Math.min(v.duration, c.value) : c.value;
           break;
         case 'skip':
-          if (v && c.value !== undefined) v.currentTime = Math.max(0, Math.min(v.duration || 0, v.currentTime + c.value));
+          if (v && c.value !== undefined) {
+            const to = Math.max(0, v.currentTime + c.value);
+            // no known length yet (a stream still loading): only clamp at 0
+            v.currentTime = Number.isFinite(v.duration) && v.duration > 0 ? Math.min(v.duration, to) : to;
+          }
           break;
         case 'volume':
           if (v && c.value !== undefined) {
@@ -2633,6 +2637,13 @@ export function playerView(root: HTMLElement, params?: string[]): HTMLElement {
       libCover = det.cover;
     }
     if (eps === null || isExtensionError(eps)) {
+      const st = await sourceState(sourceId);
+      if (destroyed) return;
+      if (st !== 'ok') {
+        titleEl.textContent = animeTitle || 'Playback';
+        stage.appendChild(missingSourceBox(sourceId, st)).classList.add('player-missing-source');
+        return;
+      }
       showPanel(
         eps !== null && isExtensionError(eps) ? eps.message : 'Could not load episodes.'
       );

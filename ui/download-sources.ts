@@ -4,14 +4,14 @@
  * page (Change source, Download more).
  */
 import { episodeNumberMap } from '../shared/title-identity';
-import { sourceName } from './sources';
+import { sourceInstalled, sourceName } from './sources';
 import type { MenuSource } from './download-menu';
 
 /** Every enabled source that has this AniList title (not Downloads itself). */
 export async function sourcesOfTitle(media: 'anime' | 'manga', anilistId: number, title: string): Promise<MenuSource[]> {
   const found = media === 'manga' ? await window.sakuga.mangaFind(anilistId, [title]) : await window.sakuga.sourcesFind(anilistId, title, [title], '', null, false);
   return found.aliases
-    .filter((a) => a.sourceId !== 'local' && a.sourceId !== 'anilist')
+    .filter((a) => a.sourceId !== 'local' && a.sourceId !== 'anilist' && sourceInstalled(a.sourceId))
     .map((a) => ({ sourceId: a.sourceId, sourceName: sourceName(a.sourceId), animeId: a.animeId }));
 }
 

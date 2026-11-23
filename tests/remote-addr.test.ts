@@ -14,7 +14,7 @@ import {
   pairingCountdown
 } from '../shared/remote-addr';
 
-test('1g: isTailscaleIpv4 covers 100.64.0.0/10 and only that', () => {
+test('isTailscaleIpv4 covers 100.64.0.0/10 and only that', () => {
   for (const ok of ['100.64.0.1', '100.99.1.1', '100.127.255.254']) {
     assert.equal(isTailscaleIpv4(ok), true, ok);
   }
@@ -33,7 +33,7 @@ test('1g: isTailscaleIpv4 covers 100.64.0.0/10 and only that', () => {
   }
 });
 
-test('1g: isLanIpv4 covers 10/8, 172.16/12, 192.168/16 and only those', () => {
+test('isLanIpv4 covers 10/8, 172.16/12, 192.168/16 and only those', () => {
   for (const ok of [
     '10.0.0.1',
     '10.255.255.255',
@@ -61,7 +61,7 @@ test('1g: isLanIpv4 covers 10/8, 172.16/12, 192.168/16 and only those', () => {
   }
 });
 
-test('1g: classifyRemoteAddresses splits, dedupes, sorts, ignores IPv6/loopback/undefined', () => {
+test('classifyRemoteAddresses splits, dedupes, sorts, ignores IPv6/loopback/undefined', () => {
   const out = classifyRemoteAddresses({
     lo: [{ address: '127.0.0.1', family: 'IPv4' }],
     en0: [
@@ -81,7 +81,7 @@ test('1g: classifyRemoteAddresses splits, dedupes, sorts, ignores IPv6/loopback/
   });
 });
 
-test('1g: classifyRemoteAddresses with no family defaults to numeric check', () => {
+test('classifyRemoteAddresses with no family defaults to numeric check', () => {
   // No family at all: classification still works off the dotted-quad form;
   // IPv6 strings are rejected by the parser.
   const out = classifyRemoteAddresses({
@@ -90,11 +90,11 @@ test('1g: classifyRemoteAddresses with no family defaults to numeric check', () 
   assert.deepEqual(out, { tailscale: [], lan: ['192.168.0.9'] });
 });
 
-test('1g: classifyRemoteAddresses of empty input is empty', () => {
+test('classifyRemoteAddresses of empty input is empty', () => {
   assert.deepEqual(classifyRemoteAddresses({}), { tailscale: [], lan: [] });
 });
 
-test('1g: magicDnsFromTailscaleStatus parses Self.DNSName', () => {
+test('magicDnsFromTailscaleStatus parses Self.DNSName', () => {
   const text = JSON.stringify({
     BackendState: 'Running',
     Self: { DNSName: 'sakuga-abc12.ts.net.', Hostname: 'sakuga' }
@@ -102,7 +102,7 @@ test('1g: magicDnsFromTailscaleStatus parses Self.DNSName', () => {
   assert.equal(magicDnsFromTailscaleStatus(text), 'sakuga-abc12.ts.net');
 });
 
-test('1g: magicDnsFromTailscaleStatus is null on malformed input', () => {
+test('magicDnsFromTailscaleStatus is null on malformed input', () => {
   for (const bad of [
     'not json',
     '',
@@ -117,7 +117,7 @@ test('1g: magicDnsFromTailscaleStatus is null on malformed input', () => {
   }
 });
 
-test('1g: preferredRemoteAddress prefers Tailscale, then LAN, else null', () => {
+test('preferredRemoteAddress prefers Tailscale, then LAN, else null', () => {
   assert.equal(
     preferredRemoteAddress({ tailscale: ['100.64.1.1', '100.64.9.9'], lan: ['10.0.0.1'] }),
     '100.64.1.1'
@@ -129,7 +129,7 @@ test('1g: preferredRemoteAddress prefers Tailscale, then LAN, else null', () => 
   assert.equal(preferredRemoteAddress({ tailscale: [], lan: [] }), null);
 });
 
-test('1g: pairingCountdown formats mm:ss and clamps at 0:00', () => {
+test('pairingCountdown formats mm:ss and clamps at 0:00', () => {
   const now = 1_700_000_000_000;
   assert.equal(pairingCountdown(now + 299_999, now), '5:00');
   assert.equal(pairingCountdown(now + 59_000, now), '0:59');

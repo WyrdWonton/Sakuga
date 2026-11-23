@@ -170,7 +170,7 @@ function makeFakeFetch(impl: (url: string) => FakeUp | undefined) {
 
 // ---- SSRF (pure + proxy-level, injected resolver — no real DNS) ----
 
-test('1f: ssrf check rejects loopback/private/link-local/tailscale, allows public', async () => {
+test('ssrf check rejects loopback/private/link-local/tailscale, allows public', async () => {
   const resolver: IpResolver = async (h) => {
     if (h === 'public.example') return ['93.184.216.34'];
     if (h === 'evil.example') return ['192.168.1.5'];
@@ -227,7 +227,7 @@ test('1f: ssrf check rejects loopback/private/link-local/tailscale, allows publi
   assert.equal(isPrivateAddress('[2001:4860:4860::8888]'), false);
 });
 
-test('1f: proxy rejects a hostname that resolves to a private address (no upstream fetch)', async () => {
+test('proxy rejects a hostname that resolves to a private address (no upstream fetch)', async () => {
   const fake = makeFakeFetch(() => undefined); // any call would fail the test
   const check = createSsrfCheck({
     resolver: async () => ['192.168.1.5']
@@ -246,7 +246,7 @@ test('1f: proxy rejects a hostname that resolves to a private address (no upstre
   assert.deepStrictEqual(fake.calls, [], 'upstream must never be fetched');
 });
 
-test('1f: proxy rejects a redirect to a private address', async () => {
+test('proxy rejects a redirect to a private address', async () => {
   const fake = makeFakeFetch((url) => {
     if (url === 'http://ok.example/a')
       return {
@@ -275,7 +275,7 @@ test('1f: proxy rejects a redirect to a private address', async () => {
   assert.equal(fake.calls.length, 1, 'only the first hop may be fetched');
 });
 
-test('1f: proxy follows redirects between public hosts and serves the body', async () => {
+test('proxy follows redirects between public hosts and serves the body', async () => {
   const fake = makeFakeFetch((url) => {
     if (url === 'http://ok.example/a')
       return { status: 302, headers: { location: '/b' }, body: Buffer.alloc(0) };
@@ -311,7 +311,7 @@ test('1f: proxy follows redirects between public hosts and serves the body', asy
   ]);
 });
 
-test('1f: proxy rejects tampered, unknown, and expired signatures', async () => {
+test('proxy rejects tampered, unknown, and expired signatures', async () => {
   const fake = makeFakeFetch(() => ({
     status: 200,
     headers: { 'content-type': 'text/plain' },
@@ -358,7 +358,7 @@ test('1f: proxy rejects tampered, unknown, and expired signatures', async () => 
   assert.equal(proxy.active, 0);
 });
 
-test('1f: playlist over the size cap is rejected', async () => {
+test('playlist over the size cap is rejected', async () => {
   const big = Buffer.alloc(2048, 1);
   const fake = makeFakeFetch((url) =>
     url.endsWith('.m3u8')
@@ -664,7 +664,7 @@ async function invoke(
 
 const authOf = (env: FullEnv) => ({ Authorization: `Bearer ${env.token}` });
 
-test('1f: invoke rewrites hls/mp4 stream + subtitle URLs; embed is not proxied', async () => {
+test('invoke rewrites hls/mp4 stream + subtitle URLs; embed is not proxied', async () => {
   const env = await full();
   const hls = await invoke(env, 'hls');
   const h = hls.result;
@@ -683,7 +683,7 @@ test('1f: invoke rewrites hls/mp4 stream + subtitle URLs; embed is not proxied',
   assert.equal(emb.result.type, 'embed');
 });
 
-test('1f: playlist chain — variant playlists, keys, maps, and segments are rewritten', async () => {
+test('playlist chain — variant playlists, keys, maps, and segments are rewritten', async () => {
   const env = await full();
   const hls = await invoke(env, 'hls');
   const master = await req(env.port, 'GET', String(hls.result.url), authOf(env));
@@ -741,7 +741,7 @@ test('1f: playlist chain — variant playlists, keys, maps, and segments are rew
   assert.ok(sv.body.startsWith('WEBVTT'));
 });
 
-test('1f: range requests get 206 + content-range; plain GETs get full 200', async () => {
+test('range requests get 206 + content-range; plain GETs get full 200', async () => {
   const env = await full();
   const mp4 = await invoke(env, 'mp4');
   const p = String(mp4.result.url);
@@ -773,7 +773,7 @@ test('1f: range requests get 206 + content-range; plain GETs get full 200', asyn
   );
 });
 
-test('1f: concurrency cap — extra proxied request gets 503, slots are released', async () => {
+test('concurrency cap — extra proxied request gets 503, slots are released', async () => {
   const env = await full();
   const a = await invoke(env, 'hang');
   const b = await invoke(env, 'hang');
@@ -808,7 +808,7 @@ test('1f: concurrency cap — extra proxied request gets 503, slots are released
   assert.equal(env.proxy.active, 0);
 });
 
-test('1f: client disconnect aborts the upstream fetch', async () => {
+test('client disconnect aborts the upstream fetch', async () => {
   const env = await full();
   const h = await invoke(env, 'hang');
   const opensBefore = env.upstream.hang.opens;
@@ -827,7 +827,7 @@ test('1f: client disconnect aborts the upstream fetch', async () => {
   );
 });
 
-test('1f: upstream redirects are followed for proxied media', async () => {
+test('upstream redirects are followed for proxied media', async () => {
   const env = await full();
   const r = await invoke(env, 'redir');
   const res = await req(env.port, 'GET', String(r.result.url), authOf(env));
@@ -836,7 +836,7 @@ test('1f: upstream redirects are followed for proxied media', async () => {
   assert.ok(Buffer.from(res.body, 'utf8').equals(env.upstream.seg001));
 });
 
-test('1f: /proxy and /cover require auth; cached cover is served; unknown cover 404s', async () => {
+test('/proxy and /cover require auth; cached cover is served; unknown cover 404s', async () => {
   const env = await full();
   const hls = await invoke(env, 'hls');
 
@@ -871,7 +871,7 @@ test('1f: /proxy and /cover require auth; cached cover is served; unknown cover 
   assert.equal(cov404.status, 404);
 });
 
-test('1f: teardown', async () => {
+test('teardown', async () => {
   if (shared) {
     const s = shared;
     shared = null;
