@@ -52,3 +52,5 @@ MIT, see [LICENSE](LICENSE). Bundled fonts are under the SIL Open Font License
 
 Sakuga does not host or distribute any media. Sources are third-party websites accessed
 through extensions; their availability and content are the responsibility of those sites.
+
+*AI used for extensions, code organization, code comments, unit test, documentation, bugs. Anything AI does is reviewed and tested before implementation. Model used - Qwen-flash-next MoE via strata
