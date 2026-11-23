@@ -1,5 +1,5 @@
 /**
- * Step 1e: strict-mode sandbox decision helpers (core/embed-strict.ts).
+ * Strict-mode sandbox decision helpers (core/embed-strict.ts).
  * Pure logic + module state round-trip. No electron, no network.
  */
 import assert from 'node:assert/strict';

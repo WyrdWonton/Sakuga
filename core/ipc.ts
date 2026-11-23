@@ -1,6 +1,7 @@
 /**
  * IPC wiring: registers all invoke handlers the renderer uses.
  */
+import { usedSourceIds } from '../db/downloads';
 import { importFromAnilist } from './anilist/import';
 import { createAutoSync } from './anilist/autosync';
 import { addIpcDoneListener } from './log/ipc-log';
@@ -250,6 +251,10 @@ export interface AppContext {
   internalManga?: LoadedMangaExtension[];
   /** the download system (core/downloads/service.ts) */
   downloads?: import('./downloads/service').DownloadService;
+  /** extension repositories */
+  repos?: import('./extensions/repos').ExtensionRepos;
+  /** reload the extension list in place (set by registerIpc) */
+  applyReport?: (report: ReturnType<typeof loadExtensions>) => void;
   /** Called after settings are saved so main can react. */
   onSettingsSaved?: (settings: SettingsData) => void;
   /** Apply protection settings to the running adblock engine. */
@@ -260,7 +265,7 @@ export interface AppContext {
   trayStatus?: () => TrayStatus;
   /** Settings > Remote access panel deps. */
   remote?: RemotePanelDeps;
-  /** Step 3c: rejection ring + proxy counters for the diagnostics section. */
+  /** Rejection ring + proxy counters for the diagnostics section. */
   remoteDiagnostics?: () => {
     rejections: RawRejection[];
     proxy: { active: number; issued: number; served: number; failed: number };
@@ -291,7 +296,7 @@ export interface AppContext {
 /** Backing services for the remote access panel, injected from main.ts. */
 export interface RemotePanelDeps {
   status(): { running: boolean; port: number; error: string | null };
-  /** Step 3d: live open connections (Settings panel indicator). */
+  /** Live open connections (Settings panel indicator). */
   connected(): number;
   pairing(): RemotePairingInfo | null;
   createPairing(): RemotePairingInfo;
@@ -320,7 +325,7 @@ function sanitizeProtectionOffSites(v: unknown): string[] {
   return out;
 }
 
-/** Step 3c: redacted remote access section for the environment snapshot. */
+/** Redacted remote access section for the environment snapshot. */
 async function buildRemoteDiagnostics(ctx: AppContext): Promise<RemoteDiagnostics> {
   const settings = loadSettings(ctx.dataDirPath);
   const status =
@@ -403,6 +408,66 @@ function selfTestDeps(ctx: AppContext): SelfTestDeps {
   };
 }
 
+
+/**
+ * Store an extension file as a user extension: it is staged in a temp
+ * folder, required and metadata-checked there, and only then moved into
+ * <dataDir>/extensions/<id>/. A file that then fails to load is removed again.
+ */
+export function installSnapshot(
+  ctx: AppContext,
+  p: { fileContents: string; sourceUrl: string; rawUrl: string; repo?: string; expectId?: string; reload?: boolean }
+): { id: string; name: string } {
+  const staging = path.join(ctx.dataDirPath, 'extensions', '.install-tmp-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8));
+  try {
+    fs.mkdirSync(staging, { recursive: true });
+    fs.writeFileSync(path.join(staging, 'index.js'), p.fileContents);
+    let mod: unknown;
+    try {
+      // eslint-disable-next-line @typescript-eslint/no-var-requires
+      mod = require(path.join(staging, 'index.js'));
+    } catch (e) {
+      throw new Error('The extension file failed to load: ' + (e instanceof Error ? e.message : String(e)));
+    }
+    if (!mod || typeof mod !== 'object') throw new Error('The extension file does not export an object.');
+    const md = (mod as { metadata?: unknown }).metadata;
+    if (!md || typeof md !== 'object') throw new Error('The extension has no metadata object.');
+    const meta = md as { id?: unknown; name?: unknown; version?: unknown; type?: unknown };
+    if (typeof meta.id !== 'string' || !isValidExtensionId(meta.id)) throw new Error('metadata.id must match [a-z0-9_-] so it can be installed.');
+    if (p.expectId && meta.id !== p.expectId) throw new Error(`The file says it is "${meta.id}", the repository says "${p.expectId}". Not installed.`);
+    if (bundledFolderNames(ctx.extensionsRoot).has(meta.id)) throw new Error('An extension with this id is already part of Sakuga.');
+    const isManga = meta.type === 'manga' || typeof (mod as { getChapters?: unknown }).getChapters === 'function';
+    const res = installUserExtension({
+      dataDir: ctx.dataDirPath,
+      extensionsRoot: ctx.extensionsRoot,
+      id: meta.id,
+      name: String(meta.name ?? meta.id),
+      version: String(meta.version ?? ''),
+      sourceUrl: p.sourceUrl,
+      rawUrl: p.rawUrl,
+      fileContents: p.fileContents,
+      kind: isManga ? 'manga' : 'anime',
+      ...(p.repo ? { repo: p.repo } : {})
+    });
+    if (!res.ok) throw new Error(res.message);
+    const report = loadExtensions(ctx.extensionsRoot, 30000, ctx.dataDirPath);
+    ctx.applyReport?.(report);
+    if (!ctx.byId.has(meta.id) && !ctx.mangaById.has(meta.id)) {
+      removeUserExtension(ctx.dataDirPath, meta.id);
+      ctx.applyReport?.(loadExtensions(ctx.extensionsRoot, 30000, ctx.dataDirPath));
+      throw new Error((ctx.failures[meta.id] ? ctx.failures[meta.id] + ': ' : '') + 'the extension was stored but failed to load.');
+    }
+    return { id: meta.id, name: String(meta.name ?? meta.id) };
+  } finally {
+    try {
+      delete require.cache[require.resolve(path.join(staging, 'index.js'))];
+    } catch {
+      /* never loaded */
+    }
+    fs.rmSync(staging, { recursive: true, force: true });
+  }
+}
+
 export function registerIpc(ctx: AppContext): void {
   // automatic AniList sync listens to the calls that change an entry.
   const autoSync = createAutoSync({
@@ -473,6 +538,7 @@ export function registerIpc(ctx: AppContext): void {
    * rebuilt here as well (extension enable/disable/install/remove all change
    * which rules apply to a request).
    */
+  ctx.applyReport = (r) => applyExtensionsReport(r);
   function applyExtensionsReport(report: ReturnType<typeof loadExtensions>): void {
     ctx.loaded = report.loaded;
     ctx.byId.clear();
@@ -577,7 +643,7 @@ export function registerIpc(ctx: AppContext): void {
   ipcMain.handle('diagnostics:save-report', async (e, content: unknown, name: unknown) => {
     const suggested =
       typeof name === 'string' && name.trim() ? name.trim() : 'sakuga-report.md';
-    // 2e: remote clients download the report from the returned content.
+    // Remote clients download the report from the returned content.
     if ((e as { remote?: boolean }).remote === true) {
       return {
         filename: suggested,
@@ -683,12 +749,9 @@ export function registerIpc(ctx: AppContext): void {
   );
 
   // install only after the renderer's final confirmation.
-  // The bytes must still hash to the previewed SHA-256. The file is staged
-  // in a temp folder, required and metadata-checked there, and only then
-  // moved into <dataDir>/extensions/<id>/ via installUserExtension. Any
-  // failure deletes the staged and installed files and the registry entry.
-  // Remote clients can never reach this channel: the 'extensions:install'
-  // deny prefix in core/remote/policy.ts covers it.
+  // The bytes must still hash to the previewed SHA-256. Remote clients can
+  // never reach this channel: the 'extensions:install' deny prefix in
+  // core/remote/policy.ts covers it.
   ipcMain.handle(
     'extensions:install:confirm',
     (
@@ -700,90 +763,96 @@ export function registerIpc(ctx: AppContext): void {
         fileContents: string;
       }
     ): { id: string; name: string } => {
-      const fileContents =
-        typeof p?.fileContents === 'string' ? p.fileContents : '';
-      const sha = crypto
-        .createHash('sha256')
-        .update(fileContents, 'utf8')
-        .digest('hex');
+      const fileContents = typeof p?.fileContents === 'string' ? p.fileContents : '';
+      const sha = crypto.createHash('sha256').update(fileContents, 'utf8').digest('hex');
       if (sha !== String(p?.sha256 ?? '')) {
         throw new Error('The file changed since the preview. Preview again.');
       }
-      const staging = path.join(
-        ctx.dataDirPath,
-        'extensions',
-        '.install-tmp-' + Date.now()
-      );
-      try {
-        fs.mkdirSync(staging, { recursive: true });
-        fs.writeFileSync(path.join(staging, 'index.js'), fileContents);
-        // Load + read metadata before anything is registered.
-        // eslint-disable-next-line @typescript-eslint/no-var-requires
-        let mod: unknown;
-        try {
-          mod = require(path.join(staging, 'index.js'));
-        } catch (e) {
-          throw new Error(
-            'The extension file failed to load: ' +
-              (e instanceof Error ? e.message : String(e))
-          );
-        }
-        if (!mod || typeof mod !== 'object') {
-          throw new Error('The extension file does not export an object.');
-        }
-        const md = (mod as { metadata?: unknown }).metadata;
-        if (!md || typeof md !== 'object') {
-          throw new Error('The extension has no metadata object.');
-        }
-        const meta = md as { id?: unknown; name?: unknown; version?: unknown };
-        if (typeof meta.id !== 'string' || !isValidExtensionId(meta.id)) {
-          throw new Error(
-            'metadata.id must match [a-z0-9_-] so it can be installed.'
-          );
-        }
-        if (bundledFolderNames(ctx.extensionsRoot).has(meta.id)) {
-          throw new Error(
-            'An extension with this id is already bundled with Sakuga.'
-          );
-        }
-        const res = installUserExtension({
-          dataDir: ctx.dataDirPath,
-          extensionsRoot: ctx.extensionsRoot,
-          id: meta.id,
-          name: String(meta.name ?? meta.id),
-          version: String(meta.version ?? ''),
-          sourceUrl: String(p?.sourceUrl ?? ''),
-          rawUrl: String(p?.rawUrl ?? ''),
-          fileContents,
-          kind: (md as { type?: unknown }).type === 'manga' ? 'manga' : 'anime'
-        });
-        if (!res.ok) throw new Error(res.message);
-        // Reload in place; the new extension must come up loaded, otherwise
-        // undo the install (delete files + registry entry) and report it.
-        const report = loadExtensions(ctx.extensionsRoot, 30000, ctx.dataDirPath);
-        applyExtensionsReport(report);
-        if (!ctx.byId.has(meta.id) && !ctx.mangaById.has(meta.id)) {
-          removeUserExtension(ctx.dataDirPath, meta.id);
-          const report2 = loadExtensions(
-            ctx.extensionsRoot,
-            30000,
-            ctx.dataDirPath
-          );
-          applyExtensionsReport(report2);
-          throw new Error('The extension was stored but failed to load.');
-        }
-        return { id: meta.id, name: String(meta.name ?? meta.id) };
-      } finally {
-        // the staged copy was required once to read its metadata
-        try {
-          delete require.cache[require.resolve(path.join(staging, 'index.js'))];
-        } catch {
-          /* never loaded */
-        }
-        fs.rmSync(staging, { recursive: true, force: true });
-      }
+      return installSnapshot(ctx, { fileContents, sourceUrl: String(p?.sourceUrl ?? ''), rawUrl: String(p?.rawUrl ?? '') });
     }
   );
+
+  // ---- extension repositories (core/extensions/repos.ts) ----
+  // Phones cannot reach these: the 'repos:' channels are denied in the
+  // remote policy.
+  const repos = ctx.repos;
+  if (repos) {
+    const reposState = () => ({
+      repos: repos.list().map((r) => ({
+        url: r.url,
+        official: r.official,
+        name: r.index?.name ?? '',
+        count: r.index?.extensions.length ?? 0,
+        error: r.error,
+        checkedAt: r.checkedAt
+      })),
+      rows: repos.rows(),
+      autoUpdate: loadSettings(ctx.dataDirPath).extensionAutoUpdate === true,
+      sourcesDismissed: loadSettings(ctx.dataDirPath).sourcesPromptDismissed === true,
+      usedIds: usedSourceIds(),
+      installedIds: [...ctx.byId.keys(), ...ctx.mangaById.keys()]
+    });
+    ipcMain.handle('repos:state', () => reposState());
+    ipcMain.handle('repos:refresh', async () => {
+      await repos.refresh();
+      emitEvent('repos:changed', null, { desktopOnly: true });
+      return reposState();
+    });
+    ipcMain.handle('repos:add', async (_e, url: unknown) => {
+      const u = repos.addRepo(String(url ?? ''));
+      await repos.refresh(u);
+      return reposState();
+    });
+    ipcMain.handle('repos:remove', (_e, url: unknown) => {
+      repos.removeRepo(String(url ?? ''));
+      return reposState();
+    });
+    // download and check one extension; the code is shown before it is stored
+    ipcMain.handle('repos:preview', async (_e, repo: unknown, id: unknown) => {
+      const got = await repos.download(String(repo ?? ''), String(id ?? ''));
+      return {
+        repo: String(repo),
+        id: got.ext.id,
+        name: got.ext.name,
+        version: got.ext.version,
+        size: got.ext.size,
+        sha256: got.ext.sha256,
+        official: got.official,
+        changes: got.ext.changes,
+        source: got.text
+      };
+    });
+    // install (or update) from a repository; each item is downloaded and
+    // checked again, so nothing the index does not vouch for is stored
+    ipcMain.handle('repos:install', async (_e, items: unknown) => {
+      const list = (Array.isArray(items) ? items : []).slice(0, 50) as Array<{ repo?: unknown; id?: unknown }>;
+      const out: Array<{ id: string; ok: boolean; message?: string }> = [];
+      for (const it of list) {
+        const repo = String(it?.repo ?? '');
+        const id = String(it?.id ?? '');
+        try {
+          const got = await repos.download(repo, id);
+          installSnapshot(ctx, { fileContents: got.text, sourceUrl: got.ext.url, rawUrl: got.ext.url, repo, expectId: got.ext.id, reload: false });
+          out.push({ id, ok: true });
+        } catch (e) {
+          out.push({ id, ok: false, message: e instanceof Error ? e.message : String(e) });
+        }
+      }
+      applyExtensionsReport(loadExtensions(ctx.extensionsRoot, 30000, ctx.dataDirPath));
+      emitEvent('repos:changed', null, { desktopOnly: true });
+      return out;
+    });
+    ipcMain.handle('repos:settings', (_e, patch: unknown) => {
+      const p = (patch ?? {}) as { autoUpdate?: unknown; sourcesDismissed?: unknown };
+      const s = loadSettings(ctx.dataDirPath);
+      saveSettings(ctx.dataDirPath, {
+        ...s,
+        ...(p.autoUpdate !== undefined ? { extensionAutoUpdate: p.autoUpdate === true } : {}),
+        ...(p.sourcesDismissed !== undefined ? { sourcesPromptDismissed: p.sourcesDismissed === true } : {})
+      });
+      return reposState();
+    });
+  }
 
   // ---- source health ----
   ipcMain.handle(
@@ -1255,7 +1324,7 @@ export function registerIpc(ctx: AppContext): void {
   });
 
   // ---- Remote access panel ----
-  // Step 3c: main.ts assigns ctx.remote AFTER registerIpc() runs, so the
+  // Main.ts assigns ctx.remote AFTER registerIpc() runs, so the
   // panel handlers resolve the deps lazily at invoke time.
   const requireRemoteDeps = (): RemotePanelDeps => {
     const rd = ctx.remote;
@@ -1793,7 +1862,7 @@ export function registerIpc(ctx: AppContext): void {
       fs.writeFileSync(pick.filePath, xml, 'utf8');
       return { ok: true, cancelled: false, count: rows.length, path: pick.filePath };
     }
-    // 2e: remote clients get the XML as a browser download (no dialog).
+    // Remote clients get the XML as a browser download (no dialog).
     if ((e as { remote?: boolean }).remote === true) {
       const rows = collectExportRows(include);
       const xml = buildMalXml(rows, updateExisting, includeExtras);
@@ -1888,7 +1957,7 @@ export function registerIpc(ctx: AppContext): void {
 
   ipcMain.handle('backup:export', async (e) => {
     const when = new Date().toISOString().slice(0, 10);
-    // 2e: remote clients get the backup JSON as a browser download.
+    // Remote clients get the backup JSON as a browser download.
     if ((e as { remote?: boolean }).remote === true) {
       const file = buildBackup(app.getVersion(), ctx.dataDirPath);
       return {
@@ -1963,7 +2032,7 @@ export function registerIpc(ctx: AppContext): void {
     if (mode !== 'replace' && mode !== 'merge') {
       return { ok: false, error: 'Invalid import mode.' };
     }
-    // 2e: remote uploads send the file TEXT (a browser has no local path);
+    // Remote uploads send the file TEXT (a browser has no local path);
     // desktop sends a path returned by backup:import:pick.
     let value: unknown;
     if (typeof a.content === 'string' && a.content.length > 0) {
@@ -2296,7 +2365,12 @@ export function registerIpc(ctx: AppContext): void {
       duration: number,
       completed: boolean,
       episodeNumber: number | null
-    ) => saveProgress(sourceId, animeId, episodeId, position, duration, completed, episodeNumber)
+    ) => {
+      const r = saveProgress(sourceId, animeId, episodeId, position, duration, completed, episodeNumber);
+      // a finished episode moves the keep-ahead window of automatic downloads
+      if (completed) void ctx.downloads?.auto.kick();
+      return r;
+    }
   );
   ipcMain.handle(
     'progress:clear',
@@ -2472,7 +2546,7 @@ ipcMain.handle(
     }
   );
 
-  // Step 2b: watch history for the History tab (playback events only).
+  // Watch history for the History tab (playback events only).
   ipcMain.handle(
     'history:list',
     (_e, limit?: number, beforeId?: number, media?: unknown) => {
@@ -2497,7 +2571,7 @@ ipcMain.handle(
   );
   ipcMain.handle('history:clear', (_e, media?: unknown) => clearWatchEvents(isLibraryMedia(media) ? media : null));
 
-  // Step 2c: aggregated library statistics (offline, main process).
+  // Aggregated library statistics (offline, main process).
   ipcMain.handle('stats:get', (_e, media?: unknown): StatsSummary =>
     buildStatsSummary(Date.now(), media === 'manga' ? 'manga' : 'anime')
   );

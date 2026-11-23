@@ -1,5 +1,5 @@
 /**
- * Step 2c: pure Statistics-tab aggregation functions.
+ * Pure Statistics-tab aggregation functions.
  */
 import { test } from 'node:test';
 import assert from 'node:assert';

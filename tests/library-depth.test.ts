@@ -1,5 +1,5 @@
 /**
- * Step 12a: library depth data (score, notes, dates, favorite, tags).
+ * Library depth data (score, notes, dates, favorite, tags).
  *
  * Includes the design-required test with a migrated old-style database:
  * a v13 install opened through the app must arrive at the latest schema

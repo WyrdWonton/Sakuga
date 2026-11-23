@@ -119,9 +119,27 @@ export const POLICY: Record<string, ChannelClass> = {
   'downloads:folders:set': 'allow',
   'downloads:settings': 'allow',
   'downloads:rescan': 'allow',
+  'downloads:rule:get': 'allow',
+  'downloads:rule:set': 'allow',
+  'downloads:rule:remove': 'allow',
+  'downloads:auto:pause': 'allow',
   'offline:sync': 'allow',
   // updating the computer's app is done on the computer
   'update:status': 'deny',
+  // the phone remote: phones read the computer's player and send commands;
+  // only the computer's own player publishes its state
+  'player:state': 'deny',
+  // extension repositories: installing code is for the computer only
+  'repos:state': 'deny',
+  'repos:refresh': 'deny',
+  'repos:add': 'deny',
+  'repos:remove': 'deny',
+  'repos:preview': 'deny',
+  'repos:install': 'deny',
+  'repos:settings': 'deny',
+  'player:state:get': 'allow',
+  'player:remote': 'allow',
+  'player:playOnComputer': 'allow',
   'update:check': 'deny',
   'update:download': 'deny',
   'update:install': 'deny',

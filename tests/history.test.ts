@@ -1,5 +1,5 @@
 /**
- * Step 2b: pure History-tab helpers (day grouping, labels, times) plus the
+ * Pure History-tab helpers (day grouping, labels, times) plus the
  * playback-only origin filter used by the History timeline.
  */
 import { test } from 'node:test';

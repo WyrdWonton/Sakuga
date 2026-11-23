@@ -52,6 +52,10 @@ const DEFAULTS: SettingsData = {
   remoteMode: 'tailscale',
   remotePort: 47800,
   remoteKeepAwake: false,
+  remoteControlPlayback: true,
+  extensionRepos: [],
+  extensionAutoUpdate: false,
+  sourcesPromptDismissed: false,
   remoteExtraHosts: [],
   // manga
   mangaLanguages: ['en'],
@@ -70,6 +74,7 @@ const DEFAULTS: SettingsData = {
   downloadQuality: 'highest',
   downloadAudio: 'none',
   downloadPlayChoice: 'ask',
+  autoDownloadsPaused: false,
   mangaCacheSizeMB: 1024,
   mangaCacheAutoClear: true,
   readerWidth: 900,

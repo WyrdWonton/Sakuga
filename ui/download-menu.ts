@@ -8,6 +8,8 @@ import { flashMessage } from './toast';
 import { nextEpisodes, type DownloadAudio, type QualityPref } from '../shared/downloads';
 import { offlineCapable } from './offline/store';
 import { addPendingPhone } from './offline/pending';
+import { phoneKeepSection, ruleEditor, saveRule } from './auto-rule';
+import { ruleSummary, type DownloadRule } from '../shared/auto-downloads';
 
 export interface MenuSource {
   sourceId: string;
@@ -114,6 +116,7 @@ export async function openDownloadMenu(o: DownloadMenuOptions): Promise<void> {
       source = sources[Number(sel.value)] ?? sources[0];
       list = null;
       if (which === 'pick') void paintPicker();
+      void loadRule();
     });
   } else {
     srcRow.appendChild(el('p', 'xp-hint', `From ${source.sourceName}.`));
@@ -189,6 +192,74 @@ export async function openDownloadMenu(o: DownloadMenuOptions): Promise<void> {
   const qualSel = o.media === 'anime' ? mkSel<QualityPref>('Quality', s.quality, [['highest', 'Highest available'], ['1080p', '1080p or lower'], ['720p', '720p or lower'], ['480p', '480p or lower']]) : null;
   const folderSel = s.folders.length > 1 ? mkSel<string>('Folder', s.defaultFolder ?? s.folders[0], s.folders.map((f) => [f, f])) : null;
   box.appendChild(opts);
+
+  // ---- automatic downloads (this source, with the audio / quality / folder above) ----
+  const auto = el('details', 'dl-auto');
+  const autoSum = el('summary', 'dl-auto-summary');
+  const autoTitle = el('span', undefined, 'Automatic downloads');
+  const autoState = el('span', 'dl-auto-state xp-hint', '');
+  autoSum.append(autoTitle, autoState);
+  auto.appendChild(autoSum);
+  const editor = ruleEditor(o.media, null);
+  auto.appendChild(editor.root);
+  const autoBtns = el('div', 'dl-auto-actions');
+  const saveBtn = el('button', 'btn btn-primary dl-auto-save', 'Save rule');
+  const offBtn = el('button', 'btn dl-auto-off', 'Turn off');
+  saveBtn.type = 'button';
+  offBtn.type = 'button';
+  autoBtns.append(saveBtn, offBtn);
+  auto.appendChild(autoBtns);
+  box.appendChild(auto);
+  if (isRemote() && offlineCapable()) {
+    box.appendChild(phoneKeepSection({ media: o.media, anilistId: o.anilistId, title: o.title, cover: o.cover, source: () => ({ sourceId: source.sourceId, animeId: source.animeId }) }));
+  }
+  let rule: DownloadRule | null = null;
+  const paintRule = (): void => {
+    autoState.textContent = rule ? ruleSummary(rule) : 'Off';
+    offBtn.hidden = !rule;
+  };
+  async function loadRule(): Promise<void> {
+    try {
+      rule = await window.sakuga.downloadsRuleGet(o.media, source.sourceId, source.animeId);
+    } catch {
+      rule = null;
+    }
+    editor.set(rule);
+    paintRule();
+  }
+  void loadRule();
+  saveBtn.addEventListener('click', () => {
+    void saveRule({
+      media: o.media,
+      anilistId: o.anilistId,
+      sourceId: source.sourceId,
+      animeId: source.animeId,
+      title: o.title,
+      cover: o.cover,
+      audio: audioSel ? (audioSel.value === 'none' ? null : (audioSel.value as DownloadAudio)) : null,
+      quality: (qualSel?.value as QualityPref) ?? 'highest',
+      folder: folderSel?.value ?? null,
+      ...editor.value()
+    }).then((r) => {
+      if (r !== undefined) {
+        rule = r;
+        editor.set(rule);
+        paintRule();
+      }
+    });
+  });
+  offBtn.addEventListener('click', () => {
+    if (!rule) return;
+    void window.sakuga.downloadsRuleRemove(rule.id).then(
+      () => {
+        rule = null;
+        editor.set(null);
+        paintRule();
+        flashMessage('Automatic downloads are off for this title.');
+      },
+      (e) => flashMessage(e instanceof Error ? e.message : String(e))
+    );
+  });
 
   const go = (toPhone: boolean): void => {
     void (async () => {

@@ -126,10 +126,16 @@ const probeUrl = process.env.SAKUGA_EMBED_PROBE_URL;
 const probeMode = !!probeOut;
 const out = probeMode ? probeOut : path.join(dir, 'result.json');
 
+// the walk opens manga pages (MangaDex): it needs the sources. They come
+// from SAKUGA_EXTENSIONS_DIR (for example a clone of the extensions
+// repository), else from a sources/ folder next to the project when there is one
+const sourcesDir = process.env.SAKUGA_EXTENSIONS_DIR || (existsSync(path.join(root, 'sources')) ? path.join(root, 'sources') : '');
+if (!sourcesDir) console.log('note: no SAKUGA_EXTENSIONS_DIR; the manga pages will show "source not loaded"');
 const env = {
   ...process.env,
   SAKUGA_DATA_DIR: dir,
-  SAKUGA_ENABLE_MOCK: '1'
+  SAKUGA_ENABLE_MOCK: '1',
+  ...(sourcesDir ? { SAKUGA_EXTENSIONS_DIR: sourcesDir } : {})
 };
 for (const k of [
   'SAKUGA_SCREENSHOT',

@@ -9,7 +9,7 @@
 | Discover | Trending, popular and seasonal lists, and recommendations |
 | Downloads | The download queue, downloaded titles, storage and download folders |
 | Export | MyAnimeList file export, AniList export, import and automatic sync |
-| Sources | Installed sources, their order and default, server preferences, Install from URL |
+| Sources | Installed sources, their order and default, server preferences, Get sources (repositories and updates), Install from URL |
 | Settings | Playback, appearance, library, notifications, data, privacy, phone access, updates |
 
 The **Anime | Manga** switch in the top bar switches every page between anime and manga.
@@ -20,8 +20,10 @@ A title page belongs to an AniList entry. Pick an episode or chapter, then a sou
 **Where to watch** / **Where to read**. The same title from several sources is one library
 entry, and progress is kept by episode number, so changing source keeps your place.
 
-Sources are third-party websites handled by extensions. They can be slow, change or go
-offline; use another source when one fails. **Sources** shows what each source offers (sub,
+Sources are third-party websites handled by extensions, installed from the official
+extension repository on first launch or later under **Sources → Get sources**. They can be
+slow, change or go offline; use another source when one fails. Source fixes arrive as
+extension updates, shown on the Sources page. **Sources** shows what each source offers (sub,
 dub, built-in player or the site's own player), its health, and a **Test this source** button.
 
 Servers marked as the site's own player run the website inside Sakuga: resume and Anime4K
@@ -50,6 +52,24 @@ with source, audio, quality and folder.
   record next to the files.
 - Servers that only offer the site's own player are downloaded through the built-in stream
   resolver when possible; otherwise the download reports it and another source can be chosen.
+
+### Automatic downloads
+
+**Automatic downloads** in a title's Download menu sets a rule for that title and source:
+
+| Option | Effect |
+| --- | --- |
+| New episodes | Each episode the source lists after the rule is saved is downloaded |
+| Keep next | The next 1-10 unwatched episodes stay downloaded; finishing one queues the next |
+| Delete watched | Watched episodes of the title are deleted right away or after 1, 7 or 30 days |
+
+Episode lists are checked about every 30 minutes while Sakuga runs. Rules are listed, edited
+and paused under **Automatic** on the Downloads page. Manga rules work the same with
+chapters.
+
+On a phone running the installed app, **Keep on this phone** in the Download menu keeps the
+next episodes saved on the phone (downloading them on the computer first when needed) and
+removes watched copies after a set time. It runs while the app is open on the phone.
 
 ## Manga
 

@@ -1,5 +1,5 @@
 /**
- * Step 2b: manual watched controls (db level, hermetic temp dir).
+ * Manual watched controls (db level, hermetic temp dir).
  */
 import { test } from 'node:test';
 import assert from 'node:assert';

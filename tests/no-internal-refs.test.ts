@@ -9,7 +9,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const ROOT = path.join(import.meta.dirname, '..');
-const DIRS = ['core', 'db', 'shared', 'ui', 'extensions', 'scripts', 'tests', 'docs'];
+// sources/ (published to the extensions repository) when it is here
+const DIRS = ['core', 'db', 'shared', 'ui', 'extensions', 'scripts', 'tests', 'docs', 'sources'].filter((d) => fs.existsSync(path.join(ROOT, d)));
 const FILES = ['README.md'];
 const SKIP_DIR = new Set(['fixtures', 'node_modules']);
 const SKIP_FILE = new Set(['tests/no-internal-refs.test.ts', 'scripts/write-build-notes.mjs', 'scripts/export-public.mjs']);
@@ -19,7 +20,8 @@ const PATTERNS: Array<[RegExp, string]> = [
   [/\bFEAT-\d+/, 'feature number'],
   [/\bv0\.\d+(\.\d+)?\b/, 'release tag'],
   [/\b[vV]0\d{2}(?![\d.])/, 'release tag'],
-  [/\bstep \d+[a-z]\b/, 'step tag'],
+  [/\bstep \d+[a-z]\b/i, 'step tag'],
+  [/(\/\/|\*) ?\d[a-z]: /, 'step tag'],
   [/(old|current)-specs/, 'spec folder'],
   [/\b(PROGRESS|RESUME|DECISIONS|BUGS)\.md\b/, 'internal notes file'],
   [/prompt\.txt/, 'internal notes file']

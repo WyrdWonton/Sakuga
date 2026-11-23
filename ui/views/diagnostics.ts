@@ -711,7 +711,7 @@ export function diagnosticsView(root: HTMLElement): HTMLElement {
         if (typeof p === 'string') {
           actionState.textContent = p ? `Report saved to ${p}` : 'Save cancelled.';
         } else if (p && p.filename) {
-          // 2e: remote — the bridge downloaded the report.
+          // Remote — the bridge downloaded the report.
           actionState.textContent = 'Report downloaded.';
         } else {
           actionState.textContent = 'Save cancelled.';
@@ -726,7 +726,7 @@ export function diagnosticsView(root: HTMLElement): HTMLElement {
       void window.sakuga.openLogsDir();
     });
     actions.appendChild(openBtn);
-    // 2e: the logs folder lives on the computer; app:open-logs-dir is
+    // The logs folder lives on the computer; app:open-logs-dir is
     // denied remotely.
     if (isRemote()) {
       openBtn.remove();
@@ -807,7 +807,7 @@ export function diagnosticsView(root: HTMLElement): HTMLElement {
     scheduleLogPoll();
   }
 
-  // 5b: on phone the sections are collapsible cards (title row toggles the
+  // On phone the sections are collapsible cards (title row toggles the
   // body), so the default state is a short list instead of a very long page.
   if (isPhone()) {
     for (const s of Array.from(wrap.querySelectorAll<HTMLElement>('section.diag-section'))) {

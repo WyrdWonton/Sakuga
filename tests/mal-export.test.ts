@@ -1,5 +1,5 @@
 /**
- * Step 6e/6f: MAL export data rules + XML (offline; output is verified by
+ * MAL export data rules + XML (offline; output is verified by
  * parsing it with a minimal XML parser below).
  */
 import { test } from 'node:test';

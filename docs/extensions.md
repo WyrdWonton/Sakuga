@@ -8,9 +8,12 @@ downloads, phone access) is shared and works the same for every source.
 An extension is a single CommonJS module, `index.js`, exporting a `metadata` object and a
 fixed set of async methods. Anime and manga sources use different method sets.
 
-## Bundled extensions
+## Official extensions
 
-| Folder | Site | Media | Notes |
+Sakuga ships without sources. The official ones are published in the
+[sakuga-extensions](https://github.com/WyrdWonton/sakuga-extensions) repository:
+
+| Extension | Site | Media | Notes |
 | --- | --- | --- | --- |
 | `animeheaven` | animeheaven.me | Anime | Direct MP4, sub |
 | `animegg` | animegg.org | Anime | Direct MP4, sub and dub |
@@ -18,15 +21,24 @@ fixed set of async methods. Anime and manga sources use different method sets.
 | `reanime` | reanime.to | Anime | Site players, sub and dub |
 | `mangadex` | mangadex.org | Manga | Public API |
 | `atsumaru` | atsu.moe | Manga | |
-| `mock` | — | Anime | Offline test source, loaded only with `SAKUGA_ENABLE_MOCK=1` |
 
-## Installing an extension
+`extensions/mock` in this repository is an offline test source, loaded only with
+`SAKUGA_ENABLE_MOCK=1`.
 
-**Sources → Install from URL** takes an `https://` URL to an `index.js` (GitHub blob links are
-converted to raw links). Sakuga shows the full source, its size and SHA-256 before anything is
-stored. Installed extensions live in `<data directory>/extensions/<id>/index.js` and are
-loaded exactly like bundled ones. There is no automatic update; reinstall from the URL to
-update.
+## Installing extensions
+
+- **From a repository:** on first launch, and under **Sources → Get sources**. Install shows the
+  code, size and SHA-256 first. The file must match the size and hash in the repository's
+  index. The official repository's index must also carry a valid signature.
+- **Updates:** repositories are checked at start-up and once a day; **Update** and
+  **Update all** appear on the Sources page, with a count on its navigation item. **Update
+  official extensions automatically** installs signed official updates without asking;
+  extensions from other repositories always ask.
+- **From a URL:** **Sources → Install from URL** takes an `https://` URL to an `index.js`
+  (GitHub blob links are converted to raw links). These are never updated automatically.
+
+Installed extensions live in `<data directory>/extensions/<id>/index.js`. An extension
+installed from a repository records the repository, so its updates come from the same place.
 
 Extensions run inside Sakuga's main process with the same access to the computer as Sakuga
 itself. Install them only from people you trust. Phones cannot install, update or remove
@@ -52,10 +64,10 @@ on `stream.headers`; the rules apply to the app's own requests for those hosts o
 
 ## Writing an extension
 
-1. Copy the mock source:
+1. Copy the mock source into a folder of your own:
 
    ```bash
-   cp -r extensions/mock extensions/my-source
+   mkdir -p ~/my-extensions && cp -r extensions/mock ~/my-extensions/my-source
    ```
 
 2. Set `metadata` (`id`, `name`, `version`, `baseUrl`) and implement the methods:
@@ -75,18 +87,46 @@ on `stream.headers`; the rules apply to the app's own requests for those hosts o
 
 3. Never throw: return `{ error: true, message }` on failure. Ids are opaque strings that only
    need to be unique and stable within the site.
-4. Add a test under `tests/` with recorded pages in `tests/fixtures/my-source/`
-   (`tests/animegg.test.ts` is a compact example), then run `npm test` and `npm start`. The
-   loader discovers the folder at start-up and lists it on the Sources page.
+4. Run Sakuga with the folder loaded:
+
+   ```bash
+   SAKUGA_EXTENSIONS_DIR=~/my-extensions npm start
+   ```
+
+   Every `<id>/index.js` there is loaded at start-up, ahead of an installed copy with the
+   same id, and listed on the Sources page. Test parsing against recorded pages with
+   `node:test` (see `tests/mock-extension.test.ts`).
 
 Matching to AniList titles is done by Sakuga from your `search()` results; an extension never
 needs AniList ids. A manga source whose site states AniList or MyAnimeList ids should return
 them (`anilistId`, `malId`); matching is then exact.
 
-## Distributing an extension
+## Distributing extensions
 
-Host `index.js` at a stable `https://` URL (a GitHub repository works) and share the URL. Users
-install it with **Sources → Install from URL**.
+A repository is any `https://` folder with this layout:
+
+```
+index.json        list of extensions (format 1)
+index.json.sig    Ed25519 signature of index.json (optional)
+<id>/index.js     one file per extension
+```
+
+Build it from a folder of extensions (one `<id>/index.js` each):
+
+```bash
+node scripts/build-extension-repo.mjs --src my-extensions --out my-repo --name "My extensions"
+```
+
+The script loads each extension, copies it, and writes `index.json` with its version, size,
+SHA-256, type, site, audio and player. It refuses an extension whose file changed while
+`metadata.version` did not. Set `metadata.minAppVersion` when an extension needs a newer
+Sakuga; it defaults to the version building the index. Add `--key <file.pem>` to sign the
+index (`--new-key <file.pem>` creates a key and prints its public key). Sakuga verifies
+signatures for the official repository only.
+
+Publish the folder (a GitHub repository works) and share its `index.json` address, or the
+GitHub repository page. Users add it under **Sources → Get sources → Repositories**. A single
+file can still be shared as a URL for **Install from URL**.
 
 The complete contract, field by field, with the error conventions, timeouts and examples, is
 in the [Extension API reference](extension-api.md).

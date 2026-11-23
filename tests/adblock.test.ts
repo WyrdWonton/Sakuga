@@ -1,5 +1,5 @@
 /**
- * Step 1c — ad/tracker blocking tests.
+ * Ad/tracker blocking tests.
  *
  * Fully offline: no network. The engine is exercised with synthetic
  * requests and custom filter strings, the disk cache with a temp dir, the

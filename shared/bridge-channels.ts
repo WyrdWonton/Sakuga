@@ -113,6 +113,23 @@ export const BRIDGE_INVOKE: Readonly<Record<string, string>> = {
   downloadsSetFolders: 'downloads:folders:set',
   downloadsSettings: 'downloads:settings',
   downloadsRescan: 'downloads:rescan',
+  downloadsRuleGet: 'downloads:rule:get',
+  downloadsRuleSet: 'downloads:rule:set',
+  downloadsRuleRemove: 'downloads:rule:remove',
+  downloadsAutoPause: 'downloads:auto:pause',
+  // the phone remote for the computer's player
+  playerState: 'player:state',
+  playerStateGet: 'player:state:get',
+  playerRemote: 'player:remote',
+  playerPlayOnComputer: 'player:playOnComputer',
+  // extension repositories (computer only)
+  reposState: 'repos:state',
+  reposRefresh: 'repos:refresh',
+  reposAdd: 'repos:add',
+  reposRemove: 'repos:remove',
+  reposPreview: 'repos:preview',
+  reposInstall: 'repos:install',
+  reposSettings: 'repos:settings',
   offlineSync: 'offline:sync',
   // app updates (core/updater.ts), the computer only
   updateStatus: 'update:status',
@@ -240,7 +257,11 @@ export const BRIDGE_EVENTS: Readonly<Record<string, string>> = {
   onEpisodeNotification: 'episode:notification',
   onTrayWindowHidden: 'tray:window-hidden',
   onDownloadsChanged: 'downloads:changed',
-  onUpdateStatus: 'update:status'
+  onUpdateStatus: 'update:status',
+  onPlayerState: 'player:state',
+  onPlayerRemote: 'player:remote',
+  onPlayerOpen: 'player:open',
+  onReposChanged: 'repos:changed'
 };
 
 /** Channel the renderer `log()` posts to (ipcRenderer.send, not invoke). */

@@ -34,26 +34,26 @@ export interface RemoteStatus {
 }
 
 export interface ApiHooks {
-  /** Step 1d: POST /api/invoke (body = JSON { channel, args }). */
+  /** POST /api/invoke (body = JSON { channel, args }). */
   invoke?(
     req: http.IncomingMessage,
     res: http.ServerResponse,
     body: string,
     device: { id: string; label: string }
   ): void | Promise<void>;
-  /** Step 1d: GET /api/events (SSE). */
+  /** GET /api/events (SSE). */
   events?(
     req: http.IncomingMessage,
     res: http.ServerResponse,
     device: { id: string; label: string }
   ): void;
-  /** Step 1d: GET /api/capabilities. */
+  /** GET /api/capabilities. */
   capabilities?(
     req: http.IncomingMessage,
     res: http.ServerResponse,
     device: { id: string; label: string }
   ): void;
-  /** Step 1f: GET /cover/<hash>. */
+  /** GET /cover/<hash>. */
   cover?(
     req: http.IncomingMessage,
     res: http.ServerResponse,
@@ -74,7 +74,7 @@ export interface ApiHooks {
     id: string,
     device: { id: string; label: string }
   ): void | Promise<void>;
-  /** Step 1f: GET /proxy/<id>/<signature>. */
+  /** GET /proxy/<id>/<signature>. */
   proxy?(
     req: http.IncomingMessage,
     res: http.ServerResponse,
@@ -90,7 +90,7 @@ export interface RemoteServerDeps {
   settings: () => RemoteSettings;
   appInfo: { name: string; version: string };
   handlers: () => ReadonlyMap<string, IpcHandler>;
-  /** Step 1c. Absent = protected API routes answer 501. */
+  /** Absent = protected API routes answer 501. */
   auth?: RemoteAuth;
   /** Steps 1d/1f. Absent = those routes answer 501. */
   api?: ApiHooks;
@@ -215,7 +215,7 @@ export class RemoteServer {
   private sockets = new Set<import('node:net').Socket>();
   private rate = new Map<string, RateState>();
   private status: RemoteStatus = { running: false, port: 0, error: null };
-  /** Step 3c: bounded ring of rejected connections/requests. */
+  /** Bounded ring of rejected connections/requests. */
   readonly rejections = new RejectionLog();
   private machineHost: string;
 
@@ -227,7 +227,7 @@ export class RemoteServer {
     return this.status;
   }
 
-  /** Step 3d: currently open TCP connections (Settings panel indicator). */
+  /** Currently open TCP connections (Settings panel indicator). */
   connected(): number {
     return this.sockets.size;
   }

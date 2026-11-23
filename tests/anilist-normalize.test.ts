@@ -1,5 +1,5 @@
 /**
- * Step 2c — AniList → app shapes (offline, fixture-driven).
+ * AniList → app shapes (offline, fixture-driven).
  *
  * Every fixture in tests/fixtures/anilist/ is a real captured payload. These
  * tests pin the mapping the UI consumes, including the two things that decide

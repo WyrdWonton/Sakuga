@@ -125,7 +125,7 @@ export function settingsView(root: HTMLElement, params: string[] = []): HTMLElem
   saveBar.appendChild(saveBtn);
   saveBar.appendChild(saveStatus);
 
-  // 2e: on a remote client (phone browser) desktop-only settings are
+  // On a remote client (phone browser) desktop-only settings are
   // hidden or replaced; the deny list lives in core/remote/policy.ts.
   const remote = isRemote();
 
@@ -195,7 +195,7 @@ export function settingsView(root: HTMLElement, params: string[] = []): HTMLElem
     'Close button minimizes to tray',
     'The window close button hides the app to the tray instead of quitting. Hiding pauses playback.'
   );
-  // 2e: tray options are desktop-only (tray:status is denied remotely).
+  // Tray options are desktop-only (tray:status is denied remotely).
   if (remote) {
     hideSettingRow(showTrayEl);
     hideSettingRow(closeTrayEl);
@@ -410,7 +410,7 @@ export function settingsView(root: HTMLElement, params: string[] = []): HTMLElem
     'Only favorites',
     'Only notify for titles you have marked as favorites.'
   );
-  // 2e: desktop notifications cannot reach a phone browser.
+  // Desktop notifications cannot reach a phone browser.
   if (remote) {
     hideSettingRow(notifyNewEpEl);
     hideSettingRow(notifyIntervalEl);
@@ -762,7 +762,7 @@ export function settingsView(root: HTMLElement, params: string[] = []): HTMLElem
     window.sakuga.openDataFolder().catch((e) => flash(errText(e), true));
   });
   storageRow.appendChild(openFolderBtn);
-  // 2e: a browser cannot open a folder on the computer.
+  // A browser cannot open a folder on the computer.
   if (remote) {
     openFolderBtn.style.display = 'none';
     storageRow.appendChild(managedNote());
@@ -897,7 +897,7 @@ export function settingsView(root: HTMLElement, params: string[] = []): HTMLElem
   backupCard.hidden = true;
   dataSec.appendChild(backupCard);
 
-  // 2e: remote import — backup:import:pick is denied for remote, so the
+  // Remote import — backup:import:pick is denied for remote, so the
   // phone picks the file with <input type="file"> and the text goes to
   // backup:import:apply through the upload channel.
   let pendingImportContent = '';
@@ -1558,6 +1558,7 @@ export function settingsView(root: HTMLElement, params: string[] = []): HTMLElem
     mode: HTMLSelectElement;
     port: HTMLInputElement;
     keepAwake: HTMLInputElement;
+    control: HTMLInputElement;
   } | null = null;
   // 10 s remote poll timer (desktop branch only).
   let remotePollTimer: number | null = null;
@@ -1617,6 +1618,11 @@ export function settingsView(root: HTMLElement, params: string[] = []): HTMLElem
       'Keep this computer awake while remote access is on',
       'Prevents sleep so streaming is not interrupted.'
     );
+    const remoteControlEl = rowCheckbox(
+      remoteSec,
+      'Allow phones to control playback',
+      'A paired phone shows what plays here and can pause, seek, change episode, or open an episode on this computer.'
+    );
     const remoteRunNote = document.createElement('div');
     remoteRunNote.className = 'setting-hint';
     remoteRunNote.textContent =
@@ -1627,7 +1633,7 @@ export function settingsView(root: HTMLElement, params: string[] = []): HTMLElem
     statusEl.className = 'setting-hint';
     remoteSec.appendChild(statusEl);
 
-    // 3d: small indicator while a device is connected right now.
+    // small indicator while a device is connected right now.
     const connDot = document.createElement('div');
     connDot.className = 'setting-hint';
     connDot.style.display = 'none';
@@ -1927,7 +1933,8 @@ export function settingsView(root: HTMLElement, params: string[] = []): HTMLElem
       enable: remoteEnableEl,
       mode: remoteModeEl,
       port: remotePortEl,
-      keepAwake: remoteKeepAwakeEl
+      keepAwake: remoteKeepAwakeEl,
+      control: remoteControlEl
     };
     // Field values are initialized from disk in loadAll().
     void refreshRemote();
@@ -1942,7 +1949,7 @@ export function settingsView(root: HTMLElement, params: string[] = []): HTMLElem
     }, 10000);
   }
   // ---- helpers ----
-  // 2e: hide the whole .setting-row that contains a control.
+  // Hide the whole .setting-row that contains a control.
   function hideSettingRow(el: HTMLElement): void {
     const row = el.closest<HTMLElement>('.setting-row');
     (row ?? el).style.display = 'none';
@@ -2238,6 +2245,7 @@ export function settingsView(root: HTMLElement, params: string[] = []): HTMLElem
       remoteKeepAwake: remotePanelEls
         ? remotePanelEls.keepAwake.checked
         : base.remoteKeepAwake === true,
+      remoteControlPlayback: remotePanelEls ? remotePanelEls.control.checked : base.remoteControlPlayback !== false,
       embedResolver: adFreeModeEl
         ? adFreeModeEl.value === 'always' || adFreeModeEl.value === 'off'
           ? adFreeModeEl.value
@@ -2489,6 +2497,7 @@ export function settingsView(root: HTMLElement, params: string[] = []): HTMLElem
         remotePanelEls.mode.value = s.remoteMode ?? 'tailscale';
         remotePanelEls.port.value = String(clampRemotePort(s.remotePort ?? 47800));
         remotePanelEls.keepAwake.checked = s.remoteKeepAwake === true;
+        remotePanelEls.control.checked = s.remoteControlPlayback !== false;
       }
       restorePageEl.checked = s.restoreLastPage !== false;
       showTrayEl.checked = s.showTrayIcon === true;

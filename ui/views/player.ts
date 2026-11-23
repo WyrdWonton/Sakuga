@@ -108,6 +108,8 @@ function fmtTime(t: number): string {
 
 /** the remote sandbox notice is shown at most once per session. */
 let remoteNoticeDismissed = false;
+/** computer players open now (an episode switch re-renders the view) */
+let livePlayers = 0;
 
 export function playerView(root: HTMLElement, params?: string[]): HTMLElement {
   const remote = isRemote();
@@ -703,6 +705,8 @@ export function playerView(root: HTMLElement, params?: string[]): HTMLElement {
 
   wrap.destroy = () => {
     destroyed = true;
+    stopRemote?.();
+    stopRemote = null;
     upscaler.stop();
     // leaving the player (episode/server switches re-render
     // this view via hashchange) cancels the in-flight ad-free resolve so
@@ -2469,6 +2473,120 @@ export function playerView(root: HTMLElement, params?: string[]): HTMLElement {
   window.addEventListener('keydown', onKey);
   document.addEventListener('fullscreenchange', onPhoneFullscreen);
   document.addEventListener('visibilitychange', onPhoneVisibility);
+
+  // ---- the phone remote (computer only): publish the state, follow commands ----
+  let stopRemote: (() => void) | null = null;
+  if (!remote) {
+    livePlayers++;
+    let lastSent = 0;
+    let pending: ReturnType<typeof setTimeout> | null = null;
+    const stateNow = () => {
+      const v = video;
+      return {
+        active: true,
+        title: animeTitle || titleEl.textContent || '',
+        number: epNumberNow(),
+        position: v ? v.currentTime : 0,
+        duration: v && Number.isFinite(v.duration) ? v.duration : 0,
+        paused: v ? v.paused : true,
+        volume: v ? v.volume : 1,
+        muted: v ? v.muted : false,
+        canSkipOpening: !!(v && opening && inOpening(opening, v.currentTime)),
+        hasPrev: epIndex > 0,
+        hasNext: epIndex >= 0 && epIndex < episodes.length - 1,
+        source: sourceName(sourceId),
+        fullscreen: !!document.fullscreenElement,
+        embed: !v
+      };
+    };
+    const publish = (): void => {
+      if (destroyed) return;
+      if (pending) return;
+      const wait = Math.max(0, 400 - (Date.now() - lastSent));
+      pending = setTimeout(() => {
+        pending = null;
+        if (destroyed) return;
+        lastSent = Date.now();
+        void window.sakuga.playerState(stateNow()).catch(() => {});
+      }, wait);
+    };
+    const tick = setInterval(() => {
+      if (video && !video.paused) publish();
+    }, 2000);
+    const evs = ['play', 'pause', 'seeked', 'volumechange', 'durationchange', 'ended', 'loadedmetadata'];
+    let watchedVideo: HTMLVideoElement | null = null;
+    const follow = setInterval(() => {
+      // the video element changes with servers; listen on the current one
+      if (video !== watchedVideo) {
+        for (const e of evs) watchedVideo?.removeEventListener(e, publish);
+        watchedVideo = video;
+        for (const e of evs) watchedVideo?.addEventListener(e, publish);
+        publish();
+      }
+    }, 500);
+    document.addEventListener('fullscreenchange', publish);
+    const offCmd = window.sakuga.onPlayerRemote((c) => {
+      const v = video;
+      switch (c.action) {
+        case 'toggle':
+          if (v) (v.paused ? v.play().catch(() => {}) : v.pause());
+          break;
+        case 'play':
+          v?.play().catch(() => {});
+          break;
+        case 'pause':
+          v?.pause();
+          break;
+        case 'seek':
+          if (v && c.value !== undefined) v.currentTime = Math.min(v.duration || c.value, c.value);
+          break;
+        case 'skip':
+          if (v && c.value !== undefined) v.currentTime = Math.max(0, Math.min(v.duration || 0, v.currentTime + c.value));
+          break;
+        case 'volume':
+          if (v && c.value !== undefined) {
+            v.volume = c.value;
+            v.muted = false;
+            vol.value = String(v.volume);
+          }
+          break;
+        case 'mute':
+          if (v) v.muted = !v.muted;
+          break;
+        case 'skipOpening':
+          if (v && opening && inOpening(opening, v.currentTime)) skipOpeningNow();
+          break;
+        case 'next':
+          if (epIndex >= 0 && epIndex < episodes.length - 1) switchEpisode(epIndex + 1);
+          break;
+        case 'prev':
+          if (epIndex > 0) switchEpisode(epIndex - 1);
+          break;
+        case 'fullscreen':
+          if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+          else stage.requestFullscreen().catch(() => {});
+          break;
+        case 'close':
+          back.click();
+          break;
+      }
+      publish();
+    });
+    stopRemote = () => {
+      clearInterval(tick);
+      clearInterval(follow);
+      if (pending) clearTimeout(pending);
+      for (const e of evs) watchedVideo?.removeEventListener(e, publish);
+      document.removeEventListener('fullscreenchange', publish);
+      offCmd();
+      livePlayers--;
+      // an episode switch opens a new player at once: only say "stopped"
+      // when none followed
+      setTimeout(() => {
+        if (livePlayers === 0) void window.sakuga.playerState({ active: false }).catch(() => {});
+      }, 1500);
+    };
+  }
 
   // ---- init ----
   async function init(): Promise<void> {

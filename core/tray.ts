@@ -97,7 +97,7 @@ export class TrayManager {
   }
 
   /**
-   * Step 3d: last accent icon produced by the renderer pipeline
+   * Last accent icon produced by the renderer pipeline
    * (recolorSvg + canvas rasterization), so a (re)created tray is already
    * correct; falls back to the in-code placeholder (shared/tray-icon.ts).
    */

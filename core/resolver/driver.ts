@@ -379,7 +379,7 @@ export class ResolverDriver {
     });
     this.noteAttempt(hp, true, 'success', ms);
     this.cache.set(url, { at: Date.now(), result });
-    // Step 3b: remember which capture session serves this media URL so the
+    // Remember which capture session serves this media URL so the
     // remote proxy can fetch it through that partition.
     if (capturedPartition) this.resolvedMedia.set(result.url, capturedPartition);
     if (opts.serverKey) this.clearFailureMemory(opts.serverKey);
@@ -683,7 +683,7 @@ export class ResolverDriver {
             stats.chosenHost = vhp.host;
             stats.chosenPath = vhp.path;
           }
-          // Step 3b: let the proxy's session fetches replay the player's
+          // Let the proxy's session fetches replay the player's
           // headers on every host the player itself requested.
           for (const r of seen) {
             const s = hostPath(r.url);

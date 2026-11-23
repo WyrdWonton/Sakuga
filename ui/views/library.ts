@@ -255,7 +255,7 @@ export function libraryView(root: HTMLElement): HTMLElement {
       ariaLabel: 'Library view'
     });
     phoneSeg.classList.add('lib-phoneseg');
-    // 2d: the segmented control joins the search field in the first chrome row
+    // The segmented control joins the search field in the first chrome row
     // (moved into .lib-controls once it exists, below).
   }
 
@@ -654,7 +654,7 @@ export function libraryView(root: HTMLElement): HTMLElement {
       .catch((err: Error) => setStatus(err.message));
   });
 
-  // ---- Step 12f: stale-title suggestion banner (never automatic) ----
+  // ---- Stale-title suggestion banner (never automatic) ----
   const staleBanner = document.createElement('div');
   staleBanner.className = 'lib-stale-banner';
   staleBanner.hidden = true;
@@ -749,7 +749,7 @@ export function libraryView(root: HTMLElement): HTMLElement {
   controls.appendChild(count);
   controls.appendChild(clearBtn);
   controls.appendChild(selectBtn);
-  // 2d: compact phone chrome — row 1: segmented tabs + search field; row 2:
+  // Compact phone chrome — row 1: segmented tabs + search field; row 2:
   // one "Filters & sort" button carrying the result count, then the
   // bookshelf chips (moved in from its own row). Status/tag chips live in
   // the Filters sheet on the phone.
@@ -816,7 +816,7 @@ export function libraryView(root: HTMLElement): HTMLElement {
   const shelfBar = document.createElement('div');
   shelfBar.className = 'lib-bookshelves lib-shelf-row';
   intoMain(shelfBar);
-  // 2d: on the phone the chips join the Filters & sort row.
+  // On the phone the chips join the Filters & sort row.
   if (isPhone()) controls.appendChild(shelfBar);
 
   const grid = document.createElement('div');
@@ -1019,7 +1019,7 @@ export function libraryView(root: HTMLElement): HTMLElement {
       bdWrap.appendChild(c);
     }
     field('Badges', bdWrap);
-    // 2d: favorites + tag filters stay reachable on the phone (their chip
+    // Favorites + tag filters stay reachable on the phone (their chip
     // rows are hidden in the compact chrome).
     const favWrap = document.createElement('div');
     favWrap.className = 'chip-row';
@@ -1162,7 +1162,7 @@ export function libraryView(root: HTMLElement): HTMLElement {
     selectBar.appendChild(statusBtn);
     selectBar.appendChild(rmBtn);
     selectBar.appendChild(clearSel);
-    // 2d: the Select/Done toggle is hidden on the phone, so the bar itself
+    // The Select/Done toggle is hidden on the phone, so the bar itself
     // carries a Done button to leave selection mode.
     if (isPhone()) {
       const done = mk('Done', () => {
@@ -1276,7 +1276,7 @@ export function libraryView(root: HTMLElement): HTMLElement {
       .getSettings()
       .then((s) => {
         if (isPhone()) {
-          // 2a: phone keeps its own viewMode/gridSize; the desktop key's
+          // Phone keeps its own viewMode/gridSize; the desktop key's
           // viewMode/gridSize are preserved untouched.
           const split = splitPhoneViewPersist(state, s.libraryView);
           return window.sakuga.saveSettings({
@@ -1290,7 +1290,7 @@ export function libraryView(root: HTMLElement): HTMLElement {
       .catch(() => {});
   }
 
-  /** Step 12d: "Favorites" chip plus one chip per known tag (multi-select). */
+  /** "Favorites" chip plus one chip per known tag (multi-select). */
   function renderTagBar(): void {
     tagRow.innerHTML = '';
     const favChip = document.createElement('button');
@@ -1408,7 +1408,7 @@ export function libraryView(root: HTMLElement): HTMLElement {
         shelfBar.appendChild(ok);
       }
     } else if (!isPhone() || bookshelves.length === 0) {
-      // 2d: on the phone the hint shows only when there are no bookshelves,
+      // On the phone the hint shows only when there are no bookshelves,
       // as a single muted line.
       const note = document.createElement('span');
       note.className = 'small lib-note' + (bookshelves.length === 0 ? ' lib-shelf-hint' : '');
@@ -1449,7 +1449,7 @@ export function libraryView(root: HTMLElement): HTMLElement {
         view.sort = sv.sort;
         view.tags = sv.tags;
         view.favoritesOnly = sv.favoritesOnly;
-        // 2a: view mode + card size come from the layout-matched key.
+        // View mode + card size come from the layout-matched key.
         const vf = selectViewFields(
           (s as SettingsData | null) ?? {},
           isPhone()
@@ -1467,7 +1467,7 @@ export function libraryView(root: HTMLElement): HTMLElement {
       ) {
         view.bookshelf = null;
       }
-      // Step 12f: recompute stale candidates (settings may have changed).
+      // Recompute stale candidates (settings may have changed).
       staleThresholdDays = clampStaleThreshold(s.staleThresholdDays);
       staleList = staleCandidates(
         entries,
@@ -1648,7 +1648,7 @@ export function libraryView(root: HTMLElement): HTMLElement {
     }
   }
 
-  /** Step 12b: the card "details" dialog with the shared entry panel. */
+  /** The card "details" dialog with the shared entry panel. */
   function openDetails(e: LibraryEntryInfo): void {
     const overlay = document.createElement('div');
     overlay.className = 'lib-details-overlay';
@@ -1694,7 +1694,7 @@ export function libraryView(root: HTMLElement): HTMLElement {
     document.addEventListener('keydown', onKey, true);
   }
 
-  /** Step 12f: banner text + Review button (hidden when nothing is stale). */
+  /** Banner text + Review button (hidden when nothing is stale). */
   function renderStaleBanner(): void {
     staleBanner.innerHTML = '';
     if (staleList.length === 0) {
@@ -1716,7 +1716,7 @@ export function libraryView(root: HTMLElement): HTMLElement {
     staleBanner.appendChild(reviewBtn);
   }
 
-  /** Step 12f: review panel — Move to On Hold / Keep / Dismiss for 30 days. */
+  /** Review panel — Move to On Hold / Keep / Dismiss for 30 days. */
   function openStaleReview(): void {
     const overlay = document.createElement('div');
     overlay.className = 'lib-details-overlay';
@@ -1843,7 +1843,7 @@ export function libraryView(root: HTMLElement): HTMLElement {
   const STAR_SVG =
     '<svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17l-6.1 3.6 1.4-6.8L2.2 9.1l6.9-.8z"/></svg>';
 
-  /** Step 12e: compact list row (title, status, progress, badges). */
+  /** Compact list row (title, status, progress, badges). */
   function makeRow(e: LibraryEntryInfo): HTMLElement {
     const row = document.createElement('div');
     row.className = 'lib-row' + (selected.has(e.id) ? ' selected' : '');
@@ -1857,7 +1857,7 @@ export function libraryView(root: HTMLElement): HTMLElement {
     row.appendChild(cover);
 
     if (isPhone()) {
-      // 2c: purpose-built phone list row — 48x68 cover, clamped title, nowrap
+      // Purpose-built phone list row — 48x68 cover, clamped title, nowrap
       // meta chunks, full-width thin progress, 44px Play + 44px "..." buttons.
       const main = document.createElement('div');
       main.className = 'lib-row-main';
@@ -2043,7 +2043,7 @@ export function libraryView(root: HTMLElement): HTMLElement {
     return row;
   }
 
-  // 2b: the "..." button on phone cards opens all card actions as a sheet.
+  // The "..." button on phone cards opens all card actions as a sheet.
   /**
  * The library's play control, built in ONE place.
    * The decision, the accessible name and the listener come from
@@ -2208,7 +2208,7 @@ export function libraryView(root: HTMLElement): HTMLElement {
     }
 
     if (isPhone()) {
-      // 2b: compact phone card — clean cover (badge only), controls stacked in
+      // Compact phone card — clean cover (badge only), controls stacked in
       // the in-flow body so nothing interactive is cut by the fold (d2).
       const wrapEl = document.createElement('div');
       wrapEl.className = 'lib-cover-wrap';

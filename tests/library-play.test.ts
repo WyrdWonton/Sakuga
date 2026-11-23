@@ -127,7 +127,7 @@ test('a title the app matched is asked about, on desktop and on the phone', () =
     status: 'plan_to_watch'
   });
   assert.equal(d.action, 'open-title', 'the not-started case is not the title page');
-  assert.equal(d.hash, '#/title/1234', 'the title page is addressed by its AniList id (Step 1e)');
+  assert.equal(d.hash, '#/title/1234', 'the title page is addressed by its AniList id');
   assert.equal(d.hint, LIBRARY_PLAY_START_HINT, 'the question the user asked for is not asked');
   assert.ok(
     (d.startAt ?? []).indexOf(1) >= 0,
@@ -161,7 +161,7 @@ test('a row with no title identity gets the stated worse answer, not silence', (
     knownEpisodeNumbers: [],
     status: 'plan_to_watch'
   });
-  assert.equal(d.action, 'open-detail', 'the fallback is the source-level page (Step 1d)');
+  assert.equal(d.action, 'open-detail', 'the fallback is the source-level page');
   assert.equal(d.hash, '#/detail/mock/a-title', 'the fallback address');
   assert.ok(d.label.length > 0, 'the fallback control has no name');
 });

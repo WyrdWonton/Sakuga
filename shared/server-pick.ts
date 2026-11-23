@@ -1,5 +1,5 @@
 /**
- * Step 14c: sub/dub preference.
+ * Sub/dub preference.
  *
  * Pure helpers for choosing a server variant by name. The Server type only
  * carries a name and id, so "the type indicates sub or dub" means the name

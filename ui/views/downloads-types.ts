@@ -22,4 +22,6 @@ export interface DownloadsSnapshot {
     audio: DownloadAudio | null;
     playChoice: PlayChoice;
   };
+  rules: Array<import('../../shared/auto-downloads').DownloadRule & { sourceMissing: boolean }>;
+  autoPaused: boolean;
 }

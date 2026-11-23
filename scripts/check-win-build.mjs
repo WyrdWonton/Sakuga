@@ -1,11 +1,11 @@
 #!/usr/bin/env node
-// Step 6c: structural checks on the Windows build, run from Linux.
+// Structural checks on the Windows build, run from Linux.
 //
 // This cannot prove the app RUNS on Windows - there is no Windows machine in
 // reach, and running an .exe under wine is not a test of the app. What it CAN
 // prove, exactly, is that the bundle is the one we built: a real x64 Windows
-// executable, the Electron runtime files Chromium needs, our code and all four
-// built-in extensions inside app.asar, the sqlite binary for win32-x64 (and no
+// executable, the Electron runtime files Chromium needs, our code with no
+// extensions inside app.asar, the sqlite binary for win32-x64 (and no
 // other platform's), and no test or source-map leftovers. If any of those is
 // wrong the build is wrong, and every one of them is wrong in a way that is
 // invisible until someone tries to run it.
@@ -162,27 +162,14 @@ check(fs.existsSync(asarPath), 'resources/app.asar exists', 'missing');
 const has = (p) => entries.includes(p);
 const any = (re) => entries.some((e) => re.test(e));
 
-for (const p of ['/dist/core/boot.js', '/dist/core/main.js', '/dist/renderer/index.html', '/package.json', '/docs/guide.md', '/LICENSE', '/extensions/registry.json']) {
+for (const p of ['/dist/core/boot.js', '/dist/core/main.js', '/dist/renderer/index.html', '/package.json', '/docs/guide.md', '/LICENSE']) {
   check(has(p), `asar contains ${p}`, 'not packaged');
 }
 
-// The four built-in extensions. Each one must be a directory in the repo AND
-// inside the asar - the registry is loaded from the packaged copy, so a
-// directory that exists only in the working tree ships as nothing.
-const extDirs = fs.readdirSync(path.join(ROOT, 'extensions')).filter((d) => fs.statSync(path.join(ROOT, 'extensions', d)).isDirectory());
-check(extDirs.length >= 4, 'repo has the built-in extensions', `only ${extDirs.join(', ')}`, extDirs.join(', '));
-for (const dir of extDirs) {
-  check(has(`/extensions/${dir}/index.js`), `asar ships extensions/${dir}/index.js`, 'extension not packaged');
-}
-// registry <-> directories: the registry must not name an extension that is not
-// in the package (it would look installed and then fail to load).
-if (has('/extensions/registry.json')) {
-  // NB: listPackage() returns paths WITH a leading slash, extractFile() wants one WITHOUT.
-  const reg = JSON.parse(extractFile(asarPath, 'extensions/registry.json').toString('utf8'));
-  const listed = (reg.extensions ?? reg).map?.((e) => e.folder ?? e.id ?? e) ?? [];
-  const missing = listed.filter((id) => !has(`/extensions/${id}/index.js`));
-  check(missing.length === 0, 'every registry entry is packaged', `registry names ${missing.join(', ')} but those files are not in the asar`, listed.join(', '));
-}
+// sources are installed from extension repositories: the package carries no
+// extension files at all (not even the test-only mock)
+const extFiles = entries.filter((e) => e.startsWith('/extensions/'));
+check(extFiles.length === 0, 'no extensions are packaged', `found ${extFiles.slice(0, 5).join(', ')}`);
 
 // the entry point package.json points at must exist inside the asar
 const pkg = JSON.parse(extractFile(asarPath, 'package.json').toString('utf8'));

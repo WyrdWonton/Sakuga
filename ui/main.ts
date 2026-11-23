@@ -11,6 +11,7 @@
  *   #/play/<sourceId>/<animeId>/<episodeId>[/<serverId>]  player
  *   #/diagnostics                        diagnostics (Settings > Diagnostics)
  */
+import { flashMessage } from './toast';
 import { getMode, modeSwitch, onModeChange } from './media-mode';
 import { mangaDetailView } from './manga/detail';
 import { readerView } from './manga/reader';
@@ -237,6 +238,28 @@ for (const item of NAV) {
   navRoot.insertBefore(btn, playheadEl);
 }
 trackPlayhead(navRoot);
+
+// a small count on Sources when extension updates are waiting (computer only)
+if ((window as unknown as { sakugaRemote?: boolean }).sakugaRemote !== true) {
+  const srcBtn = navRoot.querySelector<HTMLButtonElement>('.nav-item[data-view="extensions"]');
+  const badge = document.createElement('span');
+  badge.className = 'nav-badge';
+  badge.hidden = true;
+  srcBtn?.appendChild(badge);
+  const refresh = (): void => {
+    void window.sakuga
+      .reposState()
+      .then((st) => {
+        const n = st.rows.filter((r) => r.update && !r.needsApp).length;
+        badge.hidden = n === 0;
+        badge.textContent = String(n);
+        if (srcBtn) srcBtn.title = n ? `Sources (${n} update${n === 1 ? '' : 's'})` : 'Sources';
+      })
+      .catch(() => {});
+  };
+  window.sakuga.onReposChanged(refresh);
+  refresh();
+}
 
 // a small count on Downloads while episodes / chapters are downloading
 {
@@ -570,6 +593,19 @@ window.sakuga.onTrayContinue((info: TrayContinueInfo) => {
 // opens the detail page for that anime.
 window.sakuga.onEpisodeNotification((info) => {
   location.hash = `#/detail/${encodeURIComponent(info.sourceId)}/${encodeURIComponent(info.animeId)}`;
+});
+
+// no source installed (first launch, or an update from a version that
+// shipped them): offer the official repository's
+setTimeout(() => {
+  void import('./get-sources-dialog').then((m) => m.maybeOfferSources());
+}, 1500);
+
+// a paired phone opened an episode here ("Play on computer")
+window.sakuga.onPlayerOpen?.((p) => {
+  if (typeof p?.route !== 'string' || !p.route.startsWith('#/play/')) return;
+  location.hash = p.route;
+  if (p.from === 'phone') flashMessage('Opened from your phone.');
 });
 
 // Restore last page on launch: the setting defaults on; a saved

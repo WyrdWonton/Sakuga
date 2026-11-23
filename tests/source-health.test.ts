@@ -1,5 +1,5 @@
 /**
- * Step 14a: pure source-health classifier, rolling last-20 window, and the
+ * Pure source-health classifier, rolling last-20 window, and the
  * "Test this source" probe. Fully offline: fake extensions, no electron.
  */
 import { test } from 'node:test';

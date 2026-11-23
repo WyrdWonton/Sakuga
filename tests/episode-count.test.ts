@@ -1,5 +1,5 @@
 /**
- * Step 2c: known episode count + background refresh (hermetic, temp dir).
+ * Known episode count + background refresh (hermetic, temp dir).
  */
 import { test } from 'node:test';
 import assert from 'node:assert';

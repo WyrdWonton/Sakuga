@@ -214,3 +214,26 @@ test('a reinstalled user extension loads its new code, not the cached old one', 
   assert.equal(a?.metadata.version, '1');
   assert.equal(b?.metadata.version, '2');
 });
+
+test('SAKUGA_EXTENSIONS_DIR loads a development folder ahead of an installed copy', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'sakuga-ext-root-'));
+  const dev = fs.mkdtempSync(path.join(os.tmpdir(), 'sakuga-ext-dev-'));
+  const data = fs.mkdtempSync(path.join(os.tmpdir(), 'sakuga-ext-data-'));
+  const src = (v: string) => `module.exports = { metadata: { id: 'devsrc', name: 'Dev ${v}', version: '${v}', baseUrl: 'https://x.example' }, search: async () => [], getDetails: async () => ({}), getEpisodes: async () => [], getServers: async () => [], getStream: async () => ({ error: true, message: 'x' }) };`;
+  fs.mkdirSync(path.join(dev, 'devsrc'));
+  fs.writeFileSync(path.join(dev, 'devsrc', 'index.js'), src('2.0.0'));
+  fs.mkdirSync(path.join(data, 'extensions', 'devsrc'), { recursive: true });
+  fs.writeFileSync(path.join(data, 'extensions', 'devsrc', 'index.js'), src('1.0.0'));
+  fs.writeFileSync(path.join(data, 'user-extensions.json'), JSON.stringify([{ id: 'devsrc', name: 'Dev', version: '1.0.0', sourceUrl: '', rawUrl: '', sha256: '', size: 1, installedAt: 1 }]));
+  const prev = process.env.SAKUGA_EXTENSIONS_DIR;
+  process.env.SAKUGA_EXTENSIONS_DIR = dev;
+  try {
+    const report = loadExtensions(root, 30000, data);
+    const got = report.loaded.filter((e) => e.metadata.id === 'devsrc');
+    assert.equal(got.length, 1);
+    assert.equal(got[0].metadata.version, '2.0.0');
+  } finally {
+    if (prev === undefined) delete process.env.SAKUGA_EXTENSIONS_DIR;
+    else process.env.SAKUGA_EXTENSIONS_DIR = prev;
+  }
+});

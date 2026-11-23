@@ -1,5 +1,5 @@
 /**
- * Step 5a: recent searches persistence (hermetic, temp dir).
+ * Recent searches persistence (hermetic, temp dir).
  */
 import { test } from 'node:test';
 import assert from 'node:assert';

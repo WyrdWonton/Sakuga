@@ -1,5 +1,5 @@
 /**
- * Step 3b: bookshelf counts, ordering and reorder (db level, hermetic).
+ * Bookshelf counts, ordering and reorder (db level, hermetic).
  */
 import { test } from 'node:test';
 import assert from 'node:assert';

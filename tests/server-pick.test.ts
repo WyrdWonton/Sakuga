@@ -1,5 +1,5 @@
 /**
- * Step 14c: pickServer / classifyServerVariant — pure, offline.
+ * PickServer / classifyServerVariant — pure, offline.
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

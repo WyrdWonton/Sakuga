@@ -1,5 +1,5 @@
 /**
- * Step 7c: backup export/import (hermetic temp dirs, offline).
+ * Backup export/import (hermetic temp dirs, offline).
  * Covers: round trip export -> import into a fresh DB, merge semantics,
  * malformed file rejection, secrets absent from the export, size limits.
  */

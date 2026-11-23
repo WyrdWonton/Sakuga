@@ -1,5 +1,5 @@
 /**
- * Step 15g: tray menu ordering, the in-code placeholder icon (a PNG
+ * Tray menu ordering, the in-code placeholder icon (a PNG
  * generated without any binary assets), and per-OS tray hints.
  */
 import { test } from 'node:test';

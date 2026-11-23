@@ -152,7 +152,7 @@ const hookedSessions = new Set<Session>();
  */
 export interface EmbedGuardOptions {
   /**
-   * Step 1d: when it returns false, popup and top-navigation blocks from
+   * When it returns false, popup and top-navigation blocks from
    * embedded players are lifted. Scheme, download, and permission blocks
    * are ALWAYS on and never lift.
    */

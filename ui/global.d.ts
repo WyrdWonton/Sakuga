@@ -462,6 +462,27 @@ export interface SakugaApi {
   downloadsSetFolders(folders: string[], defaultFolder: string | null): Promise<void>;
   downloadsSettings(patch: Partial<{ concurrency: number; quality: 'highest' | '1080p' | '720p' | '480p'; audio: 'sub' | 'dub' | null; playChoice: 'ask' | 'download' | 'stream' }>): Promise<void>;
   downloadsRescan(): Promise<unknown>;
+  downloadsRuleGet(media: 'anime' | 'manga', sourceId: string, animeId: string): Promise<import('../shared/auto-downloads').DownloadRule | null>;
+  downloadsRuleSet(input: import('../shared/auto-downloads').DownloadRuleInput): Promise<import('../shared/auto-downloads').DownloadRule | null>;
+  downloadsRuleRemove(id: number): Promise<void>;
+  downloadsAutoPause(paused: boolean): Promise<void>;
+  // phone remote
+  playerState(state: import('../shared/player-remote').PlayerState): Promise<void>;
+  playerStateGet(): Promise<import('../shared/player-remote').PlayerState>;
+  playerRemote(cmd: import('../shared/player-remote').RemoteCommand): Promise<void>;
+  playerPlayOnComputer(route: string): Promise<void>;
+  onPlayerState(cb: (s: import('../shared/player-remote').PlayerState) => void): () => void;
+  onPlayerRemote(cb: (c: import('../shared/player-remote').RemoteCommand) => void): () => void;
+  onPlayerOpen(cb: (p: { route: string; from: string }) => void): () => void;
+  // extension repositories
+  reposState(): Promise<import('../shared/extension-repo').ReposState>;
+  reposRefresh(): Promise<import('../shared/extension-repo').ReposState>;
+  reposAdd(url: string): Promise<import('../shared/extension-repo').ReposState>;
+  reposRemove(url: string): Promise<import('../shared/extension-repo').ReposState>;
+  reposPreview(repo: string, id: string): Promise<{ repo: string; id: string; name: string; version: string; size: number; sha256: string; official: boolean; changes: string; source: string }>;
+  reposInstall(items: Array<{ repo: string; id: string }>): Promise<Array<{ id: string; ok: boolean; message?: string }>>;
+  reposSettings(patch: { autoUpdate?: boolean; sourcesDismissed?: boolean }): Promise<import('../shared/extension-repo').ReposState>;
+  onReposChanged(cb: () => void): () => void;
   /** the phone's offline progress, applied on the computer */
   offlineSync(events: Array<{ channel: string; args: unknown[]; at: number }>): Promise<{ applied: number; skippedNewer: number; rejected: number }>;
   clearCache(): Promise<{ ok: boolean }>;

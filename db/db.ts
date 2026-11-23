@@ -396,7 +396,7 @@ export const MIGRATIONS: ReadonlyArray<{
     }
   },
   {
-    // Step 15h: per-entry baseline for new-episode notifications. NULL until
+    // Per-entry baseline for new-episode notifications. NULL until
     // the first check after enabling records it (that check notifies nothing).
     version: 17,
     up: (d) => {
@@ -406,7 +406,7 @@ export const MIGRATIONS: ReadonlyArray<{
     }
   },
   {
-    // Step 2a: watch-history events. One row each time an episode becomes
+    // Watch-history events. One row each time an episode becomes
     // watched (playback threshold or manual action). `episode` is the
     // episode number when the source provides one. Nothing is backfilled
     // for progress rows that have no watch timestamp.
@@ -1165,6 +1165,35 @@ export const MIGRATIONS: ReadonlyArray<{
           updated_at INTEGER NOT NULL
         );
         CREATE INDEX IF NOT EXISTS idx_download_jobs_state ON download_jobs (state, id);
+      `);
+    }
+  },
+  {
+    version: 31,
+    // automatic downloads: one rule per media + source + title (new
+    // episodes, keep the next N unwatched, delete watched after a time).
+    up: (m) => {
+      m.exec(`
+        CREATE TABLE IF NOT EXISTS download_rules (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          media TEXT NOT NULL,
+          anilist_id INTEGER,
+          source_id TEXT NOT NULL,
+          anime_id TEXT NOT NULL,
+          title TEXT NOT NULL,
+          cover TEXT NOT NULL DEFAULT '',
+          audio TEXT,
+          quality TEXT NOT NULL DEFAULT 'highest',
+          folder TEXT,
+          new_eps INTEGER NOT NULL DEFAULT 0,
+          keep_ahead INTEGER NOT NULL DEFAULT 0,
+          delete_after_days INTEGER,
+          baseline REAL,
+          checked_at INTEGER NOT NULL DEFAULT 0,
+          last_error TEXT NOT NULL DEFAULT '',
+          created_at INTEGER NOT NULL,
+          UNIQUE (media, source_id, anime_id)
+        );
       `);
     }
   }

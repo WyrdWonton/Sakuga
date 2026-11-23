@@ -1,5 +1,5 @@
 /**
- * Step 2a: watch-history events (watch_events table + recording).
+ * Watch-history events (watch_events table + recording).
  */
 import { test } from 'node:test';
 import assert from 'node:assert';
@@ -28,7 +28,7 @@ function sleep(ms: number): Promise<void> {
 // source_map, title_progress).
 test('migration 18: watch_events exists and is empty, LATEST_DB_VERSION is 30', () => {
   fresh();
-  assert.equal(db.LATEST_DB_VERSION, 30); // bumped with migration 30
+  assert.equal(db.LATEST_DB_VERSION, 31); // bumped with migration 31
   assert.equal(db.listWatchEvents(10).length, 0);
   finish();
 });

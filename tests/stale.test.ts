@@ -1,5 +1,5 @@
 /**
- * Step 12f: stale-title suggestion logic (pure functions in shared/stale.ts).
+ * Stale-title suggestion logic (pure functions in shared/stale.ts).
  */
 import { test } from 'node:test';
 import assert from 'node:assert';

@@ -1,5 +1,5 @@
 /**
- * Step 14b: source/server priority — pure ordering helpers plus the
+ * Source/server priority — pure ordering helpers plus the
  * learned server-name storage (v15 migration + DB round-trip).
  * Offline, temp dirs only.
  */

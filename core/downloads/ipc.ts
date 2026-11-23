@@ -61,6 +61,12 @@ export function registerDownloadIpc(svc: DownloadService): void {
     svc.setFolders(Array.isArray(folders) ? folders.map(String) : [], typeof def === 'string' ? def : null);
   });
   ipcMain.handle('downloads:settings', (_e, patch: unknown) => svc.setSettings((patch ?? {}) as never));
+  ipcMain.handle('downloads:rule:get', (_e, m: unknown, sourceId: unknown, animeId: unknown) =>
+    svc.ruleOf(m === 'manga' ? 'manga' : 'anime', String(sourceId ?? ''), String(animeId ?? ''))
+  );
+  ipcMain.handle('downloads:rule:set', (_e, input: unknown) => svc.setRule((input ?? {}) as never));
+  ipcMain.handle('downloads:rule:remove', (_e, id: unknown) => svc.dropRule(Number(id)));
+  ipcMain.handle('downloads:auto:pause', (_e, paused: unknown) => svc.setAutoPaused(paused === true));
   ipcMain.handle('downloads:rescan', () => {
     svc.rescan();
     return svc.snapshot(null);

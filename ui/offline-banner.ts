@@ -4,7 +4,7 @@
  * failures ('net:degraded'). Hidden on reconnect; a 'sakuga:reconnect'
  * window event lets views refresh rows that failed.
  *
- * Step 3d: on a remote client (phone browser) the banner instead reflects
+ * On a remote client (phone browser) the banner instead reflects
  * the event-stream state from the remote bridge — the phone cannot see the
  * main process, so the SSE stream IS the connection. It then reads
  * "Cannot reach your computer. Is Sakuga running and awake?" and offers a

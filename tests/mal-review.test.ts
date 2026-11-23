@@ -1,5 +1,5 @@
 /**
- * Step 6c: MAL review data — mal_map verdict/candidates, mal_skip, and the
+ * MAL review data — mal_map verdict/candidates, mal_skip, and the
  * combined review list. Hermetic, temp dir.
  */
 import { test } from 'node:test';

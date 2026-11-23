@@ -35,13 +35,13 @@ export interface DbSnapshot {
   rowCount: Record<string, number>;
 }
 
-/** Step 3c: one paired device inside the remote diagnostics section. */
+/** One paired device inside the remote diagnostics section. */
 export interface RemoteDiagnosticsDevice {
   label: string;
   lastSeenAt: number | null;
 }
 
-/** Step 3c: a rejected remote request; address is ALWAYS masked. */
+/** A rejected remote request; address is ALWAYS masked. */
 export interface RemoteDiagnosticsRejection {
   reason: string;
   /** Masked client address (e.g. 192.168.x.x) — never the full IP. */
@@ -49,7 +49,7 @@ export interface RemoteDiagnosticsRejection {
   at: number;
 }
 
-/** Step 3c: cumulative StreamProxy counters. */
+/** Cumulative StreamProxy counters. */
 export interface RemoteDiagnosticsProxyStats {
   active: number;
   issued: number;
@@ -86,7 +86,7 @@ export interface RemoteDiagnosticsSelfTest {
   };
 }
 
-/** Step 3c: redacted "Remote access" diagnostics section. */
+/** Redacted "Remote access" diagnostics section. */
 export interface RemoteDiagnostics {
   enabled: boolean;
   mode: string;
@@ -137,7 +137,7 @@ export interface EnvSnapshot {
   };
   /** Settings with secrets masked (e.g. malClientId: 'set' | 'not set'). */
   settings: Record<string, unknown>;
-  /** Step 3c: redacted "Remote access" diagnostics section. */
+  /** Redacted "Remote access" diagnostics section. */
   remote?: RemoteDiagnostics;
   extensions: ExtensionHealth[];
   /**

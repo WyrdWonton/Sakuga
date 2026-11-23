@@ -34,11 +34,11 @@ export interface RemoteApiDeps {
   logger: LogSink;
   /** Max concurrent SSE streams per device (default 4). */
   maxStreamsPerDevice?: number;
-  /** Step 1f: the cover cache (GET /cover/<hash>). Absent = 501. */
+  /** The cover cache (GET /cover/<hash>). Absent = 501. */
   covers?: { serve(hash: string): Promise<CoverServeLike> };
   /** the manga image cache (phone reader pages and manga covers). */
   mangaCache?: { serve(hash: string): Promise<CoverServeLike> };
-  /** Step 1f: inject a StreamProxy (tests); one is created when omitted. */
+  /** Inject a StreamProxy (tests); one is created when omitted. */
   proxy?: StreamProxy;
   /**
  * SSE heartbeat interval, injectable for tests (default 15 s).
@@ -106,7 +106,7 @@ export function createRemoteApi(deps: RemoteApiDeps): ApiHooks {
       // dispatch() enforces the channel policy and the per-class argument
       // caps; it never throws and never leaks stack traces.
       const result = await dispatch(deps.handlers(), channel, args);
-      // Step 1f: remote clients get hls/mp4 stream + subtitle URLs
+      // Remote clients get hls/mp4 stream + subtitle URLs
       // rewritten to signed proxy URLs (embed streams are never proxied).
       json(res, 200, rewriteLocalForRemote(rewriteStreamForRemote(channel, result, proxy)));
     },
@@ -190,7 +190,7 @@ export function createRemoteApi(deps: RemoteApiDeps): ApiHooks {
       });
     },
 
-    // Step 1f: stream proxy route. parts = [<id>, <signature>].
+    // Stream proxy route. parts = [<id>, <signature>].
     proxy(req, res, parts) {
       if (parts.length !== 2 || parts[0] === '' || parts[1] === '') {
         json(res, 400, { error: 'Invalid request.' });
@@ -251,7 +251,7 @@ export function createRemoteApi(deps: RemoteApiDeps): ApiHooks {
     };
   }
 
-  // Step 1f: cover route (only when a cover cache is wired in).
+  // Cover route (only when a cover cache is wired in).
   if (deps.covers) {
     const covers = deps.covers;
     hooks.cover = async (_req, res, hash) => {

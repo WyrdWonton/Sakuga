@@ -380,12 +380,26 @@ export function loadExtensions(
     for (const folder of dirs) loadFolder(extensionsRoot, folder, true);
   }
 
+  // Development: SAKUGA_EXTENSIONS_DIR=<folder> loads every <id>/index.js
+  // there, ahead of an installed copy with the same id.
+  const devIds = new Set<string>();
+  const devDir = process.env.SAKUGA_EXTENSIONS_DIR;
+  if (devDir && fs.existsSync(devDir)) {
+    const root = path.resolve(devDir);
+    for (const d of fs.readdirSync(root, { withFileTypes: true })) {
+      if (!d.isDirectory() || d.name === 'mock' || !findEntryFile(path.join(root, d.name))) continue;
+      devIds.add(d.name);
+      loadFolder(root, d.name, false);
+    }
+  }
+
   // User-installed extensions: stored under
   // <dataDir>/extensions/<id>/index.js, recorded in
   // <dataDir>/user-extensions.json. They load through the exact same path
   // as bundled extensions; the app's own extensions/ dir is never written.
   if (dataDir && fs.existsSync(path.join(dataDir, 'extensions'))) {
     for (const meta of readUserRegistry(dataDir)) {
+      if (devIds.has(meta.id)) continue;
       if (!registry.has(meta.id)) {
         registry.set(meta.id, {
           folder: meta.id,

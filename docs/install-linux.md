@@ -20,6 +20,12 @@ package (`fuse2` on Arch, `libfuse2` on Debian/Ubuntu), or run it with
 Keep the AppImage in a directory you can write to (for example `~/Applications`): updates
 replace the file in place.
 
+## First launch
+
+Sakuga ships without sources. On first launch it lists the official extensions (sites to
+watch and read from); select them and choose **Install selected**. They can be added,
+updated or removed later under **Sources**. See [Extensions](extensions.md).
+
 ## Updates
 
 Sakuga checks GitHub Releases shortly after it starts and every six hours.

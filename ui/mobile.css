@@ -475,7 +475,7 @@ body.is-phone .recent {
 }
 
 /* ---- Detail ---- */
-/* 3a: two-column compact header */
+/* Two-column compact header */
 body.is-phone .detail-header {
   gap: 12px;
   align-items: flex-start;
@@ -500,7 +500,7 @@ body.is-phone .detail-title {
   overflow: hidden;
 }
 body.is-phone .detail-meta .chip:not(.detail-score) {
-  display: none; /* 3a: phone header shows key facts only, not genres */
+  display: none; /* Phone header shows key facts only, not genres */
 }
 body.is-phone .detail-extra {
   display: flex;
@@ -543,7 +543,7 @@ body.is-phone .icon-btn {
   width: 44px;
   height: 44px;
 }
-/* 3b: collapsible "Your list entry" panel (phone) */
+/* Collapsible "Your list entry" panel (phone) */
 body.is-phone .entry-details {
   padding: 6px 8px;
   gap: 6px;
@@ -739,7 +739,7 @@ body.is-phone .library {
   padding: 8px 22px;
   gap: 12px;
 }
-/* 2d: compact phone chrome — row 1: segmented tabs + one search field;
+/* Compact phone chrome — row 1: segmented tabs + one search field;
    row 2: one "Filters & sort" button (carrying the result count) followed
    by the bookshelf chips in a single horizontal scroll row. The status and
    tag chip rows are hidden on the phone; their filters live in the
@@ -833,14 +833,14 @@ body.is-phone .lib-shelf-hint {
   text-overflow: ellipsis;
   color: var(--text-dim);
 }
-/* 2d: the author CSS (display:flex) outranks the [hidden] attribute's UA
+/* The author CSS (display:flex) outranks the [hidden] attribute's UA
    rule, so the two chrome bars render as empty rows above the grid even
    while hidden. Hide them properly on the phone (desktop unchanged). */
 body.is-phone .lib-stale-banner[hidden],
 body.is-phone .lib-selectbar[hidden] {
   display: none;
 }
-/* 2d: the stale-titles banner collapses to one line on the phone.
+/* The stale-titles banner collapses to one line on the phone.
  slimmer padding to keep the grid high. */
 body.is-phone .lib-stale-banner {
   flex-wrap: nowrap;
@@ -889,7 +889,7 @@ body.is-phone.lib-selecting .content {
 body.is-phone .lib-grid {
   gap: 10px;
 }
-/* 2b: fixed phone column counts. */
+/* Fixed phone column counts. */
 body.is-phone .lib-grid.grid-small {
   grid-template-columns: repeat(5, minmax(0, 1fr));
 }
@@ -910,7 +910,7 @@ body.is-phone .lib-grid.grid-large {
     grid-template-columns: repeat(1, minmax(0, 1fr));
   }
 }
-/* 2e: at the smallest phone the third grid row would otherwise
+/* At the smallest phone the third grid row would otherwise
    straddle the fold, and the card's absolute-positioned controls (dots) are
    overlays for d2. Push the grid down so that row starts fully below the
    fold instead of crossing it. */
@@ -919,7 +919,7 @@ body.is-phone .lib-grid.grid-large {
     margin-top: 40px;
   }
 }
-/* 2b: compact phone card — cover with overlays, 2-line title, one meta line. */
+/* Compact phone card — cover with overlays, 2-line title, one meta line. */
 body.is-phone .lib-cover-wrap {
   position: relative;
 }
@@ -929,7 +929,7 @@ body.is-phone .lib-cover-wrap .lib-cover {
   object-fit: cover;
   display: block;
 }
-/* 5c: card controls live in the in-flow body, not cover overlays — the
+/* Card controls live in the in-flow body, not cover overlays — the
    absolute play/score/prog overlays were cut by the fold at 360x740 and
    poked past the viewport bottom (d2). Score moved into the meta line. */
 body.is-phone .lib-card .lib-progress {
@@ -982,7 +982,7 @@ body.is-phone .lib-card .lib-card-meta {
 body.is-phone .lib-card .sel-check {
   z-index: 3;
 }
-/* 2c: purpose-built phone list row — 48x68 cover, 2-line clamped title,
+/* Purpose-built phone list row — 48x68 cover, 2-line clamped title,
    meta line of nowrap chunks that wrap as whole chunks, thin progress bar
    spanning the middle column's full width, 44px Play + 44px "..." on the
    right. Replaces the fixed 90px bar and the three desktop buttons. */
@@ -1604,7 +1604,7 @@ body.is-phone .resume-actions .btn-ghost {
   min-height: 44px;
 }
 
-/* ---- Step 5b: phone layout fixes for long pages ---- */
+/* ---- Phone layout fixes for long pages ---- */
 /* Browse: pill buttons keep >=40px in the smaller dimension. */
 body.is-phone .latest-btn {
   min-width: 44px;
@@ -2091,4 +2091,145 @@ body.is-phone .src-switch {
 body.is-phone .src-default,
 body.is-phone .ext-remove {
   min-height: 44px;
+}
+
+/* Now playing on computer (above the tab bar) and the remote sheet */
+.now-playing {
+  position: fixed;
+  left: 8px;
+  right: 8px;
+  bottom: calc(var(--tabbar-total) + 8px);
+  z-index: 89;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 6px 6px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+}
+body:not(.is-phone) .now-playing {
+  display: none;
+}
+body.is-phone.has-now-playing .content {
+  padding-bottom: calc(var(--tabbar-total) + 76px);
+}
+.now-playing-open {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+}
+.now-playing-words {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.now-playing-kicker {
+  font-size: 11px;
+  color: var(--text-faint);
+}
+.now-playing-title {
+  overflow: hidden;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.now-playing-toggle {
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--accent-on);
+  font-size: 16px;
+}
+.now-playing-toggle[hidden] {
+  display: none;
+}
+.remote-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.remote-title {
+  margin: 0;
+  font-weight: 600;
+}
+.remote-seek,
+.remote-volume {
+  width: 100%;
+  accent-color: var(--accent);
+}
+.remote-times {
+  display: flex;
+  justify-content: space-between;
+  margin-top: -6px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-faint);
+}
+.remote-row {
+  display: flex;
+  gap: 8px;
+}
+.remote-row > * {
+  flex: 1;
+}
+.remote-btn {
+  min-height: 48px;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  background: var(--bg);
+  color: inherit;
+  font-weight: 600;
+}
+.remote-btn:disabled {
+  opacity: 0.4;
+}
+.remote-btn[hidden],
+.remote-sheet [hidden] {
+  display: none;
+}
+.remote-main .remote-btn {
+  min-height: 60px;
+  font-size: 18px;
+}
+.remote-toggle {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-on);
+}
+.remote-vol {
+  align-items: center;
+}
+.remote-vol .remote-btn {
+  flex: 0 0 96px;
+}
+.play-on-computer {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: 4px 0 8px;
+  padding: 0 16px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: none;
+  color: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+  /* in the Where to watch grid it takes a row of its own */
+  grid-column: 1 / -1;
+  justify-self: start;
+  align-self: start;
+}
+.play-on-computer.on {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-on);
 }

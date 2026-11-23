@@ -1,7 +1,7 @@
 /**
  * mobile + remote harness checks (remote half).
  *
- * Plain Node, no Electron, no external network: it starts the REAL Step 2b
+ * Plain Node, no Electron, no external network: it starts the real
  * fixture origins (tests/fixtures/resolver/server.mjs) whose media origin
  * refuses every request that lacks the player page's cookie AND a non-empty
  * Referer (403 otherwise). A StreamProxy is wired exactly the way main.ts

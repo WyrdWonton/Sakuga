@@ -88,7 +88,7 @@
     s.setProperty('--accent-hover', t.hover);
     s.setProperty('--accent-soft', t.soft);
     s.setProperty('--accent-on', t.onAccent);
-    // Step 2b: dark / light / auto. This runs BEFORE app.css and
+    // Dark / light / auto. This runs BEFORE app.css and
     // mobile.css are fetched, and bootTheme is read synchronously from the
     // preload, so the first paint already uses the saved theme (no dark->
     // light flash). anything but an explicit 'dark' or 'light'
@@ -106,7 +106,7 @@
     if (txt) s.setProperty('--accent-text', txt);
     var meta = document.querySelector('meta[theme-color][name]');
     if (meta) meta.setAttribute('content', light ? '#f3efe6' : '#151412');
-    // Step 15e: UI scale (80-140) and reduce motion. reduceMotion may be
+    // UI scale (80-140) and reduce motion. reduceMotion may be
     // null = follow the OS prefers-reduced-motion preference.
     if (typeof t.uiScale === 'number' && t.uiScale > 0) {
       s.zoom = String(t.uiScale / 100);

@@ -10,20 +10,20 @@
  *
  * The return type has no "nothing" case: a play control always has a target
  * and always has a name. A row the app cannot resolve to an AniList title
- * (Step 1d's stated fallback) gets the old, correct-but-worse answer - the
+ * (the stated fallback) gets the old, correct-but-worse answer - the
  * source-level detail page - because a title with no AniList identity has no
  * title page to ask about. That the no-op is gone everywhere is what the
- * tests check; which rows get the better answer follows from Step 1c's `anilist_id`.
+ * tests check; which rows get the better answer follows from `anilist_id`.
  */
 import type { LibraryStatus } from './ipc';
 
-/** The title page asks for an episode; the detail page is the fallback (Step 1d). */
+/** The title page asks for an episode; the detail page is the fallback. */
 export type LibraryPlayAction = 'resume' | 'open-title' | 'open-detail';
 
 /**
  * The row as the decision sees it: the entry's own source identity, its AniList
- * id (Step 1c, nullable), and what the provider-neutral ledger knows about it
- * (Step 1d). Nothing here is measured per source - the ledger already merges
+ * id (nullable), and what the provider-neutral ledger knows about it
+ *. Nothing here is measured per source - the ledger already merges
  * the aliases.
  */
 export interface LibraryPlayRow {
@@ -37,11 +37,11 @@ export interface LibraryPlayRow {
   lastAnimeId?: string | null;
   /** The last episode the app recorded for this entry, or none. */
   lastEpisodeId: string | null;
-  /** The AniList title this entry is (Step 1c), or null = never matched. */
+  /** The AniList title this entry is, or null = never matched. */
   anilistId: number | null;
   /** Episode numbers the ledger says are finished (for the “continue from”
    *   offer). Optional: a builder that has not read the ledger passes none,
-   *   and the title page reads the ledger itself (Step 1e). */
+   *   and the title page reads the ledger itself. */
   knownEpisodeNumbers?: number[];
   /** What the entry is on the list for (no decision reads it today; it is
    * here so a status can never be the reason a control does nothing.) */
@@ -122,7 +122,7 @@ export function decideLibraryPlay(row: LibraryPlayRow): LibraryPlayDecision {
       label: row.media === 'manga' ? 'Read' : 'Play',
       hint: LIBRARY_PLAY_START_HINT,
       // Episode 1 is always offered; anything the ledger already reached is
-      // offered as "continue from", which is Step 1d's rule over the bridge.
+      // offered as "continue from", which is the same rule over the bridge.
       startAt
     };
   }

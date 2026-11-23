@@ -33,7 +33,7 @@ export function sanitizeRemoteExtraHosts(v: unknown): string[] {
 }
 
 /**
- * Step 3a: hold the power save blocker only while remote access is enabled
+ * Hold the power save blocker only while remote access is enabled
  * AND the keep-awake setting is on. Pure so it is unit-testable offline.
  */
 export function shouldHoldRemotePowerSave(

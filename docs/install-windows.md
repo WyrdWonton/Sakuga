@@ -16,6 +16,12 @@ run; choose **More info → Run anyway**.
 If Windows Defender Firewall prompts when Sakuga starts, allow **Private networks**. This is
 only required for [phone access](phone.md).
 
+## First launch
+
+Sakuga ships without sources. On first launch it lists the official extensions (sites to
+watch and read from); select them and choose **Install selected**. They can be added,
+updated or removed later under **Sources**. See [Extensions](extensions.md).
+
 ## Updates
 
 Sakuga checks GitHub Releases shortly after it starts and every six hours. When a new

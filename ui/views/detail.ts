@@ -5,6 +5,7 @@
  * and a per-episode server picker. Clicking a server navigates to the
  * player via the hash router.
  */
+import { openPlayer, playOnComputerToggle } from '../remote/now-playing';
 import { isExtensionError } from '../guards';
 import { attachCover, keepAsPlaceholder } from '../cover';
 import type { AnimeDetails, Episode, Server } from '../../shared/extension-api';
@@ -259,6 +260,8 @@ export function detailView(root: HTMLElement, params?: string[]): HTMLElement {
       });
       main.appendChild(dl);
     }
+    const playOn = playOnComputerToggle();
+    if (playOn) main.appendChild(playOn);
 
     const mal = malRef;
     const statusText = mal && mal.status ? mal.status : d.status;
@@ -298,7 +301,7 @@ export function detailView(root: HTMLElement, params?: string[]): HTMLElement {
         const extra = document.createElement('div');
         extra.className = 'detail-extra';
         if (isPhone()) {
-          // 3a: key facts (studios / episodes / season-year) as small chips
+          // Key facts (studios / episodes / season-year) as small chips
           for (const b of bits) {
             const c = document.createElement('span');
             c.className = 'chip';
@@ -318,7 +321,7 @@ export function detailView(root: HTMLElement, params?: string[]): HTMLElement {
       p.textContent = desc;
       main.appendChild(p);
       if (isPhone()) {
-        // 3a: synopsis clamped to 4 lines (CSS) with a More/Less toggle
+        // Synopsis clamped to 4 lines (CSS) with a More/Less toggle
         void p.offsetWidth; // flush layout so the clamp is measurable
         if (p.scrollHeight > p.clientHeight + 1) {
           const more = document.createElement('button');
@@ -993,7 +996,7 @@ export function detailView(root: HTMLElement, params?: string[]): HTMLElement {
         servers.map((s) => ({
           label: s.name,
           onClick: () => {
-            location.hash = playHash(sourceId, animeId, ep.id, s.id);
+            openPlayer(playHash(sourceId, animeId, ep.id, s.id));
           }
         }))
       );
@@ -1025,7 +1028,7 @@ export function detailView(root: HTMLElement, params?: string[]): HTMLElement {
       b.className = 'server-btn';
       b.textContent = s.name;
       b.addEventListener('click', () => {
-        location.hash = playHash(sourceId, animeId, ep.id, s.id);
+        openPlayer(playHash(sourceId, animeId, ep.id, s.id));
       });
       row.appendChild(b);
     }

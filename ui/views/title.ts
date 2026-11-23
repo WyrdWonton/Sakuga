@@ -29,6 +29,7 @@
  * episode 4 on another source" work. The continue hint appears only when this
  * title is in the library: an entry owns its progress.
  */
+import { openPlayer, playOnComputerToggle } from '../remote/now-playing';
 import {
   AliasInfo,
   AliasStats,
@@ -736,10 +737,11 @@ export function titleView(
     }
     // The server is the player's choice: the hand-off is its existing route,
     // and `ui/views/player.ts` is untouched.
-    location.hash =
+    openPlayer(
       `#/play/${encodeURIComponent(alias.sourceId)}/${encodeURIComponent(
         alias.animeId
-      )}/${encodeURIComponent(at)}`;
+      )}/${encodeURIComponent(at)}`
+    );
   }
 
   // A row this title can be played from, in the SAME grid the Browse page
@@ -876,6 +878,10 @@ export function titleView(
     skeleton.remove();
     sourcesSec.hidden = false;
     sourcesSec.replaceChildren(sectionHead(isManga ? 'Where to read' : 'Where to watch', found.aliases.length || null));
+    if (!isManga && found.aliases.length) {
+      const t = playOnComputerToggle();
+      if (t) sourcesSec.appendChild(t);
+    }
     if (found.aliases.length === 0) {
       const p = document.createElement('p');
       p.className = 'empty-text';

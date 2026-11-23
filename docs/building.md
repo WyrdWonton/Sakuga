@@ -21,7 +21,14 @@ npm start
 
 `npm start` compiles the main process (`tsc`), type-checks and bundles the renderer
 (`tsc` + Vite), and launches Electron. The first run creates the data directory with the
-SQLite database and `settings.json`.
+SQLite database and `settings.json`, and offers the official extensions.
+
+No source is part of this repository. To work on sources, clone
+[sakuga-extensions](https://github.com/WyrdWonton/sakuga-extensions) and load it directly:
+
+```bash
+SAKUGA_EXTENSIONS_DIR=../sakuga-extensions npm start
+```
 
 ## Scripts
 
@@ -32,7 +39,7 @@ SQLite database and `settings.json`.
 | `npm test` | Unit and integration tests (`node:test` + `tsx`), offline |
 | `npm run test:remote` | Phone server and bridge tests |
 | `npm run test:live` | Tests against live services, one file at a time (`tests/live/`) |
-| `npm run test:mobile` | Phone UI walk in an emulated phone window |
+| `npm run test:mobile` | Phone UI walk in an emulated phone window (set `SAKUGA_EXTENSIONS_DIR` for its manga pages) |
 | `npm run test:layout` | Desktop layout checks at several window sizes and both themes |
 | `npm run test:embed` / `test:resolver` | Embed player and stream resolver harnesses |
 | `npm run dist:win:installer` | Windows NSIS installer, its blockmap and `latest.yml` in `release/` |
@@ -58,6 +65,8 @@ keeps native Wayland.
 | `SAKUGA_EVAL` / `SAKUGA_EVAL_OUT` | Evaluate a script in the window and write its result |
 | `SAKUGA_SCREENSHOT` | Write a screenshot of the window and quit |
 | `SAKUGA_UPDATE_URL` | Use a generic update feed instead of GitHub Releases |
+| `SAKUGA_EXTENSIONS_DIR` | Also load extensions from this folder (`<id>/index.js`), ahead of installed copies |
+| `SAKUGA_REPO_URL` | Read the official extension repository from this address (its signature is still checked) |
 
 ## Releases
 
@@ -93,8 +102,8 @@ shared/        Types and pure logic used by both processes
 ui/            Renderer (Vite): views, player, reader, phone app, offline layer
   offline/     Phone storage, offline bridge, sync, service worker client
   anime4k/     Anime4K WebGL runtime and the official GLSL shaders
-extensions/    Bundled sources (one folder each) and registry.json
-scripts/       Build checks, test runners, icon tools
+extensions/    The offline mock source used by tests (SAKUGA_ENABLE_MOCK=1)
+scripts/       Build checks, test runners, icon tools, extension repository builder
 tests/         Test suites and recorded fixtures
 assets/        Logo and icons
 docs/          Documentation
@@ -103,7 +112,7 @@ docs/          Documentation
 Rules the code follows:
 
 - The core contains no site-specific logic; everything about a website lives in its
-  extension.
+  extension, published in an extension repository.
 - An extension failure degrades to an error message, never a crash.
 - A new IPC channel needs a handler in the main process, an entry in
   `shared/bridge-channels.ts`, and an explicit entry in `core/remote/policy.ts` (phones are

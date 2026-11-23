@@ -1,5 +1,5 @@
 /**
- * Step 10c: extension call tracing + network/MAL logging.
+ * Extension call tracing + network/MAL logging.
  * All offline: temp dirs, fake extension modules, fake fetchers.
  */
 import test from 'node:test';

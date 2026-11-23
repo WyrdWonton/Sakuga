@@ -1,5 +1,5 @@
 /**
- * Step 2c — AniList discovery, offline (stubbed fetch + temp data dir).
+ * AniList discovery, offline (stubbed fetch + temp data dir).
  *
  * The assertions here are the ones that decide whether the migration is real:
  * one request per section, the arguments the app means to send, paging that

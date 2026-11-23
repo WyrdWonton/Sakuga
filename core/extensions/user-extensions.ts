@@ -31,6 +31,8 @@ export interface UserExtensionMeta {
   installedAt: number;
   /** 'manga' for a manga source (so a disabled one stays a manga one). */
   kind?: 'anime' | 'manga';
+  /** index URL of the repository it was installed from (none = from a URL) */
+  repo?: string;
 }
 
 export type UserExtensionResult =
@@ -81,6 +83,7 @@ export function readUserRegistry(dataDir: string): UserExtensionMeta[] {
         rawUrl: String(e.rawUrl ?? ''),
         sha256: String(e.sha256 ?? ''),
         ...(e.kind === 'manga' ? { kind: 'manga' as const } : {}),
+        ...(typeof e.repo === 'string' && e.repo ? { repo: e.repo } : {}),
         size: Number(e.size ?? 0),
         installedAt: Number(e.installedAt ?? 0)
       }));
@@ -134,6 +137,7 @@ export function installUserExtension(opts: {
   rawUrl: string;
   fileContents: string;
   kind?: 'anime' | 'manga';
+  repo?: string;
 }): UserExtensionResult {
   const {
     dataDir,
@@ -167,6 +171,7 @@ export function installUserExtension(opts: {
     .digest('hex');
   const meta: UserExtensionMeta = {
     ...(opts.kind === 'manga' ? { kind: 'manga' as const } : {}),
+    ...(opts.repo ? { repo: opts.repo } : {}),
     id,
     name,
     version,

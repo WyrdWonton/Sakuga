@@ -128,6 +128,34 @@ const api = {
       ipcRenderer.removeListener(BRIDGE_EVENTS.onUpdateStatus, listener);
     };
   },
+  onPlayerState: (cb: (s: unknown) => void): (() => void) => {
+    const listener = (_e: unknown, s: unknown): void => cb(s);
+    ipcRenderer.on(BRIDGE_EVENTS.onPlayerState, listener);
+    return () => {
+      ipcRenderer.removeListener(BRIDGE_EVENTS.onPlayerState, listener);
+    };
+  },
+  onReposChanged: (cb: () => void): (() => void) => {
+    const listener = (): void => cb();
+    ipcRenderer.on(BRIDGE_EVENTS.onReposChanged, listener);
+    return () => {
+      ipcRenderer.removeListener(BRIDGE_EVENTS.onReposChanged, listener);
+    };
+  },
+  onPlayerOpen: (cb: (p: unknown) => void): (() => void) => {
+    const listener = (_e: unknown, p: unknown): void => cb(p);
+    ipcRenderer.on(BRIDGE_EVENTS.onPlayerOpen, listener);
+    return () => {
+      ipcRenderer.removeListener(BRIDGE_EVENTS.onPlayerOpen, listener);
+    };
+  },
+  onPlayerRemote: (cb: (c: unknown) => void): (() => void) => {
+    const listener = (_e: unknown, c: unknown): void => cb(c);
+    ipcRenderer.on(BRIDGE_EVENTS.onPlayerRemote, listener);
+    return () => {
+      ipcRenderer.removeListener(BRIDGE_EVENTS.onPlayerRemote, listener);
+    };
+  },
   onDownloadsChanged: (cb: () => void): (() => void) => {
     const listener = (): void => cb();
     ipcRenderer.on(BRIDGE_EVENTS.onDownloadsChanged, listener);

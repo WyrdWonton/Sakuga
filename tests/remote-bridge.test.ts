@@ -142,7 +142,7 @@ function makeBridge(opts: {
 }
 
 // ---------------------------------------------------------------------------
-// 1e: name parity — preload and remote bridge expose the same method names.
+// Name parity — preload and remote bridge expose the same method names.
 // ---------------------------------------------------------------------------
 
 test('1e: preload and remote bridge expose exactly the same method names', () => {
@@ -209,7 +209,7 @@ test('1e: preload and remote bridge expose exactly the same method names', () =>
 });
 
 // ---------------------------------------------------------------------------
-// 1e: call round-trip through the fake server.
+// Call round-trip through the fake server.
 // ---------------------------------------------------------------------------
 
 test('1e: remote bridge round-trips calls through POST /api/invoke', async () => {
@@ -256,7 +256,7 @@ test('1e: remote bridge round-trips calls through POST /api/invoke', async () =>
 });
 
 // ---------------------------------------------------------------------------
-// 1e: events over the multiplexed SSE stream.
+// Events over the multiplexed SSE stream.
 // ---------------------------------------------------------------------------
 
 test('1e: remote bridge receives events over the stream and supports unsubscribe', async () => {
@@ -297,7 +297,7 @@ test('1e: remote bridge receives events over the stream and supports unsubscribe
 });
 
 // ---------------------------------------------------------------------------
-// 1e: 401 handling (pairing page trigger).
+// 401 handling (pairing page trigger).
 // ---------------------------------------------------------------------------
 
 test('1e: 401 fires onUnauthenticated once and rejects the call', async () => {
@@ -321,7 +321,7 @@ test('1e: 401 fires onUnauthenticated once and rejects the call', async () => {
 });
 
 // ---------------------------------------------------------------------------
-// 1e: reconnect with backoff after a stream failure.
+// Reconnect with backoff after a stream failure.
 // ---------------------------------------------------------------------------
 
 test('1e: remote bridge reconnects with backoff after a stream failure', async () => {
@@ -373,7 +373,7 @@ test('1e: EventSource construction failure degrades to offline and recovers', as
 });
 
 // ---------------------------------------------------------------------------
-// 1e: per-bridge special handling.
+// Per-bridge special handling.
 // ---------------------------------------------------------------------------
 
 test('1e: coverUrl remaps covercache:// URLs to /cover/', async () => {
@@ -453,7 +453,7 @@ test('1e: remote log() is a no-op and bootTheme is null', async () => {
 });
 
 // ---------------------------------------------------------------------------
-// 2e: download channels become browser downloads; openExternal is a
+// Download channels become browser downloads; openExternal is a
 // browser stand-in for the denied channel.
 // ---------------------------------------------------------------------------
 
@@ -590,7 +590,7 @@ test('2f: serverProtectionRemoteList forwards to its channel', async () => {
 });
 
 // ---------------------------------------------------------------------------
-// 3d: retry force-reconnects the event stream immediately.
+// Retry force-reconnects the event stream immediately.
 // ---------------------------------------------------------------------------
 
 test('3d: registerRetry exposes an immediate stream reconnect', () => {

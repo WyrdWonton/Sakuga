@@ -1,5 +1,5 @@
 /**
- * Step 10h — report generator tests (offline, no temp dir needed).
+ * Report generator tests (offline, no temp dir needed).
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';

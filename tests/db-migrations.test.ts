@@ -150,8 +150,8 @@ test('v22 database gains anilist_id + id_space and keeps its rows (migration 23)
   );
   assert.equal(
     LATEST_DB_VERSION,
-    30,
-    'migrations: library unification (25), Continue-watching mark (26), manga (27), one library (28), auto bookshelves (29), downloads (30)'
+    31,
+    'migrations: library unification (25), Continue-watching mark (26), manga (27), one library (28), auto bookshelves (29), downloads (30), automatic downloads (31)'
   );
 
   const rows = db.listMalMap();

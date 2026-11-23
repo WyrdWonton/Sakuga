@@ -2,7 +2,11 @@
  * Sakuga main process entry.
  */
 const MANGA_SCHEME = 'mangacache';
-import { registerMangaIpc } from './manga-ipc';
+import { registerMangaIpc, prefsOf } from './manga-ipc';
+import { ExtensionRepos } from './extensions/repos';
+import { OFFICIAL_REPO } from '../shared/extension-repo';
+import { animeEpisodes, mangaChapters } from './downloads/auto-lists';
+import { cleanCommand, cleanPlayRoute, cleanState, type PlayerState } from '../shared/player-remote';
 import { DownloadService } from './downloads/service';
 import { registerDownloadIpc } from './downloads/ipc';
 import { checkForUpdates, downloadUpdate, initUpdater, installUpdate, updateStatus } from './updater';
@@ -25,7 +29,7 @@ import {
 import { markStartup } from './diagnostics/timings';
 import { openDb, closeDb, listLibrary, getServerProtection } from '../db/db';
 import { loadExtensions } from './extensions/loader';
-import { registerIpc, type AppContext, makeEpisodeCountFetcher, streamForDownload } from './ipc';
+import { registerIpc, type AppContext, makeEpisodeCountFetcher, streamForDownload, installSnapshot } from './ipc';
 import { readLogoSvg, windowIconPath } from './logo';
 import { loadSettings, saveSettings } from './settings';
 import { TrayManager } from './tray';
@@ -221,6 +225,31 @@ let resolver: ResolverDriver | null = null;
  * of resolved streams (assigned after the shared proxy is created). */
 let desktopProxy: DesktopStreamProxy | null = null;
 let downloads: DownloadService | null = null;
+
+/** "<Title>: Episode N downloaded", batched over a few seconds (notifications on). */
+const autoDone: Array<{ title: string; number: number; media: string }> = [];
+let autoDoneTimer: ReturnType<typeof setTimeout> | null = null;
+function autoDownloadedNotice(dataDirPath: string, job: { title: string; number: number; media: string }): void {
+  if (!(loadSettings(dataDirPath).notifyNewEpisodes ?? false) || !Notification.isSupported()) return;
+  autoDone.push({ title: job.title, number: job.number, media: job.media });
+  if (autoDoneTimer) return;
+  autoDoneTimer = setTimeout(() => {
+    autoDoneTimer = null;
+    const items = autoDone.splice(0);
+    const word = (m: string) => (m === 'manga' ? 'Chapter' : 'Episode');
+    const n =
+      items.length <= 3
+        ? items.map((i) => ({ title: `${i.title}: ${word(i.media)} ${i.number} downloaded`, body: 'Sakuga' }))
+        : [{ title: `${items.length} downloads finished`, body: items.map((i) => `${i.title} ${i.number}`).join(', ').slice(0, 300) }];
+    for (const x of n) {
+      try {
+        new Notification(x).show();
+      } catch {
+        /* notifications unavailable */
+      }
+    }
+  }, 5000);
+}
 /**
  * fetch through a named session partition (the resolver
  * capture session: its cookie jar + the driver's webRequest header
@@ -279,7 +308,7 @@ function createWindow(): void {
     // the window background follows the theme mode, so a
     // resize or a slow paint never shows the old near-black default.
     winBg = windowBackground(s.themeMode, !nativeTheme.shouldUseDarkColors);
-    // Step 15e: ship UI scale + reduce motion on the same boot channel so
+    // Ship UI scale + reduce motion on the same boot channel so
     // ui/index.html can apply them before the first paint.
     process.env.SAKUGA_BOOT_ACCENT = JSON.stringify({
       ...theme,
@@ -416,7 +445,7 @@ function createWindow(): void {
     const rFixture = process.env.SAKUGA_RESOLVER_FIXTURE;
     if (rFixture) {
       win.webContents.once('did-finish-load', () => {
-        // 4c: the test driver writes its result file in a finally block; a
+        // The test driver writes its result file in a finally block; a
         // disk failure there would otherwise be an unhandled rejection.
         const { runResolverTest } = require('./resolver-test') as typeof ResolverTestMod;
         void runResolverTest(resolverTestOut, rFixture, resolver).catch((e) => {
@@ -832,7 +861,10 @@ function startApp(): void {
     partitionFetch: () => null,
     planFor: (url) => planMediaHeadersFor(url),
     emit: (channel, payload) => emitEvent(channel, payload),
-    log: (msg, data) => appLog.info('downloads', msg, data)
+    log: (msg, data) => appLog.info('downloads', msg, data),
+    episodesFor: (media, src, id) =>
+      media === 'manga' ? mangaChapters(src === LOCAL_ID ? undefined : ctx.mangaById.get(src), id, prefsOf(ctx)) : animeEpisodes(src === LOCAL_ID ? undefined : ctx.byId.get(src), id),
+    autoFinished: (job) => autoDownloadedNotice(dataDirPath, job)
   });
   const dl = downloads;
   ctx.internalAnime = [dl.localAnime];
@@ -848,12 +880,74 @@ function startApp(): void {
     const body = Readable.toWeb(fs.createReadStream(a.file, { start: a.start, end: a.end })) as unknown as ReadableStream;
     return new Response(body, { status: a.status, headers: a.headers });
   });
+  // extension repositories: indexes cached in the data folder, checked 20 s
+  // after start and once a day; official signed updates install on their
+  // own only when the user turned that on
+  ctx.repos = new ExtensionRepos({
+    dataDir: dataDirPath,
+    appVersion: app.getVersion(),
+    fetch: (url, init) => globalThis.fetch(url, { signal: init?.signal, redirect: 'follow' }),
+    userRepos: () => (loadSettings(dataDirPath).extensionRepos ?? []).filter((u) => typeof u === 'string'),
+    saveUserRepos: (urls) => saveSettings(dataDirPath, { ...loadSettings(dataDirPath), extensionRepos: urls }),
+    // testing: another address for the official repository (same key)
+    ...(process.env.SAKUGA_REPO_URL ? { official: { url: process.env.SAKUGA_REPO_URL, publicKey: OFFICIAL_REPO.publicKey } } : {})
+  });
+  const repoCheck = async (): Promise<void> => {
+    const r = ctx.repos;
+    if (!r) return;
+    try {
+      await r.refresh();
+      if (loadSettings(dataDirPath).extensionAutoUpdate === true) {
+        for (const u of r.updates().filter((x) => x.official)) {
+          try {
+            const got = await r.download(u.repo, u.ext.id);
+            installSnapshot(ctx, { fileContents: got.text, sourceUrl: got.ext.url, rawUrl: got.ext.url, repo: u.repo, expectId: u.ext.id });
+            appLog.info('extensions', `updated ${u.ext.id} to ${u.ext.version}`);
+          } catch (e) {
+            appLog.warn('extensions', `update of ${u.ext.id} failed`, { error: e instanceof Error ? e.message : String(e) });
+          }
+        }
+      }
+    } catch (e) {
+      appLog.warn('extensions', 'repository check failed', { error: e instanceof Error ? e.message : String(e) });
+    }
+    emitEvent('repos:changed', null, { desktopOnly: true });
+  };
+  setTimeout(() => void repoCheck(), 20_000);
+  setInterval(() => void repoCheck(), 24 * 60 * 60 * 1000);
   registerIpc(ctx);
   registerMangaIpc(ctx);
   registerDownloadIpc(dl);
   dl.start();
   // app updates from the GitHub Releases (core/updater.ts)
   initUpdater({ logger: appLog, onStatus: (st) => emitEvent('update:status', st, { desktopOnly: true }) });
+  // the phone remote for the computer's player (shared/player-remote.ts)
+  let playerNow: PlayerState = { active: false };
+  const controlAllowed = (e: unknown): boolean => !(e as { remote?: boolean })?.remote || loadSettings(dataDirPath).remoteControlPlayback !== false;
+  ipcMain.handle('player:state', (e, raw: unknown) => {
+    if ((e as { remote?: boolean })?.remote) return;
+    playerNow = cleanState(raw);
+    emitEvent('player:state', loadSettings(dataDirPath).remoteControlPlayback === false ? { active: false } : playerNow);
+  });
+  ipcMain.handle('player:state:get', (e) => (controlAllowed(e) ? playerNow : { active: false }));
+  ipcMain.handle('player:remote', (e, raw: unknown) => {
+    if (!controlAllowed(e)) throw new Error('Controlling playback from a phone is turned off on the computer.');
+    const cmd = cleanCommand(raw);
+    if (!cmd) throw new Error('Unknown command.');
+    if (!playerNow.active) throw new Error('Nothing is playing on the computer.');
+    emitEvent('player:remote', cmd, { desktopOnly: true });
+  });
+  ipcMain.handle('player:playOnComputer', (e, raw: unknown) => {
+    if (!controlAllowed(e)) throw new Error('Controlling playback from a phone is turned off on the computer.');
+    const route = cleanPlayRoute(raw);
+    if (!route) throw new Error('That cannot be opened on the computer.');
+    const w = win;
+    if (!w || w.isDestroyed()) throw new Error('The computer window is not open.');
+    if (w.isMinimized()) w.restore();
+    w.show();
+    w.focus();
+    emitEvent('player:open', { route, from: (e as { remote?: boolean })?.remote ? 'phone' : 'computer' }, { desktopOnly: true });
+  });
   ipcMain.handle('update:status', () => updateStatus());
   ipcMain.handle('update:check', () => checkForUpdates());
   ipcMain.handle('update:download', () => downloadUpdate());
@@ -938,7 +1032,7 @@ function startApp(): void {
   // Remote access: OFF by default; start/stop follows
   // the settings, errors are surfaced here, never thrown.
   const remoteAuth = new RemoteAuthService(appLog);
-  // Step 3c: one shared proxy for the whole app so diagnostics can
+  // One shared proxy for the whole app so diagnostics can
   // report its counters alongside the server status.
   const remoteProxy = new StreamProxy({
     log: appLog,
@@ -988,7 +1082,7 @@ function startApp(): void {
       else if (s.running) appLog.info('remote', 'listening on ' + s.port);
     }
   );
-  // Step 3a: keep awake — hold a power save blocker while remote access is
+  // Keep awake — hold a power save blocker while remote access is
   // enabled AND the keep-awake setting is on; release when either turns off
   // (also released automatically when the app quits).
   let remotePowerBlocker: number | null = null;
@@ -1081,7 +1175,7 @@ function startApp(): void {
       });
     }
   };
-  // Step 3c: the diagnostics snapshot reads the rejection ring + proxy counters.
+  // The diagnostics snapshot reads the rejection ring + proxy counters.
   ctx.remoteDiagnostics = () => ({
     rejections: remoteAccess.rejections(),
     proxy: remoteProxy.stats
@@ -1146,7 +1240,7 @@ app.on('before-quit', () => {
 });
 
 app.on('will-quit', () => {
-  // Step 1d: clear cookies/storage of embedded sites on exit (default on).
+  // Clear cookies/storage of embedded sites on exit (default on).
   const quitSettings = appDataDir !== null ? loadSettings(appDataDir) : null;
   if (quitSettings?.clearEmbedStorageOnExit !== false) {
     void session.defaultSession.clearStorageData({

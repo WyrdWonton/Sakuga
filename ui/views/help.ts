@@ -42,7 +42,7 @@ export function helpView(root: HTMLElement): HTMLElement {
           '<p class="empty-state">No user guide was found in this build.</p>';
       } else {
         host.innerHTML = renderMarkdown(md);
-        // 5b: phone — wrap inline emphasis in a span so a bold/code run that
+        // Phone — wrap inline emphasis in a span so a bold/code run that
         // wraps to two lines no longer reports an overlapping union rect with
         // its inline neighbours (layout fix for the d5 sibling check).
         if (isPhone()) {

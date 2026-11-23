@@ -16,7 +16,7 @@ let timer: number | null = null;
 
 /** Schedule a (debounced) recolor of the window + tray icons. */
 export function scheduleAccentIcons(accent: string): void {
-  // 2g: the window/tray icons live on the machine running Sakuga; a remote
+  // The window/tray icons live on the machine running Sakuga; a remote
   // client can't restyle them (window:set-icon / window:set-tray-icon are
   // denied by the remote policy), so skip the whole pipeline there.
   if (isRemote()) return;

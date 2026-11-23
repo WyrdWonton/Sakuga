@@ -4810,7 +4810,7 @@ export async function runMobileTest(opts: MobileTestOptions): Promise<void> {
         let shot: string | null = null;
         let shotPx: { width: number; height: number } | undefined;
         if (size.label === '390x844') {
-          // Step 1a: screenshots only at 390x844, normal AND standalone.
+          // Screenshots only at 390x844, normal AND standalone.
           const img = await capture();
           if (img) {
             shot = path.join(

@@ -82,7 +82,7 @@ export function entryDetailsPanel(
   let grid: HTMLElement | null = null;
   let bodyHost: HTMLElement = root;
   if (phone) {
-    // 3b: collapsible panel — collapsed summary line + chevron by default
+    // Collapsible panel — collapsed summary line + chevron by default
     root.classList.add('ed-phone');
     const summary = document.createElement('button');
     summary.type = 'button';
@@ -130,7 +130,7 @@ export function entryDetailsPanel(
   star.title = 'Favorite';
 
   if (phone) {
-    // 3b: two-column grid — row 1 Score + Favorite, row 2 Started + Finished
+    // Two-column grid — row 1 Score + Favorite, row 2 Started + Finished
     grid = document.createElement('div');
     grid.className = 'ed-grid';
     const favLab = document.createElement('label');

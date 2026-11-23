@@ -149,7 +149,7 @@ export function readerHashOf(sourceId: string, mangaId: string, chapterId: strin
 }
 
 // Latest-row feeds are cached in memory for 10 minutes (module-level so the
-// cache survives view remounts within a session). Step 4c. an earlier version
+// cache survives view remounts within a session). an earlier version
 // the cache is keyed per PAGE of a feed now (`sourceId:page`), because a
 // filling row asks a source for pages 2..N as well.
 const LATEST_TTL_MS = 10 * 60 * 1000;
@@ -166,7 +166,7 @@ const LATEST_ROW_MAX_CARDS = 96;
 
 
 
-// Step 5d: "Airing this season" is cached in memory for an hour (the season
+// "Airing this season" is cached in memory for an hour (the season
 // changes slowly; no mal_cache write so it never goes stale 7d).
 const SEASON_TTL_MS = 60 * 60 * 1000;
 const seasonCache = new Map<MediaMode, { entries: AnimeMeta[]; at: number; via: DiscoverVia }>();
@@ -271,7 +271,7 @@ export function browseView(root: HTMLElement): HTMLElement {
 
   void loadContinue();
 
-  // Step 14a: health dots next to source names in the rows below.
+  // Health dots next to source names in the rows below.
   void loadHealthMap().then((m) => {
     setHealthMap(m);
     paintHealthDots(wrap);
@@ -520,6 +520,13 @@ export function browseView(root: HTMLElement): HTMLElement {
       return;
     }
     const defaultId = isManga ? null : settings.defaultExtensionId;
+    if (!exts.some((e) => e.id !== 'local')) {
+      // no source installed at all: say so, and offer them
+      latestAvailable = true;
+      latestSec.replaceChildren(noSourcesNote(isManga));
+      showLatest();
+      return;
+    }
     const sources = exts.filter((e) => e.enabled && e.hasLatest);
     latestAvailable = sources.length > 0;
     if (!latestAvailable) {
@@ -1253,7 +1260,7 @@ export function browseView(root: HTMLElement): HTMLElement {
   }
 
   async function doSearch(query: string, nextPage?: number): Promise<void> {
-    // 2e: a token for this request. Anything that changes the text or a
+    // A token for this request. Anything that changes the text or a
     // control makes it stale, which is what keeps the grid the user was
     // looking at on screen while the new answer is coming — the grid is only
     // swapped when an answer that is still current arrives.
@@ -1269,7 +1276,7 @@ export function browseView(root: HTMLElement): HTMLElement {
     // with no words is not something to offer again later.
     // a search is recorded when it is finished (Enter, Search, a recent
     // search picked, or a result opened), not on every pause while typing.
-    // 2e: the grid already on the screen stays there while this request is
+    // The grid already on the screen stays there while this request is
     // flying. Clearing it here is what would flash an empty page to a user
     // who is typing; a page that has never answered shows the skeleton.
     if (!more && grid.querySelector('.anime-card') === null) grid.innerHTML = skeleton(8);
@@ -1384,7 +1391,7 @@ export function browseView(root: HTMLElement): HTMLElement {
   let tagValues: TagValueInfo[] | null = null;
   let valuesError: string | null = null; // why a control has no values
 
-  // 2e: the live-typing policy is one module (unit-tested in
+  // The live-typing policy is one module (unit-tested in
   // tests/search-typing.test.ts), so the section's request count is a stated
   // number rather than a literal inside a DOM listener. The view hands it a
   // keystroke or a press of Enter, and it asks for the text the user paused on.
@@ -2231,7 +2238,7 @@ export function browseView(root: HTMLElement): HTMLElement {
   }
 
   input.addEventListener('input', () => {
-    // 2e: typing is not one request per character — the shared policy asks for
+    // Typing is not one request per character — the shared policy asks for
     // the text the user paused on, at most once per SEARCH_TYPING_DEBOUNCE_MS.
     if (input.value.trim() === '') {
       // nothing to wait for: the default grid comes back at once (key('')
@@ -2458,3 +2465,30 @@ function rowSlotsNeeded(row: HTMLElement): number {
 
 /** A document-level click handler that closes one search popover. */
 type PopClose = (e: MouseEvent) => void;
+
+/** Browse without any source installed. */
+function noSourcesNote(manga: boolean): HTMLElement {
+  const box = document.createElement('div');
+  box.className = 'no-sources';
+  const remote = (window as unknown as { sakugaRemote?: boolean }).sakugaRemote === true;
+  const h = document.createElement('p');
+  h.className = 'no-sources-title';
+  h.textContent = manga ? 'No manga sources installed' : 'No sources installed';
+  const p = document.createElement('p');
+  p.className = 'xp-hint';
+  p.textContent = remote
+    ? 'No sources are installed on the computer. Install them there, on the Sources page.'
+    : 'Sources are small extensions, one per website, that Sakuga plays and reads from. Searching AniList works without them.';
+  box.append(h, p);
+  if (!remote) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'btn-primary';
+    b.textContent = 'Get sources';
+    b.addEventListener('click', () => {
+      void import('../get-sources-dialog').then((m) => m.openGetSources());
+    });
+    box.appendChild(b);
+  }
+  return box;
+}

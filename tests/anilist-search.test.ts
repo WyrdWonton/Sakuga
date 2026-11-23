@@ -1,5 +1,5 @@
 /**
- * Step 2c — AniList metadata search (offline, real payloads).
+ * AniList metadata search (offline, real payloads).
  *
  * This is the provider behind the Discover search box and, from the
  * automatic library matcher. The rules being pinned down: both ids are carried

@@ -1,5 +1,5 @@
 /**
- * Step 12f: stale-title suggestions. Pure functions — the Library banner
+ * Stale-title suggestions. Pure functions — the Library banner
  * "N titles not watched in X+ days" is only ever surfaced on user request
  * (Review panel); nothing is automatic.
  */

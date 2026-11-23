@@ -19,6 +19,8 @@ import { sourceName } from '../sources';
 import { openSheet, isPhone } from '../mobile-ui';
 import { phoneDownloadsCard, phoneSaveButton, phoneSaveTitleButton, phoneStateKey } from '../offline/phone-downloads';
 import { onSaverChange } from '../offline/saver';
+import { openRuleSheet } from '../auto-rule';
+import { ruleSummary } from '../../shared/auto-downloads';
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: string): HTMLElementTagNameMap[K] {
   const e = document.createElement(tag);
@@ -81,10 +83,11 @@ export function downloadsView(root: HTMLElement): HTMLElement {
 
   const queueCard = el('section', 'xp-card dl-queue');
   const listCard = el('section', 'xp-card dl-list');
+  const autoCard = el('section', 'xp-card dl-auto-card');
   const storageCard = el('section', 'xp-card dl-storage');
   const foldersCard = el('section', 'xp-card dl-folders');
   const settingsCard = el('section', 'xp-card dl-settings');
-  grid.append(queueCard, listCard, storageCard, foldersCard, settingsCard);
+  grid.append(queueCard, listCard, autoCard, storageCard, foldersCard, settingsCard);
 
   let snap: DownloadsSnapshot | null = null;
   const open = new Set<string>();
@@ -335,6 +338,52 @@ export function downloadsView(root: HTMLElement): HTMLElement {
     listCard.appendChild(rows);
   }
 
+  function ago(ms: number): string {
+    if (!ms) return 'not checked yet';
+    const m = Math.round((Date.now() - ms) / 60000);
+    if (m < 1) return 'checked just now';
+    if (m < 60) return `checked ${m} min ago`;
+    const h = Math.round(m / 60);
+    return h < 48 ? `checked ${h} h ago` : `checked ${Math.round(h / 24)} days ago`;
+  }
+
+  function paintAuto(): void {
+    autoCard.innerHTML = '';
+    const rules = snap?.rules ?? [];
+    const paused = snap?.autoPaused === true;
+    const actions: HTMLElement[] = [];
+    if (rules.length || paused) {
+      actions.push(btn(paused ? 'Resume' : 'Pause', 'btn-ghost dl-auto-pause', () => act(window.sakuga.downloadsAutoPause(!paused), paused ? 'Automatic downloads resumed.' : 'Automatic downloads paused.')));
+    }
+    cardHead(
+      autoCard,
+      'Automatic',
+      paused ? 'Paused: no new downloads and no clean up until resumed.' : manga ? 'New chapters, the next ones kept downloaded, read ones cleaned up.' : 'New episodes, the next ones kept downloaded, watched ones cleaned up.',
+      actions
+    );
+    if (!rules.length) {
+      autoCard.appendChild(el('p', 'xp-empty', `Set this up with Automatic downloads in a title's Download menu.`));
+      return;
+    }
+    const rows = el('div', 'xp-rows');
+    for (const r of rules) {
+      const row = el('div', 'xp-row dl-rule');
+      const words = el('div', 'xp-row-words');
+      const meta = `${sourceName(r.sourceId)} · ${ruleSummary(r)} · ${ago(r.checkedAt)}`;
+      words.append(el('div', 'xp-row-title', r.title), el('div', 'xp-row-meta', meta));
+      if (r.sourceMissing) words.appendChild(el('div', 'xp-row-meta error-text', 'The source is not installed or is turned off.'));
+      else if (r.lastError) words.appendChild(el('div', 'xp-row-meta error-text', r.lastError));
+      const a = el('div', 'xp-actions');
+      a.append(
+        btn('Edit', 'btn-ghost', () => openRuleSheet(r, () => void load())),
+        btn('Remove', 'btn-ghost', () => act(window.sakuga.downloadsRuleRemove(r.id), 'Rule removed. Downloaded files stay.'))
+      );
+      row.append(words, a);
+      rows.appendChild(row);
+    }
+    autoCard.appendChild(rows);
+  }
+
   function paintStorage(): void {
     storageCard.innerHTML = '';
     const folders = snap?.folders ?? [];
@@ -448,6 +497,7 @@ export function downloadsView(root: HTMLElement): HTMLElement {
   function paint(): void {
     paintQueue();
     paintList();
+    paintAuto();
     paintStorage();
     paintFolders();
     paintSettings();

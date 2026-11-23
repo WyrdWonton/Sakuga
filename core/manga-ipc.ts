@@ -25,7 +25,7 @@ import type { LoadedMangaExtension } from './extensions/loader';
 import { readUserRegistry } from './extensions/user-extensions';
 import { findMangaRows } from './manga-find';
 
-function prefsOf(ctx: AppContext): MangaPrefs {
+export function prefsOf(ctx: AppContext): MangaPrefs {
   const s = loadSettings(ctx.dataDirPath);
   return sanitizeMangaPrefs({ languages: s.mangaLanguages, adult: s.mangaAdult });
 }
@@ -192,12 +192,14 @@ export function registerMangaIpc(ctx: AppContext): void {
         pageCount: Number(p?.pageCount) || 0,
         completed: p?.completed === true
       });
+      if (p?.completed === true) void ctx.downloads?.auto.kick();
     }
   );
 
   ipcMain.handle('manga:chapter:read', (_e, sourceId: unknown, mangaId: unknown, chapterId: unknown, chapterNumber: unknown, read: unknown) => {
     const n = Number(chapterNumber);
     setMangaChapterRead(str(sourceId, 'source'), str(mangaId, 'manga id'), str(chapterId, 'chapter id'), Number.isFinite(n) ? n : null, read !== false);
+    if (read !== false) void ctx.downloads?.auto.kick();
   });
 
   ipcMain.handle('manga:cache:info', () => ctx.mangaCache?.info() ?? { sizeBytes: 0, fileCount: 0, capBytes: 0 });

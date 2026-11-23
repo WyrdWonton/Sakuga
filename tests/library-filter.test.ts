@@ -1,5 +1,5 @@
 /**
- * Step 3c: pure-function tests for library filtering/sorting (
+ * Pure-function tests for library filtering/sorting (
  * logic in shared/library-filter.ts).
  */
 import { test } from 'node:test';

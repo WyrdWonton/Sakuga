@@ -14,7 +14,7 @@
  *   - /never: nothing ever plays -> failure "timeout" at the configured
  *     timeout.
  *   - /challenge: a bot-check-looking page -> failure "challenge".
- * Step 4c adds two more scenarios:
+ * Two more scenarios:
  *   - cancel: a /never resolve with a cancelKey; the driver's cancel(key)
  *     is called mid-flight and must destroy the capture window, settle the
  *     promise fast, and NOT remember a failure for the server.
@@ -61,15 +61,15 @@ export interface ResolverTestResult {
   windowsMax: number;
   /** BrowserWindow count after all scenarios (must be 1: the main window). */
   windowsAfter: number;
-  /** 4c: window counts right after each scenario settles (each must be 1). */
+  /** Window counts right after each scenario settles (each must be 1). */
   windowsAfterSuccess: number;
   windowsAfterTimeout: number;
   windowsAfterCancel: number;
-  /** 4c: window count right after shutdown() — the quit path. */
+  /** Window count right after shutdown() — the quit path. */
   windowsAfterShutdown: number;
-  /** 4c: a resolve attempted after shutdown must fast-fail ('shutting down'). */
+  /** A resolve attempted after shutdown must fast-fail ('shutting down'). */
   shutdownResolve: ResolverScenarioOutcome | null;
-  /** 4c: the cancelled server must NOT be in the 6 h failure memory. */
+  /** The cancelled server must NOT be in the 6 h failure memory. */
   cancelRemembered: boolean;
   scenarios: {
     click: ResolverScenarioOutcome | null;

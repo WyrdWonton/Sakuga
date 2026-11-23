@@ -6576,3 +6576,174 @@ body.is-phone .offline-banner .offline-close {
 .update-row .update-progress[hidden] {
   display: none;
 }
+
+/* download menu: automatic downloads */
+.dl-auto {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: var(--space-2) var(--space-3);
+}
+.dl-auto-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: 32px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.dl-auto-state {
+  font-weight: 400;
+}
+.dl-auto-fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+.dl-auto-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+.dl-auto-actions [hidden] {
+  display: none;
+}
+
+/* Sources: Get sources (extension repositories) */
+.src-get.busy {
+  opacity: 0.7;
+  pointer-events: none;
+}
+.repo-updates {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  font-weight: 600;
+}
+.repo-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+.repo-subtitle {
+  margin: 0;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}
+.repo-add {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.repo-add .setting-input {
+  flex: 1;
+  min-width: 220px;
+}
+.repo-src .xp-row-meta {
+  overflow-wrap: anywhere;
+}
+.sheet.repo-sheet {
+  max-width: 760px;
+}
+.repo-review {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.repo-review .xp-hint {
+  overflow-wrap: anywhere;
+}
+.repo-code {
+  max-height: 46vh;
+  margin: 0;
+  padding: var(--space-3);
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: pre;
+}
+
+/* Browse without sources, and the first-launch Get sources dialog */
+.no-sources {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-5) 0;
+}
+.no-sources-title {
+  margin: 0;
+  font-size: var(--fs-lg, 1.25rem);
+  font-weight: 700;
+}
+.no-sources .xp-hint {
+  max-width: 560px;
+}
+.sheet.gs-sheet {
+  max-width: 600px;
+}
+.gs-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.gs-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-height: 52vh;
+  overflow-y: auto;
+}
+.gs-group {
+  margin: var(--space-2) 0 0;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}
+.gs-row {
+  display: flex;
+  height: auto;
+  align-items: center;
+  line-height: 1.4;
+  gap: var(--space-3);
+  min-height: 48px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  cursor: pointer;
+}
+.gs-row input {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.gs-words {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.gs-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+.gs-view {
+  flex: none;
+}

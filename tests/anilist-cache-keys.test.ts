@@ -1,5 +1,5 @@
 /**
- * Step 2c/2d — cache separation between providers (offline, temp data dir).
+ * Cache separation between providers (offline, temp data dir).
  *
  * A row written by one provider must never be served as another provider's
  * shape. Rows written before an earlier version already live in users' `mal_cache` tables

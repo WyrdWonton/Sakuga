@@ -44,7 +44,7 @@ export class RemoteAccess {
   private server: RemoteServer | null = null;
   private lastKey = 'off';
   private statusCb: (s: RemoteStatus) => void;
-  /** 5b: every lifecycle change runs strictly after the previous one. */
+  /** Every lifecycle change runs strictly after the previous one. */
   private queue: Promise<void> = Promise.resolve();
   private readonly retryDelays: number[];
   private readonly sleep: (ms: number) => Promise<void>;
@@ -149,7 +149,7 @@ export class RemoteAccess {
     return this.server?.currentStatus ?? { running: false, port: 0, error: null };
   }
 
-  /** Step 3d: open connections for the Settings panel indicator. */
+  /** Open connections for the Settings panel indicator. */
   connected(): number {
     return this.server?.connected() ?? 0;
   }
@@ -165,7 +165,7 @@ export class RemoteAccess {
     });
   }
 
-  /** Step 3c: recent rejections for diagnostics (masked at the boundary). */
+  /** Recent rejections for diagnostics (masked at the boundary). */
   rejections(): RawRejection[] {
     return this.server?.rejections.recent() ?? [];
   }

@@ -3,6 +3,7 @@
  * use, its space, and the Save to phone buttons on the computer's downloads.
  * Only on a paired phone; the saving itself needs the HTTPS address.
  */
+import { phoneRules, setPhoneRule } from './keep';
 import { formatBytes } from '../../shared/downloads';
 import { allItems, allTitles, askPersist, isInstalled, kvGet, offlineCapable, storageInfo, type PhoneItem } from './store';
 import { live, onSaverChange, removeFromPhone, saveToPhone, saving } from './saver';
@@ -113,6 +114,22 @@ export function phoneDownloadsCard(media: 'anime' | 'manga'): { el: HTMLElement;
         })
       );
       card.append(el('p', 'xp-hint', 'The phone may clear website storage when it runs out of space. Ask it to keep Sakuga’s:'), row);
+    }
+    const kept = (await phoneRules()).filter((r) => r.media === media);
+    if (kept.length) {
+      const box = el('div', 'xp-rows dl-keep-list');
+      for (const r of kept) {
+        const row = el('div', 'xp-row dl-rule');
+        const w = el('div', 'xp-row-words');
+        const parts = [r.keepAhead > 0 ? `Keep next ${r.keepAhead}` : '', r.removeAfterDays === null ? '' : r.removeAfterDays === 0 ? 'remove when watched' : `remove after ${r.removeAfterDays} day${r.removeAfterDays === 1 ? '' : 's'}`].filter(Boolean);
+        w.append(el('div', 'xp-row-title', r.title), el('div', 'xp-row-meta', `Kept on this phone: ${parts.join(', ')}`));
+        const ctl = el('div', 'xp-row-ctl');
+        ctl.appendChild(btn('Stop', 'btn-ghost', () => void setPhoneRule({ ...r, keepAhead: 0, removeAfterDays: null }).then(() => paint())));
+        row.append(w, ctl);
+        box.appendChild(row);
+      }
+      card.appendChild(box);
+      card.appendChild(el('p', 'xp-hint', `Change these with Keep on this phone in a title's Download menu.`));
     }
     if (saving() > 0) card.appendChild(el('p', 'xp-hint', `Saving ${saving()} file${saving() === 1 ? '' : 's'}… keep Sakuga open (phones pause downloads in the background).`));
     if (isOfflineNow()) card.appendChild(el('p', 'xp-hint', 'Offline: your computer cannot be reached. Saved items play; changes sync when it is back.'));

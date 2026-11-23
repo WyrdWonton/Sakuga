@@ -28,6 +28,7 @@ import {
 } from './source-settings';
 import { renderSourceHealthRow } from '../source-health';
 import { getMode, modeSwitch } from '../media-mode';
+import { getSourcesCard } from './get-sources';
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: string): HTMLElementTagNameMap[K] {
   const e = document.createElement(tag);
@@ -108,13 +109,16 @@ export function extensionsView(root: HTMLElement): HTMLElement {
     });
   }
 
-  // ---- Add a source ----
+  // ---- Get sources (repositories) and Install from URL ----
+  let getCard: { el: HTMLElement; destroy(): void } | null = null;
   if (!isRemote) {
+    getCard = getSourcesCard(manga ? 'manga' : 'anime', () => void load());
+    grid.appendChild(getCard.el);
     const addCard = el('section', 'xp-card src-add');
     const ah = el('header', 'xp-card-head');
     ah.append(
-      el('h2', 'xp-card-title', 'Add a source'),
-      el('p', 'xp-sub', 'Install a community extension from a link someone gave you.')
+      el('h2', 'xp-card-title', 'Install from URL'),
+      el('p', 'xp-sub', 'A single extension file someone gave you a link to. It is not updated automatically.')
     );
     const warn = el(
       'p',
@@ -155,7 +159,7 @@ export function extensionsView(root: HTMLElement): HTMLElement {
     const offers = offerWords(x);
     for (const w of offers) words.appendChild(el('div', 'xp-row-meta src-offer', w));
     if (x.loadError) words.appendChild(el('div', 'error-text small', `Did not load: ${x.loadError}`));
-    words.appendChild(el('div', 'xp-row-meta src-version', `${x.userInstalled ? 'Installed by you' : 'Built in'} · v${x.version || '?'}`));
+    words.appendChild(el('div', 'xp-row-meta src-version', `${x.userInstalled ? (x.sourceUrl && /\/index\.js$/.test(x.sourceUrl) ? 'Installed' : 'Installed from a URL') : 'Built in'} · v${x.version || '?'}`));
     top.appendChild(words);
 
     const ctl = el('div', 'xp-row-ctl src-ctl');
@@ -259,7 +263,7 @@ export function extensionsView(root: HTMLElement): HTMLElement {
   function paint(): void {
     list.innerHTML = '';
     if (items.length === 0) {
-      list.appendChild(el('p', 'xp-empty', manga ? 'No manga source installed.' : 'No anime source installed.'));
+      list.appendChild(el('p', 'xp-empty', manga ? 'No manga source installed. Install one under Get sources.' : 'No anime source installed. Install one under Get sources.'));
       return;
     }
     if (manga) {
@@ -304,5 +308,6 @@ export function extensionsView(root: HTMLElement): HTMLElement {
   }
 
   void load();
+  (wrap as HTMLElement & { destroy?: () => void }).destroy = () => getCard?.destroy();
   return wrap;
 }

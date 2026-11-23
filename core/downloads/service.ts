@@ -15,7 +15,20 @@ import {
   type QualityPref,
   type RecordItem
 } from '../../shared/downloads';
-import { libraryIdFor, watchedNumbers, type DownloadJob } from '../../db/downloads';
+import {
+  libraryIdFor,
+  listRules,
+  openJobNumbers,
+  removeRule,
+  ruleFor,
+  setRuleChecked,
+  upsertRule,
+  watchedNumbers,
+  watchedTimes,
+  type DownloadJob
+} from '../../db/downloads';
+import { cleanDeleteAfter, cleanKeepAhead, ruleIsEmpty, type DownloadRule, type DownloadRuleInput } from '../../shared/auto-downloads';
+import { AutoDownloads, type EpisodeRef } from './auto';
 import { attachAlias } from '../../db/db';
 import type { Stream } from '../../shared/extension-api';
 import type { LoadedExtension, LoadedMangaExtension } from '../extensions/loader';
@@ -64,6 +77,10 @@ export interface DownloadServiceDeps {
   planFor(url: string): { remove: string[]; set: Record<string, string> } | null;
   emit(channel: string, payload: unknown): void;
   log(msg: string, data?: Record<string, unknown>): void;
+  /** a source's list in the title's numbers (automatic downloads) */
+  episodesFor?(media: DownloadMedia, sourceId: string, animeId: string): Promise<EpisodeRef[] | { error: true; message: string }>;
+  /** an episode a rule queued finished */
+  autoFinished?(job: DownloadJob): void;
 }
 
 export class DownloadService {
@@ -71,6 +88,7 @@ export class DownloadService {
   readonly manager: DownloadManager;
   readonly localAnime: LoadedExtension;
   readonly localManga: LoadedMangaExtension;
+  readonly auto: AutoDownloads;
 
   constructor(private readonly d: DownloadServiceDeps) {
     this.index = new DownloadIndex(secretOf(d.dataDir));
@@ -104,14 +122,45 @@ export class DownloadService {
       onChange: () => this.d.emit('downloads:changed', null),
       log: (m, data) => this.d.log(m, data)
     });
+    this.auto = new AutoDownloads({
+      listRules: () => listRules(),
+      episodes: (r) => (this.d.episodesFor ? this.d.episodesFor(r.media, r.sourceId, r.animeId) : Promise.resolve({ error: true as const, message: 'Episode lists are not available.' })),
+      have: (r) => this.haveNumbers(r),
+      downloaded: (r) => this.downloadedOf(r),
+      watchedAt: (r) => watchedTimes(r.media, r.anilistId, r.sourceId, r.animeId),
+      enqueue: (r, items) =>
+        this.add({
+          media: r.media,
+          sourceId: r.sourceId,
+          animeId: r.animeId,
+          title: r.title,
+          anilistId: r.anilistId,
+          cover: r.cover,
+          items: items.map((i) => ({ episodeId: i.episodeId, number: i.number })),
+          audio: r.audio,
+          quality: r.quality,
+          folder: r.folder
+        }),
+      remove: (titleId, keys) => {
+        this.remove({ titleId, keys });
+      },
+      setChecked: (id, baseline, error) => {
+        setRuleChecked(id, baseline, error);
+        this.d.emit('downloads:changed', null);
+      },
+      paused: () => this.d.settings().autoDownloadsPaused === true,
+      log: (m, data) => this.d.log(m, data)
+    });
   }
 
-  start(): void {
+  start(autoDelayMs?: number): void {
     this.rescan();
     this.manager.start();
+    this.auto.start(autoDelayMs);
   }
 
   stop(): void {
+    this.auto.stop();
     this.manager.stop();
   }
 
@@ -150,9 +199,95 @@ export class DownloadService {
     return false;
   }
 
+  /** Numbers of a rule's title that are downloaded (present) or queued. */
+  haveNumbers(r: DownloadRule): Set<number> {
+    const out = openJobNumbers(r.media, r.sourceId, r.animeId);
+    for (const { item } of this.itemsOf(r)) if (r.audio === null || item.audio === null || item.audio === r.audio) out.add(item.number);
+    return out;
+  }
+
+  /** Downloaded items of a rule's title (by AniList id, else by origin). */
+  private itemsOf(r: DownloadRule): Array<{ titleId: string; item: { key: string; number: number; audio: DownloadAudio | null } }> {
+    const out: Array<{ titleId: string; item: { key: string; number: number; audio: DownloadAudio | null } }> = [];
+    for (const e of this.index.titles) {
+      if (e.title.media !== r.media) continue;
+      const same = r.anilistId ? e.title.anilistId === r.anilistId : e.title.items.some((i) => i.origin?.sourceId === r.sourceId && i.origin.animeId === r.animeId);
+      if (!same) continue;
+      for (const it of e.title.items) {
+        if (!it.present) continue;
+        out.push({ titleId: e.title.id, item: { key: it.key, number: it.number, audio: it.audio } });
+      }
+    }
+    return out;
+  }
+
+  private downloadedOf(r: DownloadRule): Array<{ titleId: string; key: string; number: number }> {
+    return this.itemsOf(r)
+      .filter((x) => x.item.key)
+      .map((x) => ({ titleId: x.titleId, key: x.item.key, number: x.item.number }));
+  }
+
+  // ---------------------------------------------------------------- rules
+
+  rules(): Array<DownloadRule & { sourceMissing: boolean }> {
+    return listRules().map((r) => ({ ...r, sourceMissing: r.media === 'anime' ? !this.d.anime(r.sourceId) : !this.d.manga(r.sourceId) }));
+  }
+
+  ruleOf(media: DownloadMedia, sourceId: string, animeId: string): DownloadRule | null {
+    return ruleFor(media, sourceId, animeId);
+  }
+
+  setRule(input: DownloadRuleInput): DownloadRule | null {
+    const media: DownloadMedia = input.media === 'manga' ? 'manga' : 'anime';
+    const sourceId = String(input.sourceId ?? '').slice(0, 100);
+    const animeId = String(input.animeId ?? '').slice(0, 400);
+    if (!sourceId || !animeId) throw new Error('A rule needs a source.');
+    if (sourceId === LOCAL_ID) throw new Error('Choose a source to download from.');
+    const s = this.settings();
+    const clean = {
+      media,
+      anilistId: Number.isInteger(input.anilistId) && Number(input.anilistId) > 0 ? Number(input.anilistId) : null,
+      sourceId,
+      animeId,
+      title: String(input.title || 'Untitled').slice(0, 300),
+      cover: typeof input.cover === 'string' && /^https?:\/\//.test(input.cover) ? input.cover : '',
+      audio: input.audio === 'sub' || input.audio === 'dub' ? input.audio : null,
+      quality: input.quality === '1080p' || input.quality === '720p' || input.quality === '480p' ? input.quality : ('highest' as const),
+      folder: typeof input.folder === 'string' && s.folders.includes(input.folder) ? input.folder : null,
+      newEps: input.newEps === true,
+      keepAhead: cleanKeepAhead(input.keepAhead),
+      deleteAfterDays: cleanDeleteAfter(input.deleteAfterDays)
+    };
+    const old = ruleFor(media, sourceId, animeId);
+    if (ruleIsEmpty(clean)) {
+      if (old) this.dropRule(old.id);
+      return null;
+    }
+    if (!s.defaultFolder && (clean.newEps || clean.keepAhead > 0)) throw new Error('Choose a download folder first (Downloads page, Folders).');
+    const r = upsertRule(clean);
+    this.auto.forget(r.id);
+    void this.auto.kick();
+    this.d.emit('downloads:changed', null);
+    return r;
+  }
+
+  setAutoPaused(paused: boolean): void {
+    this.d.saveSettings({ ...this.d.settings(), autoDownloadsPaused: paused });
+    if (!paused) void this.auto.kick();
+    this.d.emit('downloads:changed', null);
+  }
+
+  dropRule(id: number): void {
+    removeRule(Number(id));
+    this.auto.forget(Number(id));
+    this.d.emit('downloads:changed', null);
+  }
+
   /** A download finished: rescan, and make Downloads one of the title's source rows. */
   private finished(job: DownloadJob, _dir: string, _item: RecordItem): void {
     this.rescan();
+    if (this.auto.takeQueued(job.media, job.sourceId, job.episodeId)) this.d.autoFinished?.(job);
+    void this.auto.kick();
     if (job.anilistId) {
       const lib = libraryIdFor(job.media, job.anilistId);
       if (lib !== null) {
@@ -186,7 +321,9 @@ export class DownloadService {
       titles,
       folders: this.index.folders,
       total: this.index.folders.reduce((a, f) => a + f.used, 0),
-      settings: s
+      settings: s,
+      rules: this.rules().filter((r) => !media || r.media === media),
+      autoPaused: this.d.settings().autoDownloadsPaused === true
     };
   }
 

@@ -79,6 +79,9 @@ Over HTTPS, the phone's **Downloads** page shows **On this phone**:
   phone's private storage. **Download to this phone** in the download menu downloads on
   the computer and copies it to the phone when it is ready.
 - Saving runs only while the app is open; mobile browsers suspend it in the background.
+- **Keep on this phone** in the download menu keeps the next 1-5 unwatched episodes of a
+  title on the phone and removes watched copies after a set time (right away, 1 day or
+  7 days). Episodes the computer does not have yet are downloaded there first.
 - **Keep my downloads** asks the browser to make the storage persistent. iOS may still clear
   website storage under severe storage pressure.
 
@@ -86,6 +89,18 @@ When the computer cannot be reached, Library, Downloads, the player and the read
 what is stored on the phone. Playback progress made offline is sent to the computer when it
 is reachable again; a newer record on the computer takes precedence and watched episodes
 stay watched.
+
+## Remote control
+
+While an episode plays on the computer, the phone shows **Playing on computer** above the
+tab bar, with play/pause. Tapping it opens the remote: position, ±10 seconds, previous and
+next episode, Skip opening, volume, fullscreen and Stop.
+
+With **Play on computer** switched on in a title's **Where to watch** section (or above a
+source's episode list), choosing an episode on the phone opens it on the computer.
+
+The computer setting **Allow phones to control playback** (Settings → Phone access) turns
+both off.
 
 ## Limits
 

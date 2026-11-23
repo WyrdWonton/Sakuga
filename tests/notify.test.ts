@@ -1,5 +1,5 @@
 /**
- * Step 15h: new-episode notifications (hermetic, temp dir, injected
+ * New-episode notifications (hermetic, temp dir, injected
  * notifier — tests never show real OS notifications).
  */
 import { test } from 'node:test';

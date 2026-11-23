@@ -138,7 +138,7 @@ if (res.errors && res.errors.length) failures.push('driver errors: ' + res.error
 if (res.windowsMax > 3) failures.push(`BrowserWindow count reached ${res.windowsMax} (main + 2 resolver windows is 3 — a popup opened?)`);
 if (res.windowsAfter !== 1) failures.push(`BrowserWindow count after: expected 1, saw ${res.windowsAfter} (resolver window not destroyed?)`);
 const s = res.scenarios || {};
-// 4c: the capture window must be gone right after EACH scenario, not just
+// The capture window must be gone right after EACH scenario, not just
 // at the very end.
 if (res.windowsAfterSuccess !== 1) failures.push(`windows after success: expected 1, saw ${res.windowsAfterSuccess}`);
 if (res.windowsAfterTimeout !== 1) failures.push(`windows after timeout: expected 1, saw ${res.windowsAfterTimeout}`);
@@ -162,7 +162,7 @@ if (!rapid) {
   // floor. Much less means the queue did not actually serialize them.
   if (rapid.ms < 9000) failures.push(`rapid: ${rapid.ms} ms is below the ~10 s floor for 3 x 5 s resolves on 2 windows`);
 }
-// 4c: quit path — shutdown() destroys every capture window and clears the
+// Quit path — shutdown() destroys every capture window and clears the
 // sessions; a resolve afterwards must fast-fail, not hang.
 if (res.windowsAfterShutdown !== 1) failures.push(`windows after shutdown: expected 1, saw ${res.windowsAfterShutdown}`);
 const shutdownResolve = res.shutdownResolve;

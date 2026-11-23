@@ -31,11 +31,11 @@ export interface RemoteBridgeOptions {
   /** Fired once when a protected call answers 401 (show the pairing page). */
   onUnauthenticated?: () => void;
   /**
-   * 2e: called for 'download' channel results; turns the {filename, mime,
+   * Called for 'download' channel results; turns the {filename, mime,
    * content} payload into a real browser download.
    */
   download?: (filename: string, mime: string, content: string) => void;
-  /** 2e: opens an https URL in a new tab (remote stand-in for openExternal). */
+  /** Opens an https URL in a new tab (remote stand-in for openExternal). */
   openWindow?: (url: string) => void;
   minReconnectMs?: number;
   maxReconnectMs?: number;
@@ -52,7 +52,7 @@ export interface RemoteBridgeOptions {
   watchdogMs?: number;
   /** Injectable clock for tests. */
   now?: () => number;
-  /** 3d: receives a function that force-reconnects the stream at once. */
+  /** Receives a function that force-reconnects the stream at once. */
   registerRetry?: (fn: () => void) => void;
 }
 
@@ -63,7 +63,7 @@ interface InvokeBody {
 }
 
 /**
- * 2e: channels whose remote results are {filename, mime, content} downloads.
+ * Channels whose remote results are {filename, mime, content} downloads.
  * Must mirror the 'download' rows in core/remote/policy.ts.
  */
 const DOWNLOAD_CHANNELS = new Set([
@@ -112,7 +112,7 @@ export function createRemoteBridge(opts: RemoteBridgeOptions = {}): Record<
   let reconnectTimer: ReturnType<typeof setTimeout> | null = null;
   let reconnectDelay = minReconnect;
   let stream: { close(): void } | null = null;
-  /** 5b: timestamp of the last open/message on the current stream. */
+  /** Timestamp of the last open/message on the current stream. */
   let lastTrafficAt = now();
   let watchdog: ReturnType<typeof setInterval> | null = null;
 
@@ -170,7 +170,7 @@ export function createRemoteBridge(opts: RemoteBridgeOptions = {}): Record<
         typeof body.error === 'string' ? body.error : body.error?.message;
       throw new Error(message ?? 'Remote call failed.');
     }
-    // 2e: download channels — hand the content to the browser and return
+    // Download channels — hand the content to the browser and return
     // the result without the (potentially large) content field.
     const dl = DOWNLOAD_CHANNELS.has(channel) ? asDownload(body.result) : null;
     if (dl) {
@@ -271,7 +271,7 @@ export function createRemoteBridge(opts: RemoteBridgeOptions = {}): Record<
   }
 
   /**
-   * 5b: silence watchdog. Checks at most once per interval, reconnects once,
+   * Silence watchdog. Checks at most once per interval, reconnects once,
    * and never fires while a reconnect is already pending.
    */
   function startWatchdog(): void {
@@ -301,7 +301,7 @@ export function createRemoteBridge(opts: RemoteBridgeOptions = {}): Record<
     }, delay);
   }
 
-  /** 3d: cancel any pending backoff and open a fresh stream right now. */
+  /** Cancel any pending backoff and open a fresh stream right now. */
   function forceReconnect(): void {
     lastTrafficAt = now();
     startWatchdog();
@@ -339,7 +339,7 @@ export function createRemoteBridge(opts: RemoteBridgeOptions = {}): Record<
       }),
     backupImportApply: (mode: string, path: string, content?: string) =>
       invoke(BRIDGE_INVOKE_SPECIAL.backupImportApply, { mode, path, content }),
-    // 2e: remote stand-in for the denied openExternal channel — the browser
+    // Remote stand-in for the denied openExternal channel — the browser
     // opens https links itself; everything else is refused (mirrors the
     // desktop https-only rule).
     openExternal: (url: string) => {
@@ -368,7 +368,7 @@ export function createRemoteBridge(opts: RemoteBridgeOptions = {}): Record<
   // Start the event stream (connects async; state drives the offline banner).
   openStream();
 
-  // 3d: hand the caller a function that force-reconnects the stream at once
+  // Hand the caller a function that force-reconnects the stream at once
   // (offline banner Retry button). Deliberately NOT part of the bridge API
   // surface, so the name-parity contract is unaffected.
   try {

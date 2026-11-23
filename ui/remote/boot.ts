@@ -12,10 +12,11 @@
  * probe and by the bridge's own 401 handling, both of which route to the
  * pairing page.
  *
- * Step 3d: the bridge's event-stream state is mirrored here so the offline
+ * The bridge's event-stream state is mirrored here so the offline
  * banner can reflect it ("Cannot reach your computer...") with a Retry
  * button; the bridge itself reconnects automatically with backoff.
  */
+import { startNowPlaying } from './now-playing';
 import { createRemoteBridge } from './bridge';
 import { downloadFile } from './download';
 import { renderPairingPage } from './pairing';
@@ -27,6 +28,7 @@ import { offlineCapable } from '../offline/store';
 import { installOfflineLayer, setOffline } from '../offline/offline-bridge';
 import { syncNow } from '../offline/sync';
 import { checkPendingPhone, watchPendingPhone } from '../offline/pending';
+import { runPhoneRules, watchPhoneRules } from '../offline/keep';
 
 /** does the computer answer within 4 s? (401 = it answers) */
 async function quickProbe(): Promise<boolean> {
@@ -69,7 +71,7 @@ export function onRemoteStreamState(cb: (s: RemoteStreamState) => void): void {
   cb(streamState);
 }
 
-/** 3d: force an immediate reconnect (offline banner Retry button). */
+/** Force an immediate reconnect (offline banner Retry button). */
 export function retryRemoteStream(): void {
   retryStream?.();
 }
@@ -97,7 +99,7 @@ export function ensureRemoteBridge(): void {
     openWindow: (url) => {
       window.open(url, '_blank', 'noopener,noreferrer');
     },
-    // 3d: mirror the stream state for the offline banner and keep a handle
+    // mirror the stream state for the offline banner and keep a handle
     // that force-reconnects the stream (Retry button).
     onStateChange: (s) => {
       setStreamState(s);
@@ -121,6 +123,8 @@ export function ensureRemoteBridge(): void {
     if (document.visibilityState === 'visible') retryStream?.();
   });
   w.sakuga = bridge;
+  // the computer's player, controlled from here
+  setTimeout(() => startNowPlaying(), 0);
   // Settings hides its remote panel when the UI runs over the bridge.
   (w as unknown as { sakugaRemote?: boolean }).sakugaRemote = true;
 
@@ -131,9 +135,12 @@ export function ensureRemoteBridge(): void {
       retryStream?.();
       void syncNow();
       void checkPendingPhone();
+      void runPhoneRules();
     });
     // "Download to this phone" — copy each one when the computer has it
     setTimeout(() => watchPendingPhone(), 0);
+    // "Keep on this phone" rules
+    setTimeout(() => watchPhoneRules(), 0);
     if ('serviceWorker' in navigator) {
       void navigator.serviceWorker
         .register('/sw.js', { scope: '/' })
@@ -155,7 +162,7 @@ export function ensureRemoteBridge(): void {
         return;
       }
       if (res.ok) {
-        // 2e: expose the capability flags to the UI.
+        // Expose the capability flags to the UI.
         const caps = await res.json();
         (w as unknown as { sakuga: Record<string, unknown> }).sakuga
           .capabilities = caps;

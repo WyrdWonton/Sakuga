@@ -393,6 +393,8 @@ export interface SettingsData {
   downloadQuality?: 'highest' | '1080p' | '720p' | '480p';
   downloadAudio?: 'sub' | 'dub' | 'none';
   downloadPlayChoice?: 'ask' | 'download' | 'stream';
+  /** automatic downloads paused (rules kept) */
+  autoDownloadsPaused?: boolean;
   /** manga image cache size cap (MB). */
   mangaCacheSizeMB?: number;
   /** remove the oldest manga images when the cache nears its cap. */
@@ -497,6 +499,14 @@ export interface SettingsData {
   remotePort?: number;
   /** Keep the computer awake while remote access is on. */
   remoteKeepAwake?: boolean;
+  /** paired phones may control the computer's player (default on) */
+  remoteControlPlayback?: boolean;
+  /** extension repositories the user added (index URLs) */
+  extensionRepos?: string[];
+  /** install official, signed extension updates without asking */
+  extensionAutoUpdate?: boolean;
+  /** "Don't show again" on the first-launch Get sources dialog */
+  sourcesPromptDismissed?: boolean;
   /** Extra hostnames accepted by the DNS-rebinding check. */
   remoteExtraHosts?: string[];
 }
@@ -908,7 +918,7 @@ export interface RemotePanelStatus {
   running: boolean;
   port: number;
   error: string | null;
-  /** Step 3d: live open connections (drives the Settings indicator). */
+  /** Live open connections (drives the Settings indicator). */
   connected: number;
   deviceCount: number;
 }

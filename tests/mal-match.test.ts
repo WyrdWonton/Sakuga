@@ -1,5 +1,5 @@
 /**
- * Step 6b: MAL candidate scorer — pure functions, no DB, no network.
+ * MAL candidate scorer — pure functions, no DB, no network.
  */
 import { test } from 'node:test';
 import assert from 'node:assert';

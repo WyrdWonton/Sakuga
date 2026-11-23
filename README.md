@@ -18,11 +18,14 @@ Windows and Linux. MIT licensed.
 - **Built-in player** with resume, next episode, opening/ending skip (AniSkip), subtitles,
   playback speed and optional Anime4K upscaling.
 - **Manga reader** with vertical, paged, right-to-left and two-page modes.
-- **Downloads** for anime and manga, with a queue, multiple folders and local playback.
-- **Phone access** over your network or Tailscale, with offline downloads on the phone and
-  progress sync when it reconnects.
+- **Downloads** for anime and manga, with a queue, multiple folders and local playback;
+  automatic downloads of new episodes, the next episodes kept ready, watched ones cleaned up.
+- **Phone access** over your network or Tailscale, with offline downloads on the phone,
+  progress sync when it reconnects, and a remote for the computer's player.
 - **AniList and MyAnimeList** export, AniList import and automatic AniList sync.
-- **Extensions** add sources; each one is a single JavaScript module.
+- **Extensions** add sources; each one is a single JavaScript module. The official ones are
+  installed on first launch from [sakuga-extensions](https://github.com/WyrdWonton/sakuga-extensions)
+  and updated from the Sources page; other repositories can be added.
 - **Updates** from GitHub Releases, from inside the app.
 
 ## Install
@@ -52,5 +55,3 @@ MIT, see [LICENSE](LICENSE). Bundled fonts are under the SIL Open Font License
 
 Sakuga does not host or distribute any media. Sources are third-party websites accessed
 through extensions; their availability and content are the responsibility of those sites.
-
-*AI used for extensions, code organization, code comments, unit test, documentation, bugs. Anything AI does is reviewed and tested before implementation. Model used - Qwen-flash-next MoE via strata

@@ -5,18 +5,21 @@ The core app knows nothing about any specific website — all site-specific
 logic (URLs, selectors, API calls, video extraction) lives inside the
 extension folder.
 
-**Adding a new source = dropping a new folder into `extensions/`.** No core
-app changes.
+**Adding a new source = one folder with an `index.js`.** No core app changes.
+Extensions are installed from repositories or a URL (see [Extensions](extensions.md));
+during development `SAKUGA_EXTENSIONS_DIR` loads a folder of them directly.
 
 ## Layout
 
 ```
-extensions/
-├── registry.json        # managed by the app — do not edit by hand
+my-extensions/           # SAKUGA_EXTENSIONS_DIR, or a repository's folder
 └── my-source/
     ├── index.js         # the extension (CommonJS)
     └── README.md        # optional: notes about the site
 ```
+
+`metadata` may also carry `minAppVersion` (`"0.7.4"`): repositories refuse the extension on
+older Sakuga versions.
 
 The entry file must be named `index.js` (or `extension.js`). It exports a
 single object:
@@ -372,24 +375,24 @@ app keeps both spellings next to each other on purpose.
 5. **ids are opaque strings** — the core stores `(extensionId, animeId)`
    pairs, so an extension id may be anything unique on its site
    (slug, number, URL-encoded path, …).
-6. **`registry.json`** is written by the loader on startup; it tracks which
-   extensions are enabled/disabled. Don't hand-edit it.
+6. **Enabled / disabled** state is kept by Sakuga in its data directory
+   (`extension-state.json`), keyed by extension id.
 
 ## Testing an extension
 
-Extension tests in `tests/` parse recorded pages from `tests/fixtures/<id>/`
-and run offline with `npm test`. Checks against the live site go in
-`tests/live/` and run with `npm run test:live`.
+Test parsing offline against recorded pages with `node:test`
+(`tests/mock-extension.test.ts` shows how an extension is loaded and called), and
+check the live site separately.
 
 ## Your first extension (quickstart)
 
 1. Copy the smallest working example:
 
    ```bash
-   cp -r extensions/mock extensions/my-source
+   mkdir -p ~/my-extensions && cp -r extensions/mock ~/my-extensions/my-source
    ```
 
-2. Edit `extensions/my-source/index.js`: set `metadata` (unique `id`,
+2. Edit `~/my-extensions/my-source/index.js`: set `metadata` (unique `id`,
    `name`, `version`, `baseUrl`) and replace the method bodies with your
    site's real requests. Keep the error-object convention:
 
@@ -402,15 +405,16 @@ and run offline with `npm test`. Checks against the live site go in
    }
    ```
 
-3. Add a test `tests/my-source.test.ts` (`tests/animegg.test.ts` is a
-   compact example): save a few of the site's pages under
-   `tests/fixtures/my-source/` and assert what your parsers return, plus
-   the loader and the error paths.
+3. Save a few of the site's pages and test what your parsers return,
+   plus the error paths.
 
-4. `npm test && npm start` — the loader discovers the folder on startup,
-   adds it to `registry.json`, and it appears in Browse and on the Sources
-   page with its display name. Disable/enable it live from that
-   page; the app reloads extensions in place, no restart needed.
+4. `SAKUGA_EXTENSIONS_DIR=~/my-extensions npm start` — the folder is loaded
+   at start-up and the source appears in Browse and on the Sources page with
+   its display name. Disable/enable it live from that page; the app reloads
+   extensions in place, no restart needed.
+
+5. Publish it in a repository (`scripts/build-extension-repo.mjs`, see
+   [Extensions](extensions.md#distributing-extensions)) or share the file's URL.
 
 Tips:
 

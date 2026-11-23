@@ -1,5 +1,5 @@
 /**
- * Step 12c: automatic dates (started_at on first playback, finished_at on
+ * Automatic dates (started_at on first playback, finished_at on
  * completion, never auto-cleared). Pure-function tests plus db integration.
  */
 import { test } from 'node:test';
