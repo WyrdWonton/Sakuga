@@ -1,0 +1,744 @@
+{
+ "Shingeki no Kyojin": [
+  {
+   "id": "attack-on-titan-bgaoa",
+   "title": "Attack on Titan"
+  },
+  {
+   "id": "attack-on-titan-ova-oc7gu",
+   "title": "Attack on Titan OVA"
+  },
+  {
+   "id": "attack-on-titan-season-3-3jgrx",
+   "title": "Attack on Titan Season 3"
+  },
+  {
+   "id": "attack-on-titan-season-2-0rtbh",
+   "title": "Attack on Titan Season 2"
+  },
+  {
+   "id": "attack-on-titan-chronicle-jvxv0",
+   "title": "Attack on Titan: Chronicle"
+  },
+  {
+   "id": "attack-on-titan-no-regrets-0idqv",
+   "title": "Attack on Titan: No Regrets"
+  },
+  {
+   "id": "attack-on-titan-lost-girls-kvgf7",
+   "title": "Attack on Titan: Lost Girls"
+  },
+  {
+   "id": "attack-on-titan-the-last-attack-jbdxh",
+   "title": "Attack on Titan: The Last Attack"
+  },
+  {
+   "id": "attack-on-titan-wings-of-freedom-10fb0",
+   "title": "Attack on Titan: Wings of Freedom"
+  },
+  {
+   "id": "attack-on-titan-final-season-part-2-bures",
+   "title": "Attack on Titan: Final Season, Part 2"
+  },
+  {
+   "id": "attack-on-titan-final-season-part-1-gqvfn",
+   "title": "Attack on Titan: Final Season, Part 1"
+  },
+  {
+   "id": "attack-on-titan-crimson-bow-and-arrow-dfjtd",
+   "title": "Attack on Titan: Crimson Bow and Arrow"
+  },
+  {
+   "id": "attack-on-titan-the-final-season-part-3-cctvq",
+   "title": "Attack on Titan: The Final Season Part 3"
+  },
+  {
+   "id": "mysteria-friends-o7lmd",
+   "title": "Mysteria Friends"
+  },
+  {
+   "id": "rage-of-bahamut-genesis-4k4qm",
+   "title": "Rage of Bahamut: Genesis"
+  },
+  {
+   "id": "rage-of-bahamut-virgin-soul-ywi2t",
+   "title": "Rage of Bahamut: Virgin Soul"
+  },
+  {
+   "id": "attack-on-titan-junior-high-fct6w",
+   "title": "Attack on Titan: Junior High"
+  },
+  {
+   "id": "bbk-brnk-the-gentle-giants-of-the-galaxy-39jqn",
+   "title": "BBK/BRNK: The Gentle Giants of the Galaxy"
+  },
+  {
+   "id": "shingeki-no-bahamut-genesis-short-story-wdgm9",
+   "title": "Shingeki no Bahamut: Genesis - Short Story"
+  },
+  {
+   "id": "noir-xlqxd",
+   "title": "Noir"
+  },
+  {
+   "id": "22-7-x5cm5",
+   "title": "22/7"
+  },
+  {
+   "id": "gate-rrdnu",
+   "title": "GATE"
+  },
+  {
+   "id": "erin-kbcyg",
+   "title": "Erin"
+  },
+  {
+   "id": "dna-rm9ky",
+   "title": "DNA²"
+  },
+  {
+   "id": "kanon-knoci",
+   "title": "Kanon"
+  },
+  {
+   "id": "baggy-swnv2",
+   "title": "Baggy"
+  },
+  {
+   "id": "belle-twnh5",
+   "title": "Belle"
+  },
+  {
+   "id": "ponyo-iln8p",
+   "title": "Ponyo"
+  },
+  {
+   "id": "mirai-3vqiz",
+   "title": "Mirai"
+  },
+  {
+   "id": "judge-tdfqb",
+   "title": "Judge"
+  }
+ ],
+ "Attack on Titan": [
+  {
+   "id": "attack-on-titan-bgaoa",
+   "title": "Attack on Titan"
+  },
+  {
+   "id": "attack-on-titan-ova-oc7gu",
+   "title": "Attack on Titan OVA"
+  },
+  {
+   "id": "attack-on-titan-season-3-3jgrx",
+   "title": "Attack on Titan Season 3"
+  },
+  {
+   "id": "attack-on-titan-season-2-0rtbh",
+   "title": "Attack on Titan Season 2"
+  },
+  {
+   "id": "attack-on-titan-chronicle-jvxv0",
+   "title": "Attack on Titan: Chronicle"
+  },
+  {
+   "id": "attack-on-titan-no-regrets-0idqv",
+   "title": "Attack on Titan: No Regrets"
+  },
+  {
+   "id": "attack-on-titan-lost-girls-kvgf7",
+   "title": "Attack on Titan: Lost Girls"
+  },
+  {
+   "id": "attack-on-titan-junior-high-fct6w",
+   "title": "Attack on Titan: Junior High"
+  },
+  {
+   "id": "attack-on-titan-the-last-attack-jbdxh",
+   "title": "Attack on Titan: The Last Attack"
+  },
+  {
+   "id": "attack-on-titan-wings-of-freedom-10fb0",
+   "title": "Attack on Titan: Wings of Freedom"
+  },
+  {
+   "id": "attack-on-titan-final-season-part-2-bures",
+   "title": "Attack on Titan: Final Season, Part 2"
+  },
+  {
+   "id": "attack-on-titan-final-season-part-1-gqvfn",
+   "title": "Attack on Titan: Final Season, Part 1"
+  },
+  {
+   "id": "attack-on-titan-crimson-bow-and-arrow-dfjtd",
+   "title": "Attack on Titan: Crimson Bow and Arrow"
+  },
+  {
+   "id": "attack-on-titan-the-final-season-part-3-cctvq",
+   "title": "Attack on Titan: The Final Season Part 3"
+  },
+  {
+   "id": "attack-no-1-zxpv3",
+   "title": "Attack No.1"
+  },
+  {
+   "id": "attack-on-tomorrow-av4e9",
+   "title": "Attack on Tomorrow"
+  },
+  {
+   "id": "loner-life-in-another-world-g9rqp",
+   "title": "Loner Life in Another World"
+  },
+  {
+   "id": "tokyo-revengers-war-of-the-three-titan-arc-05363",
+   "title": "Tokyo Revengers: War of the Three Titan Arc"
+  },
+  {
+   "id": "the-do-over-damsel-conquers-the-dragon-emperor-59odz",
+   "title": "The Do-Over Damsel Conquers The Dragon Emperor"
+  },
+  {
+   "id": "do-you-love-your-mom-and-her-two-hit-multi-target-attacks-wtqen",
+   "title": "Do You Love Your Mom and Her Two-Hit Multi-Target Attacks?"
+  },
+  {
+   "id": "ice-j8yj5",
+   "title": "Ice"
+  },
+  {
+   "id": "guan-cb295",
+   "title": "GuAn"
+  },
+  {
+   "id": "erin-kbcyg",
+   "title": "Erin"
+  },
+  {
+   "id": "shiki-42yj5",
+   "title": "Shiki"
+  },
+  {
+   "id": "kanon-knoci",
+   "title": "Kanon"
+  },
+  {
+   "id": "oniai-gpadf",
+   "title": "OniAi"
+  },
+  {
+   "id": "thrud-kvbm4",
+   "title": "Thrud"
+  },
+  {
+   "id": "tomie-uv8dk",
+   "title": "Tomie"
+  },
+  {
+   "id": "009-1-6izea",
+   "title": "009-1"
+  },
+  {
+   "id": "agate-tplj1",
+   "title": "Agate"
+  }
+ ],
+ "進撃の巨人": [
+  {
+   "id": "attack-on-titan-bgaoa",
+   "title": "Attack on Titan"
+  },
+  {
+   "id": "attack-on-titan-ova-oc7gu",
+   "title": "Attack on Titan OVA"
+  },
+  {
+   "id": "attack-on-titan-season-3-3jgrx",
+   "title": "Attack on Titan Season 3"
+  },
+  {
+   "id": "attack-on-titan-season-2-0rtbh",
+   "title": "Attack on Titan Season 2"
+  },
+  {
+   "id": "attack-on-titan-chronicle-jvxv0",
+   "title": "Attack on Titan: Chronicle"
+  },
+  {
+   "id": "attack-on-titan-no-regrets-0idqv",
+   "title": "Attack on Titan: No Regrets"
+  },
+  {
+   "id": "attack-on-titan-lost-girls-kvgf7",
+   "title": "Attack on Titan: Lost Girls"
+  },
+  {
+   "id": "attack-on-titan-the-last-attack-jbdxh",
+   "title": "Attack on Titan: The Last Attack"
+  },
+  {
+   "id": "attack-on-titan-wings-of-freedom-10fb0",
+   "title": "Attack on Titan: Wings of Freedom"
+  },
+  {
+   "id": "attack-on-titan-final-season-part-2-bures",
+   "title": "Attack on Titan: Final Season, Part 2"
+  },
+  {
+   "id": "attack-on-titan-final-season-part-1-gqvfn",
+   "title": "Attack on Titan: Final Season, Part 1"
+  },
+  {
+   "id": "attack-on-titan-crimson-bow-and-arrow-dfjtd",
+   "title": "Attack on Titan: Crimson Bow and Arrow"
+  },
+  {
+   "id": "attack-on-titan-the-final-season-part-3-cctvq",
+   "title": "Attack on Titan: The Final Season Part 3"
+  }
+ ],
+ "AoT": [
+  {
+   "id": "zoids-nmse7",
+   "title": "Zoids"
+  },
+  {
+   "id": "attack-on-titan-bgaoa",
+   "title": "Attack on Titan"
+  },
+  {
+   "id": "the-path-toward-heaven-dhkx2",
+   "title": "One Way or Another"
+  },
+  {
+   "id": "digimon-ghost-game-recap-0frhn",
+   "title": "Digimon Ghost Game Recap"
+  }
+ ],
+ "SnK": [],
+ "Атака титанов": [],
+ "Ataque a los Titanes": [
+  {
+   "id": "dallos-6wawh",
+   "title": "Dallos"
+  },
+  {
+   "id": "afterlost-qquzo",
+   "title": "AFTERLOST"
+  },
+  {
+   "id": "run-melos-jttsc",
+   "title": "Run Melos!"
+  },
+  {
+   "id": "case-closed-w8ehk",
+   "title": "Case Closed"
+  },
+  {
+   "id": "are-you-lost-jyt1a",
+   "title": "Are You Lost?"
+  },
+  {
+   "id": "dallos-special-cwqjs",
+   "title": "Dallos Special"
+  },
+  {
+   "id": "the-blossom-man-afkhu",
+   "title": "The Blossom Man"
+  },
+  {
+   "id": "the-lost-village-hiveo",
+   "title": "The Lost Village"
+  },
+  {
+   "id": "yozakura-quartet-xnoqb",
+   "title": "Yozakura Quartet"
+  },
+  {
+   "id": "close-combat-mage-dp5iy",
+   "title": "Close Combat Mage"
+  },
+  {
+   "id": "lost-in-starlight-ptw2w",
+   "title": "Lost in Starlight"
+  },
+  {
+   "id": "hana-kimi-season-2",
+   "title": "Hana-Kimi Season 2"
+  },
+  {
+   "id": "astra-lost-in-space-tsg3a",
+   "title": "Astra Lost in Space"
+  },
+  {
+   "id": "extra-olympia-kyklos-vlbmz",
+   "title": "Extra Olympia Kyklos"
+  },
+  {
+   "id": "xam-d-lost-memories-f6imh",
+   "title": "Xam'd: Lost Memories"
+  },
+  {
+   "id": "wise-man-s-grandchild-nkyug",
+   "title": "Wise Man's Grandchild"
+  },
+  {
+   "id": "go-go-loser-ranger-ajmxz",
+   "title": "Go! Go! Loser Ranger!"
+  },
+  {
+   "id": "heaven-s-lost-property-pilqn",
+   "title": "Heaven's Lost Property"
+  },
+  {
+   "id": "idolm-ster-xenoglossia-3h9vw",
+   "title": "IDOLM@STER Xenoglossia"
+  },
+  {
+   "id": "beyblade-metal-masters-w0bxk",
+   "title": "Beyblade: Metal Masters"
+  },
+  {
+   "id": "the-richest-man-in-game-f4xny",
+   "title": "The Richest Man in Game"
+  },
+  {
+   "id": "lostorage-incited-wixoss-sux2w",
+   "title": "Lostorage incited WIXOSS"
+  },
+  {
+   "id": "saigo-no-door-wo-shimero-riwan",
+   "title": "Saigo no Door wo Shimero!"
+  },
+  {
+   "id": "crest-of-the-stars-birth-urhud",
+   "title": "Crest of the Stars: Birth"
+  },
+  {
+   "id": "heaven-s-lost-property-ova-dfwsn",
+   "title": "Heaven's Lost Property OVA"
+  },
+  {
+   "id": "lostorage-conflated-wixoss-tgnry",
+   "title": "Lostorage Conflated WIXOSS"
+  },
+  {
+   "id": "digimon-adventure-tri-loss-fjny0",
+   "title": "Digimon Adventure tri. Loss"
+  },
+  {
+   "id": "attack-on-titan-lost-girls-kvgf7",
+   "title": "Attack on Titan: Lost Girls"
+  },
+  {
+   "id": "human-lost-ningen-shikkaku-oinje",
+   "title": "Human Lost: Ningen Shikkaku"
+  },
+  {
+   "id": "in-search-of-the-lost-future-ayfnc",
+   "title": "In Search of the Lost Future"
+  }
+ ],
+ "Shingeki no Kyojin Season 2": [
+  {
+   "id": "attack-on-titan-season-2-0rtbh",
+   "title": "Attack on Titan Season 2"
+  },
+  {
+   "id": "attack-on-titan-final-season-part-2-bures",
+   "title": "Attack on Titan: Final Season, Part 2"
+  },
+  {
+   "id": "attack-on-titan-season-3-3jgrx",
+   "title": "Attack on Titan Season 3"
+  },
+  {
+   "id": "attack-on-titan-wings-of-freedom-10fb0",
+   "title": "Attack on Titan: Wings of Freedom"
+  },
+  {
+   "id": "attack-on-titan-final-season-part-1-gqvfn",
+   "title": "Attack on Titan: Final Season, Part 1"
+  },
+  {
+   "id": "attack-on-titan-the-final-season-part-3-cctvq",
+   "title": "Attack on Titan: The Final Season Part 3"
+  },
+  {
+   "id": "bbk-brnk-the-gentle-giants-of-the-galaxy-39jqn",
+   "title": "BBK/BRNK: The Gentle Giants of the Galaxy"
+  },
+  {
+   "id": "no-guns-life-ap9ti",
+   "title": "No Guns Life"
+  },
+  {
+   "id": "gate-2nd-season-oejgx",
+   "title": "GATE 2nd Season"
+  },
+  {
+   "id": "attack-on-titan-bgaoa",
+   "title": "Attack on Titan"
+  },
+  {
+   "id": "rin-ne-2nd-season-jhqje",
+   "title": "RIN-NE 2nd Season"
+  },
+  {
+   "id": "blue-box-season-2",
+   "title": "Blue Box Season 2"
+  },
+  {
+   "id": "my-star-season-2-cwjwu",
+   "title": "My Star: Season 2"
+  },
+  {
+   "id": "when-they-cry-kai-ykzg5",
+   "title": "When They Cry: Kai"
+  },
+  {
+   "id": "my-hero-academia-2-l3eyd",
+   "title": "My Hero Academia 2"
+  },
+  {
+   "id": "tales-of-saiunkoku-oey8d",
+   "title": "Tales of Saiunkoku"
+  },
+  {
+   "id": "clevatess-season-2",
+   "title": "Clevatess Season 2"
+  },
+  {
+   "id": "hana-kimi-season-2",
+   "title": "Hana-Kimi Season 2"
+  },
+  {
+   "id": "garo-crimson-moon-jfcxu",
+   "title": "Garo: Crimson Moon"
+  },
+  {
+   "id": "attack-on-titan-ova-oc7gu",
+   "title": "Attack on Titan OVA"
+  },
+  {
+   "id": "nanocore-2nd-season-elrnf",
+   "title": "Nanocore 2nd Season"
+  },
+  {
+   "id": "fire-force-season-2-t9olv",
+   "title": "Fire Force Season 2"
+  },
+  {
+   "id": "age-12-2nd-season-8tbjr",
+   "title": "Age 12.: 2nd Season"
+  },
+  {
+   "id": "moriarty-the-patriot-h6ln2",
+   "title": "Moriarty the Patriot"
+  },
+  {
+   "id": "kaiju-no-8-season-2-rhi38",
+   "title": "Kaiju No. 8 Season 2"
+  },
+  {
+   "id": "blue-miburo-season-2-jnkkw",
+   "title": "Blue Miburo Season 2"
+  },
+  {
+   "id": "non-non-biyori-repeat-jm4n1",
+   "title": "Non Non Biyori Repeat"
+  },
+  {
+   "id": "kuroko-s-basketball-2-qsoni",
+   "title": "Kuroko's Basketball 2"
+  },
+  {
+   "id": "the-silver-guardian-2-tmxna",
+   "title": "The Silver Guardian 2"
+  },
+  {
+   "id": "tower-of-god-season-2-99dbq",
+   "title": "Tower of God Season 2"
+  }
+ ],
+ "Attack on Titan Season 2": [
+  {
+   "id": "attack-on-titan-season-2-0rtbh",
+   "title": "Attack on Titan Season 2"
+  },
+  {
+   "id": "attack-on-titan-final-season-part-2-bures",
+   "title": "Attack on Titan: Final Season, Part 2"
+  },
+  {
+   "id": "attack-on-titan-season-3-3jgrx",
+   "title": "Attack on Titan Season 3"
+  },
+  {
+   "id": "attack-on-titan-wings-of-freedom-10fb0",
+   "title": "Attack on Titan: Wings of Freedom"
+  },
+  {
+   "id": "attack-on-titan-final-season-part-1-gqvfn",
+   "title": "Attack on Titan: Final Season, Part 1"
+  },
+  {
+   "id": "attack-on-titan-the-final-season-part-3-cctvq",
+   "title": "Attack on Titan: The Final Season Part 3"
+  },
+  {
+   "id": "bakuman-bvupa",
+   "title": "Bakuman."
+  },
+  {
+   "id": "drifters-18g6h",
+   "title": "Drifters"
+  },
+  {
+   "id": "kakegurui-wh8qg",
+   "title": "Kakegurui××"
+  },
+  {
+   "id": "love-rice-2-jkhpm",
+   "title": "Love Rice 2"
+  },
+  {
+   "id": "jade-dynasty-wcnhz",
+   "title": "Jade Dynasty"
+  },
+  {
+   "id": "no-guns-life-ap9ti",
+   "title": "No Guns Life"
+  },
+  {
+   "id": "you-and-me-2-wji1g",
+   "title": "You and Me 2"
+  },
+  {
+   "id": "the-swords-2-jvufo",
+   "title": "The Swords 2"
+  },
+  {
+   "id": "shy-season-2-sbg4m",
+   "title": "Shy Season 2"
+  },
+  {
+   "id": "da-shen-xian-ysld2",
+   "title": "Da Shen Xian"
+  },
+  {
+   "id": "xxxholic-kei-mx1y6",
+   "title": "xxxHOLiC Kei"
+  },
+  {
+   "id": "sengoku-youko-oqw4r",
+   "title": "Sengoku Youko"
+  },
+  {
+   "id": "samurai-bride-matam",
+   "title": "Samurai Bride"
+  },
+  {
+   "id": "maken-ki-two-mrwto",
+   "title": "Maken-Ki! Two"
+  },
+  {
+   "id": "shin-strange-udst3",
+   "title": "Shin Strange+"
+  },
+  {
+   "id": "psycho-pass-2-pivxl",
+   "title": "Psycho-Pass 2"
+  },
+  {
+   "id": "log-horizon-2-meq8b",
+   "title": "Log Horizon 2"
+  },
+  {
+   "id": "classicaloid-2-eftcw",
+   "title": "ClassicaLoid 2"
+  },
+  {
+   "id": "yami-shibai-12-zrm8e",
+   "title": "Yami Shibai 12"
+  },
+  {
+   "id": "super-lovers-2-jdz8n",
+   "title": "Super Lovers 2"
+  },
+  {
+   "id": "tokyo-ghoul-a-ks20e",
+   "title": "Tokyo Ghoul √A"
+  },
+  {
+   "id": "k-on-season-2-iqwjx",
+   "title": "K-ON! Season 2"
+  },
+  {
+   "id": "mr-osomatsu-2-opn9x",
+   "title": "Mr. Osomatsu 2"
+  },
+  {
+   "id": "tonbo-season-2-g5ubb",
+   "title": "Tonbo! Season 2"
+  }
+ ],
+ "進撃の巨人 Season２": [
+  {
+   "id": "attack-on-titan-bgaoa",
+   "title": "Attack on Titan"
+  },
+  {
+   "id": "blue-box-season-2",
+   "title": "Blue Box Season 2"
+  },
+  {
+   "id": "attack-on-titan-ova-oc7gu",
+   "title": "Attack on Titan OVA"
+  },
+  {
+   "id": "attack-on-titan-season-3-3jgrx",
+   "title": "Attack on Titan Season 3"
+  },
+  {
+   "id": "attack-on-titan-season-2-0rtbh",
+   "title": "Attack on Titan Season 2"
+  },
+  {
+   "id": "attack-on-titan-chronicle-jvxv0",
+   "title": "Attack on Titan: Chronicle"
+  },
+  {
+   "id": "attack-on-titan-no-regrets-0idqv",
+   "title": "Attack on Titan: No Regrets"
+  },
+  {
+   "id": "attack-on-titan-lost-girls-kvgf7",
+   "title": "Attack on Titan: Lost Girls"
+  },
+  {
+   "id": "attack-on-titan-the-last-attack-jbdxh",
+   "title": "Attack on Titan: The Last Attack"
+  },
+  {
+   "id": "attack-on-titan-wings-of-freedom-10fb0",
+   "title": "Attack on Titan: Wings of Freedom"
+  },
+  {
+   "id": "attack-on-titan-final-season-part-2-bures",
+   "title": "Attack on Titan: Final Season, Part 2"
+  },
+  {
+   "id": "attack-on-titan-final-season-part-1-gqvfn",
+   "title": "Attack on Titan: Final Season, Part 1"
+  },
+  {
+   "id": "attack-on-titan-crimson-bow-and-arrow-dfjtd",
+   "title": "Attack on Titan: Crimson Bow and Arrow"
+  },
+  {
+   "id": "attack-on-titan-the-final-season-part-3-cctvq",
+   "title": "Attack on Titan: The Final Season Part 3"
+  }
+ ]
+}

@@ -1,0 +1,102 @@
+{
+  "data": {
+    "Page": {
+      "pageInfo": {
+        "hasNextPage": true
+      },
+      "media": [
+        {
+          "id": 9253,
+          "idMal": 9253,
+          "isAdult": false,
+          "type": "ANIME",
+          "title": {
+            "romaji": "Steins;Gate",
+            "english": "Steins;Gate",
+            "native": "\u30b7\u30e5\u30bf\u30a4\u30f3\u30ba\u30fb\u30b2\u30fc\u30c8"
+          },
+          "coverImage": {
+            "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx9253-tIUXF2gfU8Sg.jpg",
+            "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx9253-tIUXF2gfU8Sg.jpg",
+            "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx9253-tIUXF2gfU8Sg.jpg"
+          },
+          "format": "TV",
+          "status": "FINISHED",
+          "episodes": 24,
+          "duration": 24,
+          "season": "SPRING",
+          "seasonYear": 2011,
+          "averageScore": 89,
+          "popularity": 604514,
+          "genres": [
+            "Drama",
+            "Psychological",
+            "Sci-Fi",
+            "Thriller"
+          ],
+          "nextAiringEpisode": null
+        },
+        {
+          "id": 21127,
+          "idMal": 30484,
+          "isAdult": false,
+          "type": "ANIME",
+          "title": {
+            "romaji": "Steins;Gate 0",
+            "english": "Steins;Gate 0",
+            "native": "\u30b7\u30e5\u30bf\u30a4\u30f3\u30ba\u30fb\u30b2\u30fc\u30c8 \u30bc\u30ed"
+          },
+          "coverImage": {
+            "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21127-7ARWZkDXKiiD.jpg",
+            "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx21127-7ARWZkDXKiiD.jpg",
+            "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx21127-7ARWZkDXKiiD.jpg"
+          },
+          "format": "TV",
+          "status": "FINISHED",
+          "episodes": 23,
+          "duration": 24,
+          "season": "SPRING",
+          "seasonYear": 2018,
+          "averageScore": 84,
+          "popularity": 226057,
+          "genres": [
+            "Drama",
+            "Psychological",
+            "Sci-Fi",
+            "Thriller"
+          ],
+          "nextAiringEpisode": null
+        },
+        {
+          "id": 104174,
+          "idMal": 37492,
+          "isAdult": false,
+          "type": "ANIME",
+          "title": {
+            "romaji": "Steins;Gate 0: Kesshou Takei no Valentine - Bittersweet Day",
+            "english": "Steins;Gate 0: Valentine's of Crystal Polymorphism -Bittersweet Intermedio-",
+            "native": "\u30b7\u30e5\u30bf\u30a4\u30f3\u30ba\u30fb\u30b2\u30fc\u30c8 \u30bc\u30ed \u7d50\u6676\u591a\u5f62\u306e\u30d0\u30ec\u30f3\u30bf\u30a4\u30f3"
+          },
+          "coverImage": {
+            "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx104174-aoNLSSN6bT4L.png",
+            "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx104174-aoNLSSN6bT4L.png",
+            "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx104174-aoNLSSN6bT4L.png"
+          },
+          "format": "OVA",
+          "status": "FINISHED",
+          "episodes": 1,
+          "duration": 24,
+          "season": "WINTER",
+          "seasonYear": 2019,
+          "averageScore": 72,
+          "popularity": 39125,
+          "genres": [
+            "Comedy",
+            "Sci-Fi"
+          ],
+          "nextAiringEpisode": null
+        }
+      ]
+    }
+  }
+}

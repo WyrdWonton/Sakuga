@@ -1,0 +1,9 @@
+{
+  "data": null,
+  "errors": [
+    {
+      "message": "Invalid token",
+      "status": 400
+    }
+  ]
+}

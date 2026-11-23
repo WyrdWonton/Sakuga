@@ -1,0 +1,67 @@
+{
+ "data": {
+  "Page": {
+   "pageInfo": {
+    "hasNextPage": false
+   },
+   "media": [
+    {
+     "id": 16498,
+     "idMal": 16498,
+     "isAdult": false,
+     "type": "ANIME",
+     "title": {
+      "romaji": "Shingeki no Kyojin",
+      "english": "Attack on Titan",
+      "native": "進撃の巨人"
+     },
+     "coverImage": {
+      "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx16498-buvcRTBx4NSm.jpg",
+      "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx16498-buvcRTBx4NSm.jpg",
+      "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx16498-buvcRTBx4NSm.jpg"
+     },
+     "format": "TV",
+     "status": "FINISHED",
+     "episodes": 25,
+     "duration": 24,
+     "season": "SPRING",
+     "seasonYear": 2013,
+     "averageScore": 85,
+     "popularity": 1075085,
+     "genres": [
+      "Action",
+      "Drama",
+      "Fantasy",
+      "Mystery"
+     ],
+     "nextAiringEpisode": null,
+     "synonyms": [
+      "SnK",
+      "AoT",
+      "Ataque a los Titanes",
+      "Ataque dos Titãs",
+      "L'Attacco dei Giganti",
+      "מתקפת הטיטאנים",
+      "进击的巨人",
+      "L’Attaque des Titans",
+      "الهجوم على العمالقة",
+      "ผ่าพิภพไททัน",
+      "حمله به تایتان",
+      "Ataque de Titãs",
+      "Atak Tytanów",
+      "Атака титанов",
+      "Đại Chiến Titan"
+     ],
+     "trending": 20,
+     "favourites": 80347,
+     "updatedAt": 1793822459,
+     "startDate": {
+      "year": 2013,
+      "month": 4,
+      "day": 7
+     }
+    }
+   ]
+  }
+ }
+}

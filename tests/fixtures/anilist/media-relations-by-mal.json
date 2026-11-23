@@ -1,0 +1,300 @@
+{
+  "data": {
+    "Media": {
+      "id": 19603,
+      "idMal": 22297,
+      "relations": {
+        "edges": [
+          {
+            "relationType": "ALTERNATIVE",
+            "node": {
+              "id": 356,
+              "idMal": 356,
+              "type": "ANIME",
+              "title": {
+                "romaji": "Fate/stay night",
+                "english": "Fate/stay night",
+                "native": "Fate/stay night"
+              },
+              "coverImage": {
+                "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx356-mTpMvtillumS.png",
+                "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx356-mTpMvtillumS.png"
+              },
+              "format": "TV",
+              "status": "FINISHED",
+              "episodes": 24,
+              "season": "WINTER",
+              "seasonYear": 2006,
+              "averageScore": 68,
+              "isAdult": false
+            }
+          },
+          {
+            "relationType": "PREQUEL",
+            "node": {
+              "id": 11741,
+              "idMal": 11741,
+              "type": "ANIME",
+              "title": {
+                "romaji": "Fate/Zero 2nd Season",
+                "english": "Fate/Zero Season 2",
+                "native": "Fate/Zero 2nd\u30b7\u30fc\u30ba\u30f3"
+              },
+              "coverImage": {
+                "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx11741-oEy1fJHYm2zJ.jpg",
+                "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx11741-oEy1fJHYm2zJ.jpg"
+              },
+              "format": "TV",
+              "status": "FINISHED",
+              "episodes": 12,
+              "season": "SPRING",
+              "seasonYear": 2012,
+              "averageScore": 84,
+              "isAdult": false
+            }
+          },
+          {
+            "relationType": "SEQUEL",
+            "node": {
+              "id": 20792,
+              "idMal": 28701,
+              "type": "ANIME",
+              "title": {
+                "romaji": "Fate/stay night: Unlimited Blade Works 2nd Season",
+                "english": "Fate/stay night: Unlimited Blade Works 2nd Season",
+                "native": "Fate/stay night [Unlimited Blade Works] 2nd\u30b7\u30fc\u30ba\u30f3"
+              },
+              "coverImage": {
+                "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20792-Q53sZsUAh5FF.jpg",
+                "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx20792-Q53sZsUAh5FF.jpg"
+              },
+              "format": "TV",
+              "status": "FINISHED",
+              "episodes": 13,
+              "season": "SPRING",
+              "seasonYear": 2015,
+              "averageScore": 82,
+              "isAdult": false
+            }
+          },
+          {
+            "relationType": "SPIN_OFF",
+            "node": {
+              "id": 14829,
+              "idMal": 14829,
+              "type": "ANIME",
+              "title": {
+                "romaji": "Fate/kaleid liner Prisma\u2606Illya",
+                "english": "Fate/kaleid liner Prisma\u2606Illya",
+                "native": "Fate/kaleid liner \u30d7\u30ea\u30ba\u30de\u2606\u30a4\u30ea\u30e4"
+              },
+              "coverImage": {
+                "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx14829-PZVOr1ZxwOJV.png",
+                "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx14829-PZVOr1ZxwOJV.png"
+              },
+              "format": "ONA",
+              "status": "FINISHED",
+              "episodes": 10,
+              "season": "SUMMER",
+              "seasonYear": 2013,
+              "averageScore": 67,
+              "isAdult": false
+            }
+          },
+          {
+            "relationType": "ALTERNATIVE",
+            "node": {
+              "id": 6922,
+              "idMal": 6922,
+              "type": "ANIME",
+              "title": {
+                "romaji": "Fate/stay night Movie: UNLIMITED BLADE WORKS",
+                "english": "Fate/stay night: Unlimited Blade Works (Movie)",
+                "native": "\u5287\u5834\u7248 Fate/stay night UNLIMITED BLADE WORKS"
+              },
+              "coverImage": {
+                "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx6922-g3hsIYOWGXL8.jpg",
+                "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx6922-g3hsIYOWGXL8.jpg"
+              },
+              "format": "MOVIE",
+              "status": "FINISHED",
+              "episodes": 1,
+              "season": "WINTER",
+              "seasonYear": 2010,
+              "averageScore": 70,
+              "isAdult": false
+            }
+          },
+          {
+            "relationType": "ALTERNATIVE",
+            "node": {
+              "id": 20791,
+              "idMal": 25537,
+              "type": "ANIME",
+              "title": {
+                "romaji": "Fate/stay night [Heaven's Feel] I. presage flower",
+                "english": "Fate/stay night [Heaven's Feel] I. presage flower",
+                "native": "Fate/stay night[Heaven's Feel] \u2160.presage flower"
+              },
+              "coverImage": {
+                "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20791-yPCX5GJuMH2k.png",
+                "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx20791-yPCX5GJuMH2k.png"
+              },
+              "format": "MOVIE",
+              "status": "FINISHED",
+              "episodes": 1,
+              "season": "FALL",
+              "seasonYear": 2017,
+              "averageScore": 80,
+              "isAdult": false
+            }
+          },
+          {
+            "relationType": "CHARACTER",
+            "node": {
+              "id": 10012,
+              "idMal": 10012,
+              "type": "ANIME",
+              "title": {
+                "romaji": "Carnival Phantasm",
+                "english": null,
+                "native": "\u30ab\u30fc\u30cb\u30d0\u30eb\u30fb\u30d5\u30a1\u30f3\u30bf\u30ba\u30e0"
+              },
+              "coverImage": {
+                "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx10012-MNLVctKXaIAf.jpg",
+                "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx10012-MNLVctKXaIAf.jpg"
+              },
+              "format": "OVA",
+              "status": "FINISHED",
+              "episodes": 12,
+              "season": "SUMMER",
+              "seasonYear": 2011,
+              "averageScore": 77,
+              "isAdult": false
+            }
+          },
+          {
+            "relationType": "ALTERNATIVE",
+            "node": {
+              "id": 98035,
+              "idMal": 34662,
+              "type": "ANIME",
+              "title": {
+                "romaji": "Fate/Apocrypha",
+                "english": "Fate/Apocrypha",
+                "native": "Fate/Apocrypha"
+              },
+              "coverImage": {
+                "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx98035-rdkjeqUUsG2j.jpg",
+                "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx98035-rdkjeqUUsG2j.jpg"
+              },
+              "format": "TV",
+              "status": "FINISHED",
+              "episodes": 25,
+              "season": "SUMMER",
+              "seasonYear": 2017,
+              "averageScore": 70,
+              "isAdult": false
+            }
+          },
+          {
+            "relationType": "ALTERNATIVE",
+            "node": {
+              "id": 131587,
+              "idMal": 135178,
+              "type": "MANGA",
+              "title": {
+                "romaji": "Fate/stay night: Unlimited Blade Works",
+                "english": null,
+                "native": "Fate/stay night [Unlimited Blade Works]"
+              },
+              "coverImage": {
+                "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx131587-axp0w90Vhbyq.jpg",
+                "large": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx131587-axp0w90Vhbyq.jpg"
+              },
+              "format": "MANGA",
+              "status": "RELEASING",
+              "episodes": null,
+              "season": null,
+              "seasonYear": null,
+              "averageScore": 78,
+              "isAdult": false
+            }
+          },
+          {
+            "relationType": "ALTERNATIVE",
+            "node": {
+              "id": 21717,
+              "idMal": 33047,
+              "type": "ANIME",
+              "title": {
+                "romaji": "Fate/EXTRA Last Encore",
+                "english": "Fate/EXTRA Last Encore",
+                "native": "Fate/EXTRA Last Encore"
+              },
+              "coverImage": {
+                "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/nx21717-2gU0L4IvrUVC.jpg",
+                "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/nx21717-2gU0L4IvrUVC.jpg"
+              },
+              "format": "TV",
+              "status": "FINISHED",
+              "episodes": 13,
+              "season": "WINTER",
+              "seasonYear": 2018,
+              "averageScore": 61,
+              "isAdult": false
+            }
+          },
+          {
+            "relationType": "ALTERNATIVE",
+            "node": {
+              "id": 12565,
+              "idMal": 12565,
+              "type": "ANIME",
+              "title": {
+                "romaji": "Fate/Prototype",
+                "english": null,
+                "native": "Fate/Prototype"
+              },
+              "coverImage": {
+                "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx12565-paVJhzp4BrF0.jpg",
+                "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx12565-paVJhzp4BrF0.jpg"
+              },
+              "format": "OVA",
+              "status": "FINISHED",
+              "episodes": 1,
+              "season": "FALL",
+              "seasonYear": 2011,
+              "averageScore": 63,
+              "isAdult": false
+            }
+          },
+          {
+            "relationType": "ALTERNATIVE",
+            "node": {
+              "id": 97815,
+              "idMal": 34321,
+              "type": "ANIME",
+              "title": {
+                "romaji": "Fate/Grand Order: First Order",
+                "english": "Fate/Grand Order: First Order",
+                "native": "Fate/Grand Order -First Order-"
+              },
+              "coverImage": {
+                "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx97815-NnWheNnaKCmS.png",
+                "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx97815-NnWheNnaKCmS.png"
+              },
+              "format": "SPECIAL",
+              "status": "FINISHED",
+              "episodes": 1,
+              "season": "FALL",
+              "seasonYear": 2016,
+              "averageScore": 65,
+              "isAdult": false
+            }
+          }
+        ]
+      }
+    }
+  }
+}

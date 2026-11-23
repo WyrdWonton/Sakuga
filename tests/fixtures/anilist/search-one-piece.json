@@ -1,0 +1,199 @@
+{
+  "data": {
+    "Page": {
+      "pageInfo": {
+        "hasNextPage": true
+      },
+      "media": [
+        {
+          "id": 21,
+          "idMal": 21,
+          "isAdult": false,
+          "type": "ANIME",
+          "title": {
+            "romaji": "ONE PIECE",
+            "english": "ONE PIECE",
+            "native": "ONE PIECE"
+          },
+          "coverImage": {
+            "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21-ELSYx3yMPcKM.jpg",
+            "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx21-ELSYx3yMPcKM.jpg",
+            "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx21-ELSYx3yMPcKM.jpg"
+          },
+          "format": "TV",
+          "status": "RELEASING",
+          "episodes": null,
+          "duration": 24,
+          "season": "FALL",
+          "seasonYear": 1999,
+          "averageScore": 87,
+          "popularity": 764872,
+          "genres": [
+            "Action",
+            "Adventure",
+            "Comedy",
+            "Drama",
+            "Fantasy"
+          ],
+          "nextAiringEpisode": {
+            "airingAt": 1798985760,
+            "timeUntilAiring": 5393864,
+            "episode": 1181
+          }
+        },
+        {
+          "id": 171630,
+          "idMal": 57557,
+          "isAdult": false,
+          "type": "ANIME",
+          "title": {
+            "romaji": "THE ONE PIECE",
+            "english": "THE ONE PIECE",
+            "native": "THE ONE PIECE"
+          },
+          "coverImage": {
+            "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx171630-2U7Y5OIWwXJJ.jpg",
+            "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx171630-2U7Y5OIWwXJJ.jpg",
+            "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx171630-2U7Y5OIWwXJJ.jpg"
+          },
+          "format": null,
+          "status": "NOT_YET_RELEASED",
+          "episodes": 7,
+          "duration": 43,
+          "season": "WINTER",
+          "seasonYear": 2027,
+          "averageScore": null,
+          "popularity": 29994,
+          "genres": [
+            "Adventure"
+          ],
+          "nextAiringEpisode": null
+        },
+        {
+          "id": 459,
+          "idMal": 459,
+          "isAdult": false,
+          "type": "ANIME",
+          "title": {
+            "romaji": "ONE PIECE (Movie)",
+            "english": "ONE PIECE: The Movie",
+            "native": "ONE PIECE (Movie)"
+          },
+          "coverImage": {
+            "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx459-Ivw65mUXackh.png",
+            "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx459-Ivw65mUXackh.png",
+            "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx459-Ivw65mUXackh.png"
+          },
+          "format": "MOVIE",
+          "status": "FINISHED",
+          "episodes": 1,
+          "duration": 50,
+          "season": "WINTER",
+          "seasonYear": 2000,
+          "averageScore": 68,
+          "popularity": 35918,
+          "genres": [
+            "Action",
+            "Adventure",
+            "Comedy",
+            "Fantasy"
+          ],
+          "nextAiringEpisode": null
+        },
+        {
+          "id": 19123,
+          "idMal": 19123,
+          "isAdult": false,
+          "type": "ANIME",
+          "title": {
+            "romaji": "ONE PIECE: Episode of Merry - Mou Hitori no Nakama no Monogatari",
+            "english": "One Piece: Episode of Merry - The Tale of One More Friend",
+            "native": "ONE PIECE エピソードオブメリー 〜もうひとりの仲間の物語〜"
+          },
+          "coverImage": {
+            "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/nx19123-leET1CrSJknT.jpg",
+            "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/nx19123-leET1CrSJknT.jpg",
+            "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/nx19123-leET1CrSJknT.jpg"
+          },
+          "format": "SPECIAL",
+          "status": "FINISHED",
+          "episodes": 1,
+          "duration": 106,
+          "season": "SUMMER",
+          "seasonYear": 2013,
+          "averageScore": 78,
+          "popularity": 15494,
+          "genres": [
+            "Action",
+            "Adventure",
+            "Comedy",
+            "Drama",
+            "Fantasy"
+          ],
+          "nextAiringEpisode": null
+        },
+        {
+          "id": 188668,
+          "idMal": 61293,
+          "isAdult": false,
+          "type": "ANIME",
+          "title": {
+            "romaji": "Koisuru ONE PIECE",
+            "english": null,
+            "native": "恋するワンピース"
+          },
+          "coverImage": {
+            "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx188668-rOB7rkgOz89w.jpg",
+            "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx188668-rOB7rkgOz89w.jpg",
+            "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx188668-rOB7rkgOz89w.jpg"
+          },
+          "format": "ONA",
+          "status": "FINISHED",
+          "episodes": 5,
+          "duration": 7,
+          "season": "SPRING",
+          "seasonYear": 2025,
+          "averageScore": 66,
+          "popularity": 4890,
+          "genres": [
+            "Comedy",
+            "Romance"
+          ],
+          "nextAiringEpisode": null
+        },
+        {
+          "id": 15323,
+          "idMal": 15323,
+          "isAdult": false,
+          "type": "ANIME",
+          "title": {
+            "romaji": "ONE PIECE: Episode of Nami - Koukaishi no Namida to Nakama no Kizuna",
+            "english": null,
+            "native": "ONE PIECE エピソードオブナミ 〜航海士の涙と仲間の絆〜"
+          },
+          "coverImage": {
+            "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/15323.jpg",
+            "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/15323.jpg",
+            "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/15323.jpg"
+          },
+          "format": "SPECIAL",
+          "status": "FINISHED",
+          "episodes": 1,
+          "duration": 105,
+          "season": "SUMMER",
+          "seasonYear": 2012,
+          "averageScore": 78,
+          "popularity": 17732,
+          "genres": [
+            "Action",
+            "Adventure",
+            "Comedy",
+            "Drama",
+            "Fantasy"
+          ],
+          "nextAiringEpisode": null
+        }
+      ]
+    }
+  }
+}

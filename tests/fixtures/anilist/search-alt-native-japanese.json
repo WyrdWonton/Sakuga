@@ -1,0 +1,936 @@
+{
+ "data": {
+  "Page": {
+   "pageInfo": {
+    "hasNextPage": false
+   },
+   "media": [
+    {
+     "id": 16498,
+     "idMal": 16498,
+     "isAdult": false,
+     "type": "ANIME",
+     "title": {
+      "romaji": "Shingeki no Kyojin",
+      "english": "Attack on Titan",
+      "native": "進撃の巨人"
+     },
+     "coverImage": {
+      "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx16498-buvcRTBx4NSm.jpg",
+      "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx16498-buvcRTBx4NSm.jpg",
+      "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx16498-buvcRTBx4NSm.jpg"
+     },
+     "format": "TV",
+     "status": "FINISHED",
+     "episodes": 25,
+     "duration": 24,
+     "season": "SPRING",
+     "seasonYear": 2013,
+     "averageScore": 85,
+     "popularity": 1075085,
+     "genres": [
+      "Action",
+      "Drama",
+      "Fantasy",
+      "Mystery"
+     ],
+     "nextAiringEpisode": null,
+     "synonyms": [
+      "SnK",
+      "AoT",
+      "Ataque a los Titanes",
+      "Ataque dos Titãs",
+      "L'Attacco dei Giganti",
+      "מתקפת הטיטאנים",
+      "进击的巨人",
+      "L’Attaque des Titans",
+      "الهجوم على العمالقة",
+      "ผ่าพิภพไททัน",
+      "حمله به تایتان",
+      "Ataque de Titãs",
+      "Atak Tytanów",
+      "Атака титанов",
+      "Đại Chiến Titan"
+     ],
+     "trending": 20,
+     "favourites": 80347,
+     "updatedAt": 1793822459,
+     "startDate": {
+      "year": 2013,
+      "month": 4,
+      "day": 7
+     }
+    },
+    {
+     "id": 20958,
+     "idMal": 25777,
+     "isAdult": false,
+     "type": "ANIME",
+     "title": {
+      "romaji": "Shingeki no Kyojin Season 2",
+      "english": "Attack on Titan Season 2",
+      "native": "進撃の巨人 Season２"
+     },
+     "coverImage": {
+      "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20958-HuFJyr54Mmir.jpg",
+      "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx20958-HuFJyr54Mmir.jpg",
+      "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx20958-HuFJyr54Mmir.jpg"
+     },
+     "format": "TV",
+     "status": "FINISHED",
+     "episodes": 12,
+     "duration": 25,
+     "season": "SPRING",
+     "seasonYear": 2017,
+     "averageScore": 85,
+     "popularity": 746476,
+     "genres": [
+      "Action",
+      "Drama",
+      "Fantasy",
+      "Mystery"
+     ],
+     "nextAiringEpisode": null,
+     "synonyms": [
+      "SnK 2",
+      "AoT 2",
+      "+מתקפת הטיטאנים עונה 2",
+      "L'Attacco dei Giganti 2",
+      "L'Attacco dei Giganti - Seconda Stagione",
+      "ผ่าพิภพไททัน ภาค 2",
+      "حمله به تایتان فصل 2",
+      "Атака титанов 2"
+     ],
+     "trending": 21,
+     "favourites": 20197,
+     "updatedAt": 1793822413,
+     "startDate": {
+      "year": 2017,
+      "month": 4,
+      "day": 1
+     }
+    },
+    {
+     "id": 99147,
+     "idMal": 35760,
+     "isAdult": false,
+     "type": "ANIME",
+     "title": {
+      "romaji": "Shingeki no Kyojin Season 3",
+      "english": "Attack on Titan Season 3",
+      "native": "進撃の巨人 Season３"
+     },
+     "coverImage": {
+      "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx99147-AiPDD8cwlCfi.jpg",
+      "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx99147-AiPDD8cwlCfi.jpg",
+      "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx99147-AiPDD8cwlCfi.jpg"
+     },
+     "format": "TV",
+     "status": "FINISHED",
+     "episodes": 12,
+     "duration": 24,
+     "season": "SUMMER",
+     "seasonYear": 2018,
+     "averageScore": 86,
+     "popularity": 698671,
+     "genres": [
+      "Action",
+      "Drama",
+      "Fantasy",
+      "Mystery"
+     ],
+     "nextAiringEpisode": null,
+     "synonyms": [
+      "SnK 3",
+      "AoT 3",
+      "מתקפת הטיטאנים עונה 3",
+      "L'Attacco dei Giganti 3",
+      "L'Attacco dei Giganti - Terza Stagione",
+      "ผ่าพิภพไททัน ภาค 3",
+      "حمله به تایتان فصل 3",
+      "ผ่าพิภพไททัน ภาค 3 Part 1",
+      "Атака титанов 3"
+     ],
+     "trending": 23,
+     "favourites": 20151,
+     "updatedAt": 1793822415,
+     "startDate": {
+      "year": 2018,
+      "month": 7,
+      "day": 23
+     }
+    },
+    {
+     "id": 110277,
+     "idMal": 40028,
+     "isAdult": false,
+     "type": "ANIME",
+     "title": {
+      "romaji": "Shingeki no Kyojin: The Final Season",
+      "english": "Attack on Titan Final Season",
+      "native": "進撃の巨人 The Final Season"
+     },
+     "coverImage": {
+      "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx110277-sKUNXAsWMNFw.jpg",
+      "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx110277-sKUNXAsWMNFw.jpg",
+      "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx110277-sKUNXAsWMNFw.jpg"
+     },
+     "format": "TV",
+     "status": "FINISHED",
+     "episodes": 16,
+     "duration": 24,
+     "season": "WINTER",
+     "seasonYear": 2021,
+     "averageScore": 87,
+     "popularity": 654694,
+     "genres": [
+      "Action",
+      "Drama",
+      "Fantasy",
+      "Mystery"
+     ],
+     "nextAiringEpisode": null,
+     "synonyms": [
+      "SnK 4",
+      "AoT 4",
+      "Shingeki no Kyojin 4",
+      "進撃の巨人4",
+      "Attack on Titan Season 4",
+      "진격의 거인 더 파이널 시즌",
+      "מתקפת הטיטאנים העונה האחרונה",
+      "L'Attaque des Titans Saison Finale",
+      "L'Attacco dei Giganti 4",
+      "L'Attacco dei Giganti - La Stagione Finale",
+      "حمله به تایتان فصل 4 ",
+      " ผ่าพิภพไททัน ไฟนอล ซีซั่น",
+      "ผ่าพิภพไททัน Final Season",
+      "ผ่าพิภพไททัน ภาค 4",
+      "هجوم العملاقة الجزء الأخير",
+      "Атака Титанов: Финал"
+     ],
+     "trending": 19,
+     "favourites": 26441,
+     "updatedAt": 1793822413,
+     "startDate": {
+      "year": 2020,
+      "month": 12,
+      "day": 7
+     }
+    },
+    {
+     "id": 104578,
+     "idMal": 38524,
+     "isAdult": false,
+     "type": "ANIME",
+     "title": {
+      "romaji": "Shingeki no Kyojin Season 3 Part 2",
+      "english": "Attack on Titan Season 3 Part 2",
+      "native": "進撃の巨人 Season３ Part.2"
+     },
+     "coverImage": {
+      "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx104578-k61nx3LPjvgd.jpg",
+      "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx104578-k61nx3LPjvgd.jpg",
+      "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx104578-k61nx3LPjvgd.jpg"
+     },
+     "format": "TV",
+     "status": "FINISHED",
+     "episodes": 10,
+     "duration": 24,
+     "season": "SPRING",
+     "seasonYear": 2019,
+     "averageScore": 89,
+     "popularity": 622128,
+     "genres": [
+      "Action",
+      "Drama",
+      "Fantasy",
+      "Mystery"
+     ],
+     "nextAiringEpisode": null,
+     "synonyms": [
+      "SnK 3",
+      "AoT 3",
+      "Shingeki no Kyojin Season 3 (2019)",
+      "L'Attaco dei Giganti 3 Parte 2",
+      "L'Attacco dei Giganti - Terza Stagione Parte 2",
+      "מתקפת הטיטאנים עונה 3 חלק 2",
+      "L'Attaque des Titans Saison 3 Partie 2 ",
+      "ผ่าพิภพไททัน ภาค 3 Part 2",
+      "ผ่าพิภพไททัน ภาค 3 พาร์ท 2",
+      "حمله به تایتان فصل 3"
+     ],
+     "trending": 13,
+     "favourites": 29745,
+     "updatedAt": 1793822418,
+     "startDate": {
+      "year": 2019,
+      "month": 4,
+      "day": 29
+     }
+    },
+    {
+     "id": 131681,
+     "idMal": 48583,
+     "isAdult": false,
+     "type": "ANIME",
+     "title": {
+      "romaji": "Shingeki no Kyojin: The Final Season Part 2",
+      "english": "Attack on Titan Final Season Part 2",
+      "native": "進撃の巨人 The Final Season Part 2"
+     },
+     "coverImage": {
+      "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx131681-5ooUqvqNtee1.jpg",
+      "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx131681-5ooUqvqNtee1.jpg",
+      "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx131681-5ooUqvqNtee1.jpg"
+     },
+     "format": "TV",
+     "status": "FINISHED",
+     "episodes": 12,
+     "duration": 24,
+     "season": "WINTER",
+     "seasonYear": 2022,
+     "averageScore": 87,
+     "popularity": 450707,
+     "genres": [
+      "Action",
+      "Drama",
+      "Fantasy",
+      "Mystery",
+      "Psychological"
+     ],
+     "nextAiringEpisode": null,
+     "synonyms": [
+      "SnK 4",
+      "AoT 4",
+      "L'attaque des titans Saison Finale Partie 2",
+      "Shingeki no Kyojin: The Final Season (2022)",
+      "اتک عن تایتان",
+      "حمله به غول ها",
+      "حمله به تایتان فصل 4 ",
+      " ผ่าพิภพไททัน ไฟนอล ซีซั่น Part 2",
+      "ผ่าพิภพไททัน ภาค 4",
+      "L'Attacco dei Giganti 4 Parte 2",
+      "Атака титанов: Финал. Часть 2"
+     ],
+     "trending": 10,
+     "favourites": 15748,
+     "updatedAt": 1793822427,
+     "startDate": {
+      "year": 2022,
+      "month": 1,
+      "day": 10
+     }
+    },
+    {
+     "id": 146984,
+     "idMal": 51535,
+     "isAdult": false,
+     "type": "ANIME",
+     "title": {
+      "romaji": "Shingeki no Kyojin: The Final Season - Kanketsu-hen Zenpen",
+      "english": "Attack on Titan Final Season THE FINAL CHAPTERS Special 1",
+      "native": "進撃の巨人 The Final Season完結編 前編"
+     },
+     "coverImage": {
+      "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx146984-GXrLeT6vQqyP.jpg",
+      "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx146984-GXrLeT6vQqyP.jpg",
+      "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx146984-GXrLeT6vQqyP.jpg"
+     },
+     "format": "SPECIAL",
+     "status": "FINISHED",
+     "episodes": 1,
+     "duration": 61,
+     "season": "WINTER",
+     "seasonYear": 2023,
+     "averageScore": 87,
+     "popularity": 256897,
+     "genres": [
+      "Action",
+      "Drama",
+      "Fantasy",
+      "Mystery",
+      "Psychological"
+     ],
+     "nextAiringEpisode": null,
+     "synonyms": [
+      "Shingeki no Kyojin: The Final Season Final Edition",
+      "Shingeki no Kyojin: The Final Season Part 3",
+      "ผ่าพิภพไททัน ภาค 4",
+      "ผ่าพิภพไททัน ไฟนอล ซีซั่น Part 3",
+      "Attack on Titan Final Season Part 3 Final Arc Part 1",
+      "Attack on Titan The Final Season The Final Part Special",
+      "Attack on Titan The Final Season The Final Part Part 1",
+      "حمله به تایتان فصل آخر قسمت ویژه 1 ",
+      "SnK 4",
+      "AoT 4"
+     ],
+     "trending": 4,
+     "favourites": 7160,
+     "updatedAt": 1793822432,
+     "startDate": {
+      "year": 2023,
+      "month": 3,
+      "day": 4
+     }
+    },
+    {
+     "id": 162314,
+     "idMal": null,
+     "isAdult": false,
+     "type": "ANIME",
+     "title": {
+      "romaji": "Shingeki no Kyojin: The Final Season - Kanketsu-hen Kouhen",
+      "english": "Attack on Titan Final Season THE FINAL CHAPTERS Special 2",
+      "native": "進撃の巨人 The Final Season完結編 後編"
+     },
+     "coverImage": {
+      "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx162314-qIWdAAFtvY8J.jpg",
+      "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx162314-qIWdAAFtvY8J.jpg",
+      "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx162314-qIWdAAFtvY8J.jpg"
+     },
+     "format": "SPECIAL",
+     "status": "FINISHED",
+     "episodes": 1,
+     "duration": 85,
+     "season": "FALL",
+     "seasonYear": 2023,
+     "averageScore": 87,
+     "popularity": 171681,
+     "genres": [
+      "Action",
+      "Drama",
+      "Fantasy",
+      "Psychological",
+      "Romance"
+     ],
+     "nextAiringEpisode": null,
+     "synonyms": [
+      "Shingeki no Kyojin: The Final Season Final Edition",
+      "Attack on Titan Final Season Part 3 Final Arc Part 2",
+      "Attack on Titan: The Final Season Part 4",
+      "Shingeki no Kyojin: The Final Season Part 4",
+      "SnK 4",
+      "AoT 4"
+     ],
+     "trending": 2,
+     "favourites": 7830,
+     "updatedAt": 1793822482,
+     "startDate": {
+      "year": 2023,
+      "month": 11,
+      "day": 5
+     }
+    },
+    {
+     "id": 20811,
+     "idMal": 25781,
+     "isAdult": false,
+     "type": "ANIME",
+     "title": {
+      "romaji": "Shingeki no Kyojin Gaiden: Kuinaki Sentaku",
+      "english": "Attack on Titan: No Regrets",
+      "native": "進撃の巨人 外伝 悔いなき選択"
+     },
+     "coverImage": {
+      "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20811-IvXLdxZkYNcP.jpg",
+      "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx20811-IvXLdxZkYNcP.jpg",
+      "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx20811-IvXLdxZkYNcP.jpg"
+     },
+     "format": "OVA",
+     "status": "FINISHED",
+     "episodes": 2,
+     "duration": 28,
+     "season": "WINTER",
+     "seasonYear": 2015,
+     "averageScore": 83,
+     "popularity": 155258,
+     "genres": [
+      "Action",
+      "Drama",
+      "Fantasy"
+     ],
+     "nextAiringEpisode": null,
+     "synonyms": [
+      "SnK",
+      "AoT",
+      "ผ่าพิภพไททัน ภาค OAD No Regret",
+      "ผ่าพิภพไททัน OAD ",
+      "Атака титанов: Выбор без сожалений"
+     ],
+     "trending": 3,
+     "favourites": 2813,
+     "updatedAt": 1793818833,
+     "startDate": {
+      "year": 2014,
+      "month": 12,
+      "day": 9
+     }
+    },
+    {
+     "id": 18397,
+     "idMal": 18397,
+     "isAdult": false,
+     "type": "ANIME",
+     "title": {
+      "romaji": "Shingeki no Kyojin OVA",
+      "english": "Attack on Titan OVA",
+      "native": "進撃の巨人 OVA"
+     },
+     "coverImage": {
+      "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx18397-AnpwhLkSjYL1.jpg",
+      "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx18397-AnpwhLkSjYL1.jpg",
+      "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx18397-AnpwhLkSjYL1.jpg"
+     },
+     "format": "OVA",
+     "status": "FINISHED",
+     "episodes": 3,
+     "duration": 25,
+     "season": "FALL",
+     "seasonYear": 2013,
+     "averageScore": 77,
+     "popularity": 133105,
+     "genres": [
+      "Action",
+      "Drama",
+      "Fantasy",
+      "Mystery"
+     ],
+     "nextAiringEpisode": null,
+     "synonyms": [
+      "Attack on Titan: Ilse's Journal",
+      "Attack on Titan: A Sudden Visitor",
+      "ผ่าพิภพไททัน OAD",
+      "Атака титанов OVA"
+     ],
+     "trending": 2,
+     "favourites": 1339,
+     "updatedAt": 1793822490,
+     "startDate": {
+      "year": 2013,
+      "month": 12,
+      "day": 9
+     }
+    },
+    {
+     "id": 99634,
+     "idMal": 36106,
+     "isAdult": false,
+     "type": "ANIME",
+     "title": {
+      "romaji": "Shingeki no Kyojin: LOST GIRLS",
+      "english": "Attack on Titan: Lost Girls",
+      "native": "進撃の巨人 LOST GIRLS"
+     },
+     "coverImage": {
+      "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/nx99634-9u4hdvWwmC2s.png",
+      "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/nx99634-9u4hdvWwmC2s.png",
+      "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/nx99634-9u4hdvWwmC2s.png"
+     },
+     "format": "OVA",
+     "status": "FINISHED",
+     "episodes": 3,
+     "duration": 25,
+     "season": "FALL",
+     "seasonYear": 2017,
+     "averageScore": 77,
+     "popularity": 96869,
+     "genres": [
+      "Action",
+      "Drama",
+      "Fantasy",
+      "Mystery"
+     ],
+     "nextAiringEpisode": null,
+     "synonyms": [
+      "Episode 16.5A: Wall Sina. Goodbye",
+      "Episode 16.5B: Wall Sina. Goodbye",
+      "SnK",
+      "AoT",
+      "ผ่าพิภพไททัน OAD",
+      "ผ่าพิภพไททัน ภาค OAD Lost Girls",
+      "Атака титанов: Потерянные девушки"
+     ],
+     "trending": 1,
+     "favourites": 1052,
+     "updatedAt": 1793811704,
+     "startDate": {
+      "year": 2017,
+      "month": 12,
+      "day": 8
+     }
+    },
+    {
+     "id": 119113,
+     "idMal": 42091,
+     "isAdult": false,
+     "type": "ANIME",
+     "title": {
+      "romaji": "Shingeki no Kyojin: Chronicle",
+      "english": "Attack on Titan ~Chronicle~",
+      "native": "進撃の巨人 〜クロニクル〜"
+     },
+     "coverImage": {
+      "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx119113-IzVI5oZ0og8O.jpg",
+      "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx119113-IzVI5oZ0og8O.jpg",
+      "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx119113-IzVI5oZ0og8O.jpg"
+     },
+     "format": "MOVIE",
+     "status": "FINISHED",
+     "episodes": 1,
+     "duration": 120,
+     "season": "SUMMER",
+     "seasonYear": 2020,
+     "averageScore": 77,
+     "popularity": 35263,
+     "genres": [
+      "Action",
+      "Drama",
+      "Fantasy",
+      "Mystery"
+     ],
+     "nextAiringEpisode": null,
+     "synonyms": [
+      "ผ่าพิภพไททัน Chronicle"
+     ],
+     "trending": 0,
+     "favourites": 396,
+     "updatedAt": 1793815352,
+     "startDate": {
+      "year": 2020,
+      "month": 7,
+      "day": 17
+     }
+    },
+    {
+     "id": 20692,
+     "idMal": 23777,
+     "isAdult": false,
+     "type": "ANIME",
+     "title": {
+      "romaji": "Shingeki no Kyojin Kouhen: Jiyuu no Tsubasa",
+      "english": "Attack on Titan Part II: Wings of Freedom",
+      "native": "劇場版「進撃の巨人」後編～自由の翼～"
+     },
+     "coverImage": {
+      "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20692-fSDEpfDtDg9u.png",
+      "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx20692-fSDEpfDtDg9u.png",
+      "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx20692-fSDEpfDtDg9u.png"
+     },
+     "format": "MOVIE",
+     "status": "FINISHED",
+     "episodes": 1,
+     "duration": 120,
+     "season": "SPRING",
+     "seasonYear": 2015,
+     "averageScore": 77,
+     "popularity": 32375,
+     "genres": [
+      "Action",
+      "Drama",
+      "Fantasy"
+     ],
+     "nextAiringEpisode": null,
+     "synonyms": [
+      "Attack on Titan: Asas da Liberdade"
+     ],
+     "trending": 0,
+     "favourites": 356,
+     "updatedAt": 1793822576,
+     "startDate": {
+      "year": 2015,
+      "month": 6,
+      "day": 27
+     }
+    },
+    {
+     "id": 20691,
+     "idMal": 23775,
+     "isAdult": false,
+     "type": "ANIME",
+     "title": {
+      "romaji": "Shingeki no Kyojin Zenpen: Guren no Yumiya",
+      "english": "Attack on Titan Part I: Crimson Bow and Arrow",
+      "native": "劇場版「進撃の巨人」前編～紅蓮の弓矢～"
+     },
+     "coverImage": {
+      "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20691-dnv0rkpbgBDJ.png",
+      "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx20691-dnv0rkpbgBDJ.png",
+      "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx20691-dnv0rkpbgBDJ.png"
+     },
+     "format": "MOVIE",
+     "status": "FINISHED",
+     "episodes": 1,
+     "duration": 118,
+     "season": "FALL",
+     "seasonYear": 2014,
+     "averageScore": 76,
+     "popularity": 30904,
+     "genres": [
+      "Action",
+      "Drama",
+      "Fantasy"
+     ],
+     "nextAiringEpisode": null,
+     "synonyms": [
+      "Attack on Titan Teil I: Feuerroter Pfeil und Bogen",
+      "Attack on Titan: O Arco e Flecha Escarlate"
+     ],
+     "trending": 0,
+     "favourites": 314,
+     "updatedAt": 1793822576,
+     "startDate": {
+      "year": 2014,
+      "month": 11,
+      "day": 22
+     }
+    },
+    {
+     "id": 100465,
+     "idMal": 36702,
+     "isAdult": false,
+     "type": "ANIME",
+     "title": {
+      "romaji": "Shingeki no Kyojin Season 2: Kakusei no Houkou",
+      "english": "Attack on Titan: The Roar of Awakening",
+      "native": "劇場版「進撃の巨人」Season 2～覚醒の咆哮～"
+     },
+     "coverImage": {
+      "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/nx100465-ivKS0RqXg5dI.png",
+      "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/nx100465-ivKS0RqXg5dI.png",
+      "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/nx100465-ivKS0RqXg5dI.png"
+     },
+     "format": "MOVIE",
+     "status": "FINISHED",
+     "episodes": 1,
+     "duration": 120,
+     "season": "WINTER",
+     "seasonYear": 2018,
+     "averageScore": 78,
+     "popularity": 26460,
+     "genres": [
+      "Action",
+      "Drama",
+      "Fantasy",
+      "Mystery"
+     ],
+     "nextAiringEpisode": null,
+     "synonyms": [
+      "AoT",
+      "SnK",
+      "Attack on Titan: O Rugido do Despertar"
+     ],
+     "trending": 0,
+     "favourites": 294,
+     "updatedAt": 1793822576,
+     "startDate": {
+      "year": 2018,
+      "month": 1,
+      "day": 13
+     }
+    },
+    {
+     "id": 108942,
+     "idMal": 39477,
+     "isAdult": false,
+     "type": "ANIME",
+     "title": {
+      "romaji": "Shingeki no Kyojin: Chimi Kyara Gekijou - Rivai-han",
+      "english": null,
+      "native": "｢進撃の巨人｣ちみキャラ劇場”新生リヴァイ班”"
+     },
+     "coverImage": {
+      "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx108942-UdPtw4CZUQmC.jpg",
+      "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx108942-UdPtw4CZUQmC.jpg",
+      "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx108942-UdPtw4CZUQmC.jpg"
+     },
+     "format": "SPECIAL",
+     "status": "FINISHED",
+     "episodes": 4,
+     "duration": 2,
+     "season": "FALL",
+     "seasonYear": 2018,
+     "averageScore": 75,
+     "popularity": 16991,
+     "genres": [
+      "Comedy",
+      "Fantasy"
+     ],
+     "nextAiringEpisode": null,
+     "synonyms": [
+      "Attack on Titan Season 3 Picture Drama",
+      "Shingeki no Kyojin Chimi Kyara Gekijou Tonde Ke! Shinsei Levi-han",
+      "Shingeki no Kyojin Season 3 Specials"
+     ],
+     "trending": 0,
+     "favourites": 174,
+     "updatedAt": 1793822576,
+     "startDate": {
+      "year": 2018,
+      "month": 10,
+      "day": 17
+     }
+    },
+    {
+     "id": 19391,
+     "idMal": 19391,
+     "isAdult": false,
+     "type": "ANIME",
+     "title": {
+      "romaji": "Shingeki no Kyojin: Chimi Kyara Gekijou - Tondeke! Kunren Heidan",
+      "english": "Attack on Titan Picture Drama",
+      "native": "「進撃の巨人」ちみキャラ劇場\"とんでけ! 訓練兵団\""
+     },
+     "coverImage": {
+      "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/19391.jpg",
+      "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/19391.jpg",
+      "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/19391.jpg"
+     },
+     "format": "SPECIAL",
+     "status": "FINISHED",
+     "episodes": 9,
+     "duration": 11,
+     "season": "SUMMER",
+     "seasonYear": 2013,
+     "averageScore": 63,
+     "popularity": 15532,
+     "genres": [
+      "Action",
+      "Comedy",
+      "Drama",
+      "Fantasy"
+     ],
+     "nextAiringEpisode": null,
+     "synonyms": [],
+     "trending": 0,
+     "favourites": 94,
+     "updatedAt": 1793815352,
+     "startDate": {
+      "year": 2013,
+      "month": 7,
+      "day": 17
+     }
+    },
+    {
+     "id": 120257,
+     "idMal": null,
+     "isAdult": false,
+     "type": "ANIME",
+     "title": {
+      "romaji": "Shingeki no Kyojin: Chimi Kyara Gekijou - Rivai-han Part 2",
+      "english": null,
+      "native": "｢進撃の巨人｣ちみキャラ劇場”新生リヴァイ班” Part 2"
+     },
+     "coverImage": {
+      "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx120257-eerywzUJdLzy.jpg",
+      "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx120257-eerywzUJdLzy.jpg",
+      "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx120257-eerywzUJdLzy.jpg"
+     },
+     "format": "SPECIAL",
+     "status": "FINISHED",
+     "episodes": 3,
+     "duration": 2,
+     "season": "SUMMER",
+     "seasonYear": 2019,
+     "averageScore": 79,
+     "popularity": 14922,
+     "genres": [
+      "Comedy",
+      "Fantasy"
+     ],
+     "nextAiringEpisode": null,
+     "synonyms": [
+      "Attack on Titan Season 3 Picture Drama",
+      "Shingeki no Kyojin Chimi Kyara Gekijou Tonde Ke! Shinsei Levi-han Part 2",
+      "Shingeki no Kyojin Season 3 Part 2 Specials"
+     ],
+     "trending": 0,
+     "favourites": 203,
+     "updatedAt": 1793822576,
+     "startDate": {
+      "year": 2019,
+      "month": 7,
+      "day": 24
+     }
+    },
+    {
+     "id": 139754,
+     "idMal": 49627,
+     "isAdult": false,
+     "type": "ANIME",
+     "title": {
+      "romaji": "Shingeki no Kyojin: Chimi Kyara Gekijou - Final",
+      "english": "Attack On Titan: The Final Season Specials",
+      "native": "「進撃の巨人」ちみキャラ劇場 \"ファイナル\""
+     },
+     "coverImage": {
+      "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx139754-tws6cBmwEWPF.jpg",
+      "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx139754-tws6cBmwEWPF.jpg",
+      "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx139754-tws6cBmwEWPF.jpg"
+     },
+     "format": "SPECIAL",
+     "status": "FINISHED",
+     "episodes": 2,
+     "duration": 5,
+     "season": "SUMMER",
+     "seasonYear": 2021,
+     "averageScore": 78,
+     "popularity": 10746,
+     "genres": [
+      "Comedy",
+      "Fantasy"
+     ],
+     "nextAiringEpisode": null,
+     "synonyms": [
+      "Shingeki no Kyojin: The Final Season Specials"
+     ],
+     "trending": 0,
+     "favourites": 202,
+     "updatedAt": 1793822576,
+     "startDate": {
+      "year": 2021,
+      "month": 7,
+      "day": 7
+     }
+    },
+    {
+     "id": 123078,
+     "idMal": null,
+     "isAdult": false,
+     "type": "ANIME",
+     "title": {
+      "romaji": "Animegatari × Shingeki no Kyojin Collab Eizou",
+      "english": null,
+      "native": "「アニメガタリ」×「進撃の巨人」コラボ映像"
+     },
+     "coverImage": {
+      "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx123078-NnFwfTJRTMYA.png",
+      "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx123078-NnFwfTJRTMYA.png",
+      "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx123078-NnFwfTJRTMYA.png"
+     },
+     "format": "ONA",
+     "status": "FINISHED",
+     "episodes": 1,
+     "duration": 1,
+     "season": null,
+     "seasonYear": null,
+     "averageScore": 51,
+     "popularity": 788,
+     "genres": [
+      "Comedy",
+      "Slice of Life"
+     ],
+     "nextAiringEpisode": null,
+     "synonyms": [],
+     "trending": 0,
+     "favourites": 5,
+     "updatedAt": 1793703748,
+     "startDate": {
+      "year": 2015,
+      "month": 7,
+      "day": 11
+     }
+    }
+   ]
+  }
+ }
+}

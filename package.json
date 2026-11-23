@@ -1,0 +1,125 @@
+{
+  "name": "sakuga",
+  "productName": "Sakuga",
+  "version": "0.7.3",
+  "description": "Anime streaming desktop app with pluggable source extensions",
+  "main": "dist/core/boot.js",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "build": "npm run build:main && npm run build:renderer",
+    "build:main": "tsc -p tsconfig.main.json",
+    "build:renderer": "tsc -p tsconfig.renderer.json && vite build",
+    "start": "npm run build && electron .",
+    "test": "node --import tsx --import ./tests/setup-tmp.mjs --test tests/*.test.ts",
+    "test:remote": "SAKUGA_ENABLE_MOCK=1 node --import tsx --import ./tests/setup-tmp.mjs --test tests/remote-*.test.ts",
+    "test:live": "node scripts/run-live.mjs",
+    "test:embed": "node scripts/run-embed.mjs",
+    "test:resolver": "node scripts/run-resolver.mjs",
+    "test:mobile": "node scripts/run-mobile.mjs",
+    "test:layout": "npm run build && node scripts/layout-check.mjs",
+    "rebuild": "electron-rebuild -f -w better-sqlite3",
+    "boot:check": "node scripts/boot-check.mjs",
+    "boot:parse": "node scripts/boot-check.mjs --pre-package",
+    "dist:win": "npm run build && npm run boot:parse && electron-builder --win dir --x64 --publish never",
+    "check:win": "node scripts/check-win-build.mjs",
+    "check:win:boot": "node scripts/wine-boot-check.mjs",
+    "dist:linux": "npm run build && npm run boot:parse && electron-builder --linux AppImage --x64 --publish never --config scripts/linux-builder-config.cjs",
+    "dist:win:installer": "npm run build && npm run boot:parse && electron-builder --win nsis --x64 --publish never"
+  },
+  "devDependencies": {
+    "@fontsource-variable/jetbrains-mono": "^5.3.0",
+    "@fontsource/dela-gothic-one": "^5.3.0",
+    "@fontsource/zen-kaku-gothic-new": "^5.3.1",
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^26.6.5",
+    "electron": "^44.7.0",
+    "electron-builder": "^26.15.3",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.4"
+  },
+  "allowScripts": {
+    "electron@44.7.0": true,
+    "esbuild@0.28.2": true
+  },
+  "dependencies": {
+    "@ghostery/adblocker": "^2.20.1",
+    "@ghostery/adblocker-electron": "^2.20.1",
+    "@types/qrcode": "^1.5.6",
+    "better-sqlite3": "^13.0.3",
+    "electron-updater": "^6.8.11",
+    "hls.js": "^1.7.3",
+    "mux.js": "^6.3.0",
+    "qrcode": "^1.5.4"
+  },
+  "build": {
+    "appId": "app.sakuga.desktop",
+    "productName": "Sakuga",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "!dist/tests/**",
+      "extensions/**/*",
+      "assets/**/*",
+      "docs/guide.md",
+      "LICENSE",
+      "package.json",
+      "!**/*.map",
+      "!node_modules/better-sqlite3/prebuilds/{darwin-arm64,darwin-x64,linux-arm64,linux-x64,linuxmusl-arm64,linuxmusl-x64,win32-arm64}.node",
+      "!node_modules/better-sqlite3/{deps,src}/**"
+    ],
+    "asar": true,
+    "npmRebuild": false,
+    "win": {
+      "target": [
+        {
+          "target": "dir",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/logo/png/sakuga-icon.ico",
+      "signExecutable": false
+    },
+    "asarUnpack": [
+      "node_modules/better-sqlite3/prebuilds/**"
+    ],
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/logo/png/sakuga-icon-512.png",
+      "category": "AudioVideo",
+      "executableName": "sakuga",
+      "artifactName": "Sakuga-${version}-x86_64.${ext}",
+      "synopsis": "Anime and manga app"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "WyrdWonton",
+        "repo": "Sakuga",
+        "releaseType": "release"
+      }
+    ],
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "allowElevation": false,
+      "artifactName": "Sakuga-Setup-${version}.${ext}",
+      "deleteAppDataOnUninstall": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Sakuga"
+    }
+  }
+}

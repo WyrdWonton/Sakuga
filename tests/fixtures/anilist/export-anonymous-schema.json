@@ -1,0 +1,25 @@
+{
+  "errors": [
+    {
+      "message": "Unknown type \"SaveListInput\". Did you mean \"StaffNameInput\"?",
+      "status": 400,
+      "locations": [
+        {
+          "line": 1,
+          "column": 16
+        }
+      ]
+    },
+    {
+      "message": "Cannot query field \"saveListEntry\" on type \"Query\".",
+      "status": 400,
+      "locations": [
+        {
+          "line": 1,
+          "column": 33
+        }
+      ]
+    }
+  ],
+  "data": null
+}

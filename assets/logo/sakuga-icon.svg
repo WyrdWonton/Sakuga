@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Sakuga">
+  <!-- Launcher icon: the same mark as sakuga-mark.svg on a transparent canvas
+       (no tile) — a play wedge with two fading onion-skin frames behind it. It
+       needs no background, so it reads on any taskbar or desktop colour. The
+       colour follows the accent CSS variable when inlined; default otherwise. -->
+  <g fill="none" stroke-linejoin="round" stroke-linecap="round" style="color:var(--accent, #c8371f)">
+    <path d="M40 72 L40 184 L132 128 Z" stroke="currentColor" stroke-width="11" opacity="0.3"/>
+    <path d="M78 72 L78 184 L170 128 Z" stroke="currentColor" stroke-width="11" opacity="0.58"/>
+    <path d="M116 66 L116 190 L216 128 Z" fill="currentColor" stroke="currentColor" stroke-width="16"/>
+  </g>
+</svg>

@@ -1,0 +1,30 @@
+{
+  "data": {
+    "Media": {
+      "id": 19603,
+      "idMal": 22297,
+      "isAdult": false,
+      "title": {
+        "romaji": "Fate/stay night: Unlimited Blade Works",
+        "english": "Fate/stay night: Unlimited Blade Works",
+        "native": "Fate/stay night [Unlimited Blade Works]"
+      },
+      "coverImage": {
+        "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx19603-ycT0pyEgDVQu.jpg",
+        "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx19603-ycT0pyEgDVQu.jpg"
+      },
+      "format": "TV",
+      "status": "FINISHED",
+      "episodes": 13,
+      "season": "FALL",
+      "seasonYear": 2014,
+      "averageScore": 80,
+      "popularity": 269153,
+      "genres": [
+        "Action",
+        "Fantasy",
+        "Supernatural"
+      ]
+    }
+  }
+}

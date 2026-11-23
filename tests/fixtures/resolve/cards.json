@@ -1,0 +1,522 @@
+[
+ {
+  "id": 16498,
+  "idMal": 16498,
+  "title": {
+   "romaji": "Shingeki no Kyojin",
+   "english": "Attack on Titan",
+   "native": "進撃の巨人"
+  },
+  "synonyms": [
+   "SnK",
+   "AoT",
+   "Ataque a los Titanes",
+   "Ataque dos Titãs",
+   "L'Attacco dei Giganti",
+   "מתקפת הטיטאנים",
+   "进击的巨人",
+   "L’Attaque des Titans",
+   "الهجوم على العمالقة",
+   "ผ่าพิภพไททัน",
+   "حمله به تایتان",
+   "Ataque de Titãs",
+   "Atak Tytanów",
+   "Атака титанов",
+   "Đại Chiến Titan"
+  ],
+  "format": "TV",
+  "status": "FINISHED",
+  "episodes": 25,
+  "season": "SPRING",
+  "seasonYear": 2013,
+  "relations": {
+   "edges": [
+    {
+     "relationType": "ADAPTATION",
+     "node": {
+      "id": 53390,
+      "type": "MANGA",
+      "title": {
+       "romaji": "Shingeki no Kyojin",
+       "english": "Attack on Titan"
+      },
+      "format": "MANGA",
+      "episodes": null,
+      "seasonYear": null
+     }
+    },
+    {
+     "relationType": "ALTERNATIVE",
+     "node": {
+      "id": 20691,
+      "type": "ANIME",
+      "title": {
+       "romaji": "Shingeki no Kyojin Zenpen: Guren no Yumiya",
+       "english": "Attack on Titan Part I: Crimson Bow and Arrow"
+      },
+      "format": "MOVIE",
+      "episodes": 1,
+      "seasonYear": 2014
+     }
+    },
+    {
+     "relationType": "ALTERNATIVE",
+     "node": {
+      "id": 20692,
+      "type": "ANIME",
+      "title": {
+       "romaji": "Shingeki no Kyojin Kouhen: Jiyuu no Tsubasa",
+       "english": "Attack on Titan Part II: Wings of Freedom"
+      },
+      "format": "MOVIE",
+      "episodes": 1,
+      "seasonYear": 2015
+     }
+    },
+    {
+     "relationType": "SEQUEL",
+     "node": {
+      "id": 20958,
+      "type": "ANIME",
+      "title": {
+       "romaji": "Shingeki no Kyojin Season 2",
+       "english": "Attack on Titan Season 2"
+      },
+      "format": "TV",
+      "episodes": 12,
+      "seasonYear": 2017
+     }
+    },
+    {
+     "relationType": "SPIN_OFF",
+     "node": {
+      "id": 21281,
+      "type": "ANIME",
+      "title": {
+       "romaji": "Shingeki! Kyojin Chuugakkou",
+       "english": "Attack on Titan: Junior High"
+      },
+      "format": "TV",
+      "episodes": 12,
+      "seasonYear": 2015
+     }
+    },
+    {
+     "relationType": "SIDE_STORY",
+     "node": {
+      "id": 18397,
+      "type": "ANIME",
+      "title": {
+       "romaji": "Shingeki no Kyojin OVA",
+       "english": "Attack on Titan OVA"
+      },
+      "format": "OVA",
+      "episodes": 3,
+      "seasonYear": 2013
+     }
+    },
+    {
+     "relationType": "SUMMARY",
+     "node": {
+      "id": 119113,
+      "type": "ANIME",
+      "title": {
+       "romaji": "Shingeki no Kyojin: Chronicle",
+       "english": "Attack on Titan ~Chronicle~"
+      },
+      "format": "MOVIE",
+      "episodes": 1,
+      "seasonYear": 2020
+     }
+    },
+    {
+     "relationType": "PREQUEL",
+     "node": {
+      "id": 20811,
+      "type": "ANIME",
+      "title": {
+       "romaji": "Shingeki no Kyojin Gaiden: Kuinaki Sentaku",
+       "english": "Attack on Titan: No Regrets"
+      },
+      "format": "OVA",
+      "episodes": 2,
+      "seasonYear": 2015
+     }
+    },
+    {
+     "relationType": "SIDE_STORY",
+     "node": {
+      "id": 99634,
+      "type": "ANIME",
+      "title": {
+       "romaji": "Shingeki no Kyojin: LOST GIRLS",
+       "english": "Attack on Titan: Lost Girls"
+      },
+      "format": "OVA",
+      "episodes": 3,
+      "seasonYear": 2017
+     }
+    },
+    {
+     "relationType": "OTHER",
+     "node": {
+      "id": 19391,
+      "type": "ANIME",
+      "title": {
+       "romaji": "Shingeki no Kyojin: Chimi Kyara Gekijou - Tondeke! Kunren Heidan",
+       "english": "Attack on Titan Picture Drama"
+      },
+      "format": "SPECIAL",
+      "episodes": 9,
+      "seasonYear": 2013
+     }
+    },
+    {
+     "relationType": "CHARACTER",
+     "node": {
+      "id": 143391,
+      "type": "ANIME",
+      "title": {
+       "romaji": "Chiyuki no Fashion Check",
+       "english": null
+      },
+      "format": "ONA",
+      "episodes": 9,
+      "seasonYear": 2020
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": 20958,
+  "idMal": 25777,
+  "title": {
+   "romaji": "Shingeki no Kyojin Season 2",
+   "english": "Attack on Titan Season 2",
+   "native": "進撃の巨人 Season２"
+  },
+  "synonyms": [
+   "SnK 2",
+   "AoT 2",
+   "+מתקפת הטיטאנים עונה 2",
+   "L'Attacco dei Giganti 2",
+   "L'Attacco dei Giganti - Seconda Stagione",
+   "ผ่าพิภพไททัน ภาค 2",
+   "حمله به تایتان فصل 2",
+   "Атака титанов 2"
+  ],
+  "format": "TV",
+  "status": "FINISHED",
+  "episodes": 12,
+  "season": "SPRING",
+  "seasonYear": 2017,
+  "relations": {
+   "edges": [
+    {
+     "relationType": "PREQUEL",
+     "node": {
+      "id": 16498,
+      "type": "ANIME",
+      "title": {
+       "romaji": "Shingeki no Kyojin",
+       "english": "Attack on Titan"
+      },
+      "format": "TV",
+      "episodes": 25,
+      "seasonYear": 2013
+     }
+    },
+    {
+     "relationType": "SEQUEL",
+     "node": {
+      "id": 99147,
+      "type": "ANIME",
+      "title": {
+       "romaji": "Shingeki no Kyojin Season 3",
+       "english": "Attack on Titan Season 3"
+      },
+      "format": "TV",
+      "episodes": 12,
+      "seasonYear": 2018
+     }
+    },
+    {
+     "relationType": "SUMMARY",
+     "node": {
+      "id": 100465,
+      "type": "ANIME",
+      "title": {
+       "romaji": "Shingeki no Kyojin Season 2: Kakusei no Houkou",
+       "english": "Attack on Titan: The Roar of Awakening"
+      },
+      "format": "MOVIE",
+      "episodes": 1,
+      "seasonYear": 2018
+     }
+    },
+    {
+     "relationType": "ADAPTATION",
+     "node": {
+      "id": 53390,
+      "type": "MANGA",
+      "title": {
+       "romaji": "Shingeki no Kyojin",
+       "english": "Attack on Titan"
+      },
+      "format": "MANGA",
+      "episodes": null,
+      "seasonYear": null
+     }
+    },
+    {
+     "relationType": "OTHER",
+     "node": {
+      "id": 110640,
+      "type": "ANIME",
+      "title": {
+       "romaji": "Shingeki no Kyotou",
+       "english": "Attack on Skytree"
+      },
+      "format": "SPECIAL",
+      "episodes": 1,
+      "seasonYear": null
+     }
+    },
+    {
+     "relationType": "SUMMARY",
+     "node": {
+      "id": 119113,
+      "type": "ANIME",
+      "title": {
+       "romaji": "Shingeki no Kyojin: Chronicle",
+       "english": "Attack on Titan ~Chronicle~"
+      },
+      "format": "MOVIE",
+      "episodes": 1,
+      "seasonYear": 2020
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": 99147,
+  "idMal": 35760,
+  "title": {
+   "romaji": "Shingeki no Kyojin Season 3",
+   "english": "Attack on Titan Season 3",
+   "native": "進撃の巨人 Season３"
+  },
+  "synonyms": [
+   "SnK 3",
+   "AoT 3",
+   "מתקפת הטיטאנים עונה 3",
+   "L'Attacco dei Giganti 3",
+   "L'Attacco dei Giganti - Terza Stagione",
+   "ผ่าพิภพไททัน ภาค 3",
+   "حمله به تایتان فصل 3",
+   "ผ่าพิภพไททัน ภาค 3 Part 1",
+   "Атака титанов 3"
+  ],
+  "format": "TV",
+  "status": "FINISHED",
+  "episodes": 12,
+  "season": "SUMMER",
+  "seasonYear": 2018,
+  "relations": {
+   "edges": [
+    {
+     "relationType": "PREQUEL",
+     "node": {
+      "id": 20958,
+      "type": "ANIME",
+      "title": {
+       "romaji": "Shingeki no Kyojin Season 2",
+       "english": "Attack on Titan Season 2"
+      },
+      "format": "TV",
+      "episodes": 12,
+      "seasonYear": 2017
+     }
+    },
+    {
+     "relationType": "ADAPTATION",
+     "node": {
+      "id": 53390,
+      "type": "MANGA",
+      "title": {
+       "romaji": "Shingeki no Kyojin",
+       "english": "Attack on Titan"
+      },
+      "format": "MANGA",
+      "episodes": null,
+      "seasonYear": null
+     }
+    },
+    {
+     "relationType": "SEQUEL",
+     "node": {
+      "id": 104578,
+      "type": "ANIME",
+      "title": {
+       "romaji": "Shingeki no Kyojin Season 3 Part 2",
+       "english": "Attack on Titan Season 3 Part 2"
+      },
+      "format": "TV",
+      "episodes": 10,
+      "seasonYear": 2019
+     }
+    },
+    {
+     "relationType": "OTHER",
+     "node": {
+      "id": 108942,
+      "type": "ANIME",
+      "title": {
+       "romaji": "Shingeki no Kyojin: Chimi Kyara Gekijou - Rivai-han",
+       "english": null
+      },
+      "format": "SPECIAL",
+      "episodes": 4,
+      "seasonYear": 2018
+     }
+    },
+    {
+     "relationType": "SUMMARY",
+     "node": {
+      "id": 119113,
+      "type": "ANIME",
+      "title": {
+       "romaji": "Shingeki no Kyojin: Chronicle",
+       "english": "Attack on Titan ~Chronicle~"
+      },
+      "format": "MOVIE",
+      "episodes": 1,
+      "seasonYear": 2020
+     }
+    },
+    {
+     "relationType": "SIDE_STORY",
+     "node": {
+      "id": 99634,
+      "type": "ANIME",
+      "title": {
+       "romaji": "Shingeki no Kyojin: LOST GIRLS",
+       "english": "Attack on Titan: Lost Girls"
+      },
+      "format": "OVA",
+      "episodes": 3,
+      "seasonYear": 2017
+     }
+    },
+    {
+     "relationType": "OTHER",
+     "node": {
+      "id": 150005,
+      "type": "ANIME",
+      "title": {
+       "romaji": "Akatsuki no Requiem",
+       "english": null
+      },
+      "format": "MUSIC",
+      "episodes": 1,
+      "seasonYear": null
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": 110277,
+  "idMal": 40028,
+  "title": {
+   "romaji": "Shingeki no Kyojin: The Final Season",
+   "english": "Attack on Titan Final Season",
+   "native": "進撃の巨人 The Final Season"
+  },
+  "synonyms": [
+   "SnK 4",
+   "AoT 4",
+   "Shingeki no Kyojin 4",
+   "進撃の巨人4",
+   "Attack on Titan Season 4",
+   "진격의 거인 더 파이널 시즌",
+   "מתקפת הטיטאנים העונה האחרונה",
+   "L'Attaque des Titans Saison Finale",
+   "L'Attacco dei Giganti 4",
+   "L'Attacco dei Giganti - La Stagione Finale",
+   "حمله به تایتان فصل 4 ",
+   " ผ่าพิภพไททัน ไฟนอล ซีซั่น",
+   "ผ่าพิภพไททัน Final Season",
+   "ผ่าพิภพไททัน ภาค 4",
+   "هجوم العملاقة الجزء الأخير",
+   "Атака Титанов: Финал"
+  ],
+  "format": "TV",
+  "status": "FINISHED",
+  "episodes": 16,
+  "season": "WINTER",
+  "seasonYear": 2021,
+  "relations": {
+   "edges": [
+    {
+     "relationType": "PREQUEL",
+     "node": {
+      "id": 104578,
+      "type": "ANIME",
+      "title": {
+       "romaji": "Shingeki no Kyojin Season 3 Part 2",
+       "english": "Attack on Titan Season 3 Part 2"
+      },
+      "format": "TV",
+      "episodes": 10,
+      "seasonYear": 2019
+     }
+    },
+    {
+     "relationType": "ADAPTATION",
+     "node": {
+      "id": 53390,
+      "type": "MANGA",
+      "title": {
+       "romaji": "Shingeki no Kyojin",
+       "english": "Attack on Titan"
+      },
+      "format": "MANGA",
+      "episodes": null,
+      "seasonYear": null
+     }
+    },
+    {
+     "relationType": "SEQUEL",
+     "node": {
+      "id": 131681,
+      "type": "ANIME",
+      "title": {
+       "romaji": "Shingeki no Kyojin: The Final Season Part 2",
+       "english": "Attack on Titan Final Season Part 2"
+      },
+      "format": "TV",
+      "episodes": 12,
+      "seasonYear": 2022
+     }
+    },
+    {
+     "relationType": "OTHER",
+     "node": {
+      "id": 139754,
+      "type": "ANIME",
+      "title": {
+       "romaji": "Shingeki no Kyojin: Chimi Kyara Gekijou - Final",
+       "english": "Attack On Titan: The Final Season Specials"
+      },
+      "format": "SPECIAL",
+      "episodes": 2,
+      "seasonYear": 2021
+     }
+    }
+   ]
+  }
+ }
+]

@@ -1,0 +1,1040 @@
+{
+  "data": {
+    "Media": {
+      "id": 9253,
+      "idMal": 9253,
+      "isAdult": false,
+      "type": "ANIME",
+      "title": {
+        "romaji": "Steins;Gate",
+        "english": "Steins;Gate",
+        "native": "\u30b7\u30e5\u30bf\u30a4\u30f3\u30ba\u30fb\u30b2\u30fc\u30c8"
+      },
+      "coverImage": {
+        "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx9253-tIUXF2gfU8Sg.jpg",
+        "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx9253-tIUXF2gfU8Sg.jpg",
+        "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx9253-tIUXF2gfU8Sg.jpg",
+        "color": "#ffd6ae"
+      },
+      "bannerImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/n9253-JIhmKgBKsWUN.jpg",
+      "format": "TV",
+      "status": "FINISHED",
+      "episodes": 24,
+      "duration": 24,
+      "season": "SPRING",
+      "seasonYear": 2011,
+      "averageScore": 89,
+      "meanScore": 89,
+      "popularity": 604514,
+      "genres": [
+        "Drama",
+        "Psychological",
+        "Sci-Fi",
+        "Thriller"
+      ],
+      "synonyms": [
+        "S;G",
+        "\u05e1\u05d8\u05d9\u05d9\u05e0\u05e1;\u05d2\u05d9\u05d9\u05d8",
+        "\u547d\u8fd0\u77f3\u4e4b\u95e8",
+        "\u0412\u0440\u0430\u0442\u0430;\u0428\u0442\u0435\u0439\u043d\u0430"
+      ],
+      "description": "Self-proclaimed mad scientist Okabe Rintarou lives in a small room in Akihabara, where he invents \"future gadgets\" with fellow lab members Shiina Mayuri, his air-headed childhood friend, and Hashida Itaru, an otaku hacker. The three pass the time by tinkering with their latest creation, a \"Phone Microwave\" that can be controlled through text messages. \n<br><br>\nThe lab members soon face a string of mysterious incidents that lead to a game-changing discovery: the Phone Microwave can send emails to the past and thus alter history. Adapted from the critically acclaimed visual novel by 5pb. and Nitroplus, Steins;Gate takes Okabe to the depths of scientific theory and human despair as he faces the dire consequences of changing the past.",
+      "nextAiringEpisode": null,
+      "trailer": {
+        "id": "27OZc-ku6is",
+        "site": "youtube",
+        "thumbnail": "https://i.ytimg.com/vi/27OZc-ku6is/hqdefault.jpg"
+      },
+      "studios": {
+        "edges": [
+          {
+            "isMain": false,
+            "node": {
+              "id": 61,
+              "name": "Frontier Works"
+            }
+          },
+          {
+            "isMain": false,
+            "node": {
+              "id": 102,
+              "name": "Funimation"
+            }
+          },
+          {
+            "isMain": false,
+            "node": {
+              "id": 108,
+              "name": "Media Factory"
+            }
+          },
+          {
+            "isMain": false,
+            "node": {
+              "id": 166,
+              "name": "Movic"
+            }
+          },
+          {
+            "isMain": false,
+            "node": {
+              "id": 238,
+              "name": "AT-X"
+            }
+          },
+          {
+            "isMain": true,
+            "node": {
+              "id": 314,
+              "name": "WHITE FOX"
+            }
+          },
+          {
+            "isMain": false,
+            "node": {
+              "id": 352,
+              "name": "Kadokawa Pictures Japan"
+            }
+          },
+          {
+            "isMain": false,
+            "node": {
+              "id": 459,
+              "name": "Nitroplus"
+            }
+          }
+        ],
+        "nodes": [
+          {
+            "id": 61,
+            "name": "Frontier Works"
+          },
+          {
+            "id": 102,
+            "name": "Funimation"
+          },
+          {
+            "id": 108,
+            "name": "Media Factory"
+          },
+          {
+            "id": 166,
+            "name": "Movic"
+          },
+          {
+            "id": 238,
+            "name": "AT-X"
+          },
+          {
+            "id": 314,
+            "name": "WHITE FOX"
+          },
+          {
+            "id": 352,
+            "name": "Kadokawa Pictures Japan"
+          },
+          {
+            "id": 459,
+            "name": "Nitroplus"
+          }
+        ]
+      },
+      "relations": {
+        "edges": [
+          {
+            "relationType": "SEQUEL",
+            "node": {
+              "id": 10863,
+              "idMal": 10863,
+              "type": "ANIME",
+              "title": {
+                "romaji": "Steins;Gate: Oukoubakko no Poriomania",
+                "english": "Steins;Gate: Egoistic Poriomania",
+                "native": "\u30b7\u30e5\u30bf\u30a4\u30f3\u30ba\u30fb\u30b2\u30fc\u30c8 \u6a2a\u884c\u8dcb\u6248\u306e\u30dd\u30ea\u30aa\u30de\u30cb\u30a2"
+              },
+              "coverImage": {
+                "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx10863-V6oW2kN8bBYf.png",
+                "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx10863-V6oW2kN8bBYf.png"
+              },
+              "format": "OVA",
+              "status": "FINISHED",
+              "episodes": 1,
+              "season": "WINTER",
+              "seasonYear": 2012,
+              "averageScore": 81,
+              "isAdult": false
+            }
+          },
+          {
+            "relationType": "SIDE_STORY",
+            "node": {
+              "id": 20907,
+              "idMal": 27957,
+              "type": "ANIME",
+              "title": {
+                "romaji": "Steins;Gate: Soumei Eichi no Cognitive Computing",
+                "english": null,
+                "native": "Steins;Gate \u8061\u660e\u53e1\u667a\u306e\u30b3\u30b0\u30cb\u30c6\u30a3\u30d6\u30fb\u30b3\u30f3\u30d4\u30e5\u30fc\u30c6\u30a3\u30f3\u30b0"
+              },
+              "coverImage": {
+                "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20907-Pl4YwH8RopKT.jpg",
+                "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx20907-Pl4YwH8RopKT.jpg"
+              },
+              "format": "ONA",
+              "status": "FINISHED",
+              "episodes": 4,
+              "season": "FALL",
+              "seasonYear": 2014,
+              "averageScore": 72,
+              "isAdult": false
+            }
+          },
+          {
+            "relationType": "ALTERNATIVE",
+            "node": {
+              "id": 21624,
+              "idMal": 32188,
+              "type": "ANIME",
+              "title": {
+                "romaji": "Steins;Gate: Kyoukaimenjou no Missing Link - Divide By Zero",
+                "english": "Steins;Gate 0: 23\u03b2 -Divide by Zero-",
+                "native": "\u30b7\u30e5\u30bf\u30a4\u30f3\u30ba\u30fb\u30b2\u30fc\u30c8 \u5883\u754c\u9762\u4e0a\u306e\u30df\u30c3\u30b7\u30f3\u30b0\u30ea\u30f3\u30af -Divide By Zero-"
+              },
+              "coverImage": {
+                "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21624-szbmwyC3sJos.jpg",
+                "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx21624-szbmwyC3sJos.jpg"
+              },
+              "format": "OVA",
+              "status": "FINISHED",
+              "episodes": 1,
+              "season": "FALL",
+              "seasonYear": 2015,
+              "averageScore": 81,
+              "isAdult": false
+            }
+          },
+          {
+            "relationType": "ALTERNATIVE",
+            "node": {
+              "id": 47517,
+              "idMal": 17517,
+              "type": "MANGA",
+              "title": {
+                "romaji": "Steins;Gate",
+                "english": "Steins;Gate",
+                "native": "\u30b7\u30e5\u30bf\u30a4\u30f3\u30ba\u30fb\u30b2\u30fc\u30c8"
+              },
+              "coverImage": {
+                "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx47517-OEsETEU5ji56.jpg",
+                "large": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx47517-OEsETEU5ji56.jpg"
+              },
+              "format": "MANGA",
+              "status": "FINISHED",
+              "episodes": null,
+              "season": null,
+              "seasonYear": null,
+              "averageScore": 77,
+              "isAdult": false
+            }
+          },
+          {
+            "relationType": "SIDE_STORY",
+            "node": {
+              "id": 11577,
+              "idMal": 11577,
+              "type": "ANIME",
+              "title": {
+                "romaji": "Steins;Gate: Fuka Ryouiki no D\u00e9j\u00e0 vu",
+                "english": "Steins;Gate The Movie \u2013 Load Region of D\u00e9j\u00e0 Vu",
+                "native": "\u5287\u5834\u7248 \u30b7\u30e5\u30bf\u30a4\u30f3\u30ba\u30b2\u30fc\u30c8 \u8ca0\u8377\u9818\u57df\u306e\u30c7\u30b8\u30e3\u30f4"
+              },
+              "coverImage": {
+                "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx11577-rhqsxLOAge4f.png",
+                "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx11577-rhqsxLOAge4f.png"
+              },
+              "format": "MOVIE",
+              "status": "FINISHED",
+              "episodes": 1,
+              "season": "SPRING",
+              "seasonYear": 2013,
+              "averageScore": 82,
+              "isAdult": false
+            }
+          },
+          {
+            "relationType": "ALTERNATIVE",
+            "node": {
+              "id": 58897,
+              "idMal": 28897,
+              "type": "MANGA",
+              "title": {
+                "romaji": "Steins;Gate: Shijou Saikyou no Slight Fever",
+                "english": null,
+                "native": "STEINS;GATE \u53f2\u4e0a\u6700\u5f37\u306e\u30b9\u30e9\u30a4\u30c8\u30d5\u30a3\u30fc\u30d0\u30fc"
+              },
+              "coverImage": {
+                "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx58897-IaGiXB18qScN.jpg",
+                "large": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx58897-IaGiXB18qScN.jpg"
+              },
+              "format": "MANGA",
+              "status": "FINISHED",
+              "episodes": null,
+              "season": null,
+              "seasonYear": null,
+              "averageScore": 65,
+              "isAdult": false
+            }
+          },
+          {
+            "relationType": "ALTERNATIVE",
+            "node": {
+              "id": 127015,
+              "idMal": null,
+              "type": "MANGA",
+              "title": {
+                "romaji": "STEINS;GATE: Enkan Rensa no Uroborosu",
+                "english": null,
+                "native": "STEINS;GATE\u2500\u30b7\u30e5\u30bf\u30a4\u30f3\u30ba\u30b2\u30fc\u30c8- \u5186\u74b0\u9023\u9396\u306e\u30a6\u30ed\u30dc\u30ed\u30b9"
+              },
+              "coverImage": {
+                "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx127015-aGXlaSUjY3Yx.jpg",
+                "large": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx127015-aGXlaSUjY3Yx.jpg"
+              },
+              "format": "NOVEL",
+              "status": "FINISHED",
+              "episodes": null,
+              "season": null,
+              "seasonYear": null,
+              "averageScore": null,
+              "isAdult": false
+            }
+          },
+          {
+            "relationType": "CHARACTER",
+            "node": {
+              "id": 10519,
+              "idMal": 10519,
+              "type": "ANIME",
+              "title": {
+                "romaji": "Mahou Shoujo Sonico\u2606Magica",
+                "english": "Puella Magi Sonico Magica",
+                "native": "\u9b54\u6cd5\u5c11\u5973\u305d\u306b\u5b50\u2606\u30de\u30ae\u30ab"
+              },
+              "coverImage": {
+                "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/10519.jpg",
+                "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/10519.jpg"
+              },
+              "format": "ONA",
+              "status": "FINISHED",
+              "episodes": 1,
+              "season": "SPRING",
+              "seasonYear": 2011,
+              "averageScore": 54,
+              "isAdult": false
+            }
+          },
+          {
+            "relationType": "CHARACTER",
+            "node": {
+              "id": 91997,
+              "idMal": 74345,
+              "type": "MANGA",
+              "title": {
+                "romaji": "Steins;Gate: Hoshikuzu no Duplet",
+                "english": null,
+                "native": "STEINS;GATE \u661f\u5c51\u306e\u30c7\u30e5\u30d7\u30ec\u30c3\u30c8"
+              },
+              "coverImage": {
+                "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx91997-ceQx220bSx25.png",
+                "large": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx91997-ceQx220bSx25.png"
+              },
+              "format": "MANGA",
+              "status": "FINISHED",
+              "episodes": null,
+              "season": null,
+              "seasonYear": null,
+              "averageScore": null,
+              "isAdult": false
+            }
+          },
+          {
+            "relationType": "OTHER",
+            "node": {
+              "id": 4975,
+              "idMal": 4975,
+              "type": "ANIME",
+              "title": {
+                "romaji": "Ch\u00e4oS;HEAd",
+                "english": "Ch\u00e4oS;HEAd",
+                "native": "\u30ab\u30aa\u30b9\u30d8\u30c3\u30c9"
+              },
+              "coverImage": {
+                "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx4975-89ESCZZNG4yZ.jpg",
+                "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx4975-89ESCZZNG4yZ.jpg"
+              },
+              "format": "TV",
+              "status": "FINISHED",
+              "episodes": 12,
+              "season": "FALL",
+              "seasonYear": 2008,
+              "averageScore": 57,
+              "isAdult": false
+            }
+          },
+          {
+            "relationType": "OTHER",
+            "node": {
+              "id": 13599,
+              "idMal": 13599,
+              "type": "ANIME",
+              "title": {
+                "romaji": "Robotics;Notes",
+                "english": "Robotics;Notes",
+                "native": "Robotics;Notes"
+              },
+              "coverImage": {
+                "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/nx13599-jpZpumSDPJM0.jpg",
+                "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/nx13599-jpZpumSDPJM0.jpg"
+              },
+              "format": "TV",
+              "status": "FINISHED",
+              "episodes": 22,
+              "season": "FALL",
+              "seasonYear": 2012,
+              "averageScore": 70,
+              "isAdult": false
+            }
+          },
+          {
+            "relationType": "OTHER",
+            "node": {
+              "id": 21708,
+              "idMal": 32962,
+              "type": "ANIME",
+              "title": {
+                "romaji": "Occultic;Nine",
+                "english": "Occultic;Nine",
+                "native": "Occultic;Nine -\u30aa\u30ab\u30eb\u30c6\u30a3\u30c3\u30af\u30fb\u30ca\u30a4\u30f3-"
+              },
+              "coverImage": {
+                "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21708-al2koHBxr8du.jpg",
+                "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx21708-al2koHBxr8du.jpg"
+              },
+              "format": "TV",
+              "status": "FINISHED",
+              "episodes": 12,
+              "season": "FALL",
+              "seasonYear": 2016,
+              "averageScore": 65,
+              "isAdult": false
+            }
+          }
+        ]
+      },
+      "recommendations": {
+        "nodes": [
+          {
+            "rating": 1931,
+            "mediaRecommendation": {
+              "id": 21234,
+              "idMal": 31043,
+              "type": "ANIME",
+              "title": {
+                "romaji": "Boku dake ga Inai Machi",
+                "english": "ERASED",
+                "native": "\u50d5\u3060\u3051\u304c\u3044\u306a\u3044\u8857"
+              },
+              "coverImage": {
+                "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21234-XmqW39aQ9o7O.jpg",
+                "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx21234-XmqW39aQ9o7O.jpg"
+              },
+              "format": "TV",
+              "status": "FINISHED",
+              "episodes": 12,
+              "season": "WINTER",
+              "seasonYear": 2016,
+              "averageScore": 81,
+              "isAdult": false
+            }
+          },
+          {
+            "rating": 1658,
+            "mediaRecommendation": {
+              "id": 21355,
+              "idMal": 31240,
+              "type": "ANIME",
+              "title": {
+                "romaji": "Re:Zero kara Hajimeru Isekai Seikatsu",
+                "english": "Re:ZERO -Starting Life in Another World-",
+                "native": "Re:\u30bc\u30ed\u304b\u3089\u59cb\u3081\u308b\u7570\u4e16\u754c\u751f\u6d3b"
+              },
+              "coverImage": {
+                "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21355-wRVUrGxpvIQQ.jpg",
+                "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx21355-wRVUrGxpvIQQ.jpg"
+              },
+              "format": "TV",
+              "status": "FINISHED",
+              "episodes": 25,
+              "season": "SPRING",
+              "seasonYear": 2016,
+              "averageScore": 81,
+              "isAdult": false
+            }
+          },
+          {
+            "rating": 616,
+            "mediaRecommendation": {
+              "id": 129201,
+              "idMal": 47194,
+              "type": "ANIME",
+              "title": {
+                "romaji": "Summer Time Render",
+                "english": "Summer Time Rendering",
+                "native": "\u30b5\u30de\u30fc\u30bf\u30a4\u30e0\u30ec\u30f3\u30c0"
+              },
+              "coverImage": {
+                "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx129201-HJBauga2be8I.png",
+                "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx129201-HJBauga2be8I.png"
+              },
+              "format": "TV",
+              "status": "FINISHED",
+              "episodes": 25,
+              "season": "SPRING",
+              "seasonYear": 2022,
+              "averageScore": 83,
+              "isAdult": false
+            }
+          },
+          {
+            "rating": 542,
+            "mediaRecommendation": {
+              "id": 9756,
+              "idMal": 9756,
+              "type": "ANIME",
+              "title": {
+                "romaji": "Mahou Shoujo Madoka\u2606Magica",
+                "english": "Puella Magi Madoka Magica",
+                "native": "\u9b54\u6cd5\u5c11\u5973\u307e\u3069\u304b\u2606\u30de\u30ae\u30ab"
+              },
+              "coverImage": {
+                "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx9756-QnUGwlwwnsuN.jpg",
+                "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx9756-QnUGwlwwnsuN.jpg"
+              },
+              "format": "TV",
+              "status": "FINISHED",
+              "episodes": 12,
+              "season": "WINTER",
+              "seasonYear": 2011,
+              "averageScore": 83,
+              "isAdult": false
+            }
+          },
+          {
+            "rating": 472,
+            "mediaRecommendation": {
+              "id": 108632,
+              "idMal": 39587,
+              "type": "ANIME",
+              "title": {
+                "romaji": "Re:Zero kara Hajimeru Isekai Seikatsu 2nd Season",
+                "english": "Re:ZERO -Starting Life in Another World- Season 2",
+                "native": "Re:\u30bc\u30ed\u304b\u3089\u59cb\u3081\u308b\u7570\u4e16\u754c\u751f\u6d3b 2nd Season"
+              },
+              "coverImage": {
+                "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx108632-lQWnmw7XaNOK.jpg",
+                "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx108632-lQWnmw7XaNOK.jpg"
+              },
+              "format": "TV",
+              "status": "FINISHED",
+              "episodes": 13,
+              "season": "SUMMER",
+              "seasonYear": 2020,
+              "averageScore": 83,
+              "isAdult": false
+            }
+          },
+          {
+            "rating": 379,
+            "mediaRecommendation": {
+              "id": 128546,
+              "idMal": 46095,
+              "type": "ANIME",
+              "title": {
+                "romaji": "Vivy: Fluorite Eye\u2019s Song",
+                "english": "Vivy -Fluorite Eye's Song-",
+                "native": "Vivy -Fluorite Eye\u2019s Song-"
+              },
+              "coverImage": {
+                "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx128546-UIwyhuhjxmL0.jpg",
+                "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx128546-UIwyhuhjxmL0.jpg"
+              },
+              "format": "TV",
+              "status": "FINISHED",
+              "episodes": 13,
+              "season": "SPRING",
+              "seasonYear": 2021,
+              "averageScore": 82,
+              "isAdult": false
+            }
+          },
+          {
+            "rating": 369,
+            "mediaRecommendation": {
+              "id": 126403,
+              "idMal": 44074,
+              "type": "ANIME",
+              "title": {
+                "romaji": "Shiguang Dailiren",
+                "english": "Link Click",
+                "native": "\u65f6\u5149\u4ee3\u7406\u4eba"
+              },
+              "coverImage": {
+                "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx126403-BfVSRzWUtVFW.png",
+                "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx126403-BfVSRzWUtVFW.png"
+              },
+              "format": "ONA",
+              "status": "FINISHED",
+              "episodes": 11,
+              "season": null,
+              "seasonYear": null,
+              "averageScore": 86,
+              "isAdult": false
+            }
+          },
+          {
+            "rating": 320,
+            "mediaRecommendation": {
+              "id": 120120,
+              "idMal": 42249,
+              "type": "ANIME",
+              "title": {
+                "romaji": "Tokyo Revengers",
+                "english": "Tokyo Revengers",
+                "native": "\u6771\u4eac\u30ea\u30d9\u30f3\u30b8\u30e3\u30fc\u30ba"
+              },
+              "coverImage": {
+                "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx120120-cWDmnmeEntSe.jpg",
+                "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx120120-cWDmnmeEntSe.jpg"
+              },
+              "format": "TV",
+              "status": "FINISHED",
+              "episodes": 24,
+              "season": "SPRING",
+              "seasonYear": 2021,
+              "averageScore": 77,
+              "isAdult": false
+            }
+          },
+          {
+            "rating": 309,
+            "mediaRecommendation": {
+              "id": 21127,
+              "idMal": 30484,
+              "type": "ANIME",
+              "title": {
+                "romaji": "Steins;Gate 0",
+                "english": "Steins;Gate 0",
+                "native": "\u30b7\u30e5\u30bf\u30a4\u30f3\u30ba\u30fb\u30b2\u30fc\u30c8 \u30bc\u30ed"
+              },
+              "coverImage": {
+                "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21127-7ARWZkDXKiiD.jpg",
+                "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx21127-7ARWZkDXKiiD.jpg"
+              },
+              "format": "TV",
+              "status": "FINISHED",
+              "episodes": 23,
+              "season": "SPRING",
+              "seasonYear": 2018,
+              "averageScore": 84,
+              "isAdult": false
+            }
+          },
+          {
+            "rating": 272,
+            "mediaRecommendation": {
+              "id": 119661,
+              "idMal": 42203,
+              "type": "ANIME",
+              "title": {
+                "romaji": "Re:Zero kara Hajimeru Isekai Seikatsu 2nd Season Part 2",
+                "english": "Re:ZERO -Starting Life in Another World- Season 2 Part 2",
+                "native": "Re:\u30bc\u30ed\u304b\u3089\u59cb\u3081\u308b\u7570\u4e16\u754c\u751f\u6d3b 2nd Season Part 2"
+              },
+              "coverImage": {
+                "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx119661-GDbUZxrZMz01.png",
+                "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx119661-GDbUZxrZMz01.png"
+              },
+              "format": "TV",
+              "status": "FINISHED",
+              "episodes": 12,
+              "season": "WINTER",
+              "seasonYear": 2021,
+              "averageScore": 84,
+              "isAdult": false
+            }
+          },
+          {
+            "rating": 257,
+            "mediaRecommendation": {
+              "id": 104157,
+              "idMal": 38329,
+              "type": "ANIME",
+              "title": {
+                "romaji": "Seishun Buta Yarou wa Yumemiru Shoujo no Yume wo Minai",
+                "english": "Rascal Does Not Dream of a Dreaming Girl",
+                "native": "\u9752\u6625\u30d6\u30bf\u91ce\u90ce\u306f\u3086\u3081\u307f\u308b\u5c11\u5973\u306e\u5922\u3092\u898b\u306a\u3044"
+              },
+              "coverImage": {
+                "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx104157-rk99XI56PaIC.jpg",
+                "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx104157-rk99XI56PaIC.jpg"
+              },
+              "format": "MOVIE",
+              "status": "FINISHED",
+              "episodes": 1,
+              "season": "SPRING",
+              "seasonYear": 2019,
+              "averageScore": 84,
+              "isAdult": false
+            }
+          },
+          {
+            "rating": 223,
+            "mediaRecommendation": {
+              "id": 1210,
+              "idMal": 1210,
+              "type": "ANIME",
+              "title": {
+                "romaji": "NHK ni Youkoso!",
+                "english": "Welcome to the N-H-K",
+                "native": "N\u30fbH\u30fbK\u306b\u3088\u3046\u3053\u305d\uff01"
+              },
+              "coverImage": {
+                "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx1210-2XotjcgqdcaX.jpg",
+                "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx1210-2XotjcgqdcaX.jpg"
+              },
+              "format": "TV",
+              "status": "FINISHED",
+              "episodes": 24,
+              "season": "SUMMER",
+              "seasonYear": 2006,
+              "averageScore": 82,
+              "isAdult": false
+            }
+          },
+          {
+            "rating": 191,
+            "mediaRecommendation": {
+              "id": 189046,
+              "idMal": 61316,
+              "type": "ANIME",
+              "title": {
+                "romaji": "Re:Zero kara Hajimeru Isekai Seikatsu 4th Season",
+                "english": "Re:ZERO -Starting Life in Another World- Season 4",
+                "native": "Re:\u30bc\u30ed\u304b\u3089\u59cb\u3081\u308b\u7570\u4e16\u754c\u751f\u6d3b 4th season"
+              },
+              "coverImage": {
+                "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx189046-yaHWtS5FII46.jpg",
+                "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx189046-yaHWtS5FII46.jpg"
+              },
+              "format": "TV",
+              "status": "FINISHED",
+              "episodes": 19,
+              "season": "SPRING",
+              "seasonYear": 2026,
+              "averageScore": 90,
+              "isAdult": false
+            }
+          },
+          {
+            "rating": 152,
+            "mediaRecommendation": {
+              "id": 163134,
+              "idMal": 54857,
+              "type": "ANIME",
+              "title": {
+                "romaji": "Re:Zero kara Hajimeru Isekai Seikatsu 3rd Season",
+                "english": "Re:ZERO -Starting Life in Another World- Season 3",
+                "native": "Re:\u30bc\u30ed\u304b\u3089\u59cb\u3081\u308b\u7570\u4e16\u754c\u751f\u6d3b 3rd season"
+              },
+              "coverImage": {
+                "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx163134-yieRFbvUOH9a.jpg",
+                "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx163134-yieRFbvUOH9a.jpg"
+              },
+              "format": "TV",
+              "status": "FINISHED",
+              "episodes": 16,
+              "season": "FALL",
+              "seasonYear": 2024,
+              "averageScore": 84,
+              "isAdult": false
+            }
+          },
+          {
+            "rating": 112,
+            "mediaRecommendation": {
+              "id": 7311,
+              "idMal": 7311,
+              "type": "ANIME",
+              "title": {
+                "romaji": "Suzumiya Haruhi no Shoushitsu",
+                "english": "The Disappearance of Haruhi Suzumiya",
+                "native": "\u6dbc\u5bae\u30cf\u30eb\u30d2\u306e\u6d88\u5931"
+              },
+              "coverImage": {
+                "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx7311-9Mfc1YRHwCCW.jpg",
+                "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx7311-9Mfc1YRHwCCW.jpg"
+              },
+              "format": "MOVIE",
+              "status": "FINISHED",
+              "episodes": 1,
+              "season": "WINTER",
+              "seasonYear": 2010,
+              "averageScore": 86,
+              "isAdult": false
+            }
+          },
+          {
+            "rating": 88,
+            "mediaRecommendation": {
+              "id": 1889,
+              "idMal": 1889,
+              "type": "ANIME",
+              "title": {
+                "romaji": "Higurashi no Naku Koro ni Kai",
+                "english": "When They Cry Kai",
+                "native": "\u3072\u3050\u3089\u3057\u306e\u306a\u304f\u9803\u306b\u89e3"
+              },
+              "coverImage": {
+                "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx1889-NqhWV3QwBXZl.jpg",
+                "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx1889-NqhWV3QwBXZl.jpg"
+              },
+              "format": "TV",
+              "status": "FINISHED",
+              "episodes": 24,
+              "season": "SUMMER",
+              "seasonYear": 2007,
+              "averageScore": 80,
+              "isAdult": false
+            }
+          },
+          {
+            "rating": 73,
+            "mediaRecommendation": {
+              "id": 13599,
+              "idMal": 13599,
+              "type": "ANIME",
+              "title": {
+                "romaji": "Robotics;Notes",
+                "english": "Robotics;Notes",
+                "native": "Robotics;Notes"
+              },
+              "coverImage": {
+                "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/nx13599-jpZpumSDPJM0.jpg",
+                "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/nx13599-jpZpumSDPJM0.jpg"
+              },
+              "format": "TV",
+              "status": "FINISHED",
+              "episodes": 22,
+              "season": "FALL",
+              "seasonYear": 2012,
+              "averageScore": 70,
+              "isAdult": false
+            }
+          },
+          {
+            "rating": 63,
+            "mediaRecommendation": {
+              "id": 2236,
+              "idMal": 2236,
+              "type": "ANIME",
+              "title": {
+                "romaji": "Toki wo Kakeru Shoujo",
+                "english": "The Girl Who Leapt Through Time",
+                "native": "\u6642\u3092\u304b\u3051\u308b\u5c11\u5973"
+              },
+              "coverImage": {
+                "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx2236-tH5fWFkHyVGg.png",
+                "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx2236-tH5fWFkHyVGg.png"
+              },
+              "format": "MOVIE",
+              "status": "FINISHED",
+              "episodes": 1,
+              "season": "SUMMER",
+              "seasonYear": 2006,
+              "averageScore": 78,
+              "isAdult": false
+            }
+          },
+          {
+            "rating": 57,
+            "mediaRecommendation": {
+              "id": 21708,
+              "idMal": 32962,
+              "type": "ANIME",
+              "title": {
+                "romaji": "Occultic;Nine",
+                "english": "Occultic;Nine",
+                "native": "Occultic;Nine -\u30aa\u30ab\u30eb\u30c6\u30a3\u30c3\u30af\u30fb\u30ca\u30a4\u30f3-"
+              },
+              "coverImage": {
+                "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21708-al2koHBxr8du.jpg",
+                "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx21708-al2koHBxr8du.jpg"
+              },
+              "format": "TV",
+              "status": "FINISHED",
+              "episodes": 12,
+              "season": "FALL",
+              "seasonYear": 2016,
+              "averageScore": 65,
+              "isAdult": false
+            }
+          },
+          {
+            "rating": 51,
+            "mediaRecommendation": {
+              "id": 934,
+              "idMal": 934,
+              "type": "ANIME",
+              "title": {
+                "romaji": "Higurashi no Naku Koro ni",
+                "english": "When They Cry",
+                "native": "\u3072\u3050\u3089\u3057\u306e\u306a\u304f\u9803\u306b"
+              },
+              "coverImage": {
+                "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx934-wjMlVEl4CWwg.jpg",
+                "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx934-wjMlVEl4CWwg.jpg"
+              },
+              "format": "TV",
+              "status": "FINISHED",
+              "episodes": 26,
+              "season": "SPRING",
+              "seasonYear": 2006,
+              "averageScore": 76,
+              "isAdult": false
+            }
+          },
+          {
+            "rating": 50,
+            "mediaRecommendation": {
+              "id": 4382,
+              "idMal": 4382,
+              "type": "ANIME",
+              "title": {
+                "romaji": "Suzumiya Haruhi no Yuuutsu (2009)",
+                "english": "The Melancholy of Haruhi Suzumiya (2009)",
+                "native": "\u6dbc\u5bae\u30cf\u30eb\u30d2\u306e\u6182\u9b31"
+              },
+              "coverImage": {
+                "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx4382-ojMWjGFfJFmN.png",
+                "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx4382-ojMWjGFfJFmN.png"
+              },
+              "format": "TV",
+              "status": "FINISHED",
+              "episodes": 28,
+              "season": "SPRING",
+              "seasonYear": 2009,
+              "averageScore": 72,
+              "isAdult": false
+            }
+          },
+          {
+            "rating": 48,
+            "mediaRecommendation": {
+              "id": 1535,
+              "idMal": 1535,
+              "type": "ANIME",
+              "title": {
+                "romaji": "DEATH NOTE",
+                "english": "Death Note",
+                "native": "DEATH NOTE"
+              },
+              "coverImage": {
+                "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx1535-kUgkcrfOrkUM.jpg",
+                "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx1535-kUgkcrfOrkUM.jpg"
+              },
+              "format": "TV",
+              "status": "FINISHED",
+              "episodes": 37,
+              "season": "FALL",
+              "seasonYear": 2006,
+              "averageScore": 84,
+              "isAdult": false
+            }
+          },
+          {
+            "rating": 44,
+            "mediaRecommendation": {
+              "id": 4975,
+              "idMal": 4975,
+              "type": "ANIME",
+              "title": {
+                "romaji": "Ch\u00e4oS;HEAd",
+                "english": "Ch\u00e4oS;HEAd",
+                "native": "\u30ab\u30aa\u30b9\u30d8\u30c3\u30c9"
+              },
+              "coverImage": {
+                "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx4975-89ESCZZNG4yZ.jpg",
+                "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx4975-89ESCZZNG4yZ.jpg"
+              },
+              "format": "TV",
+              "status": "FINISHED",
+              "episodes": 12,
+              "season": "FALL",
+              "seasonYear": 2008,
+              "averageScore": 57,
+              "isAdult": false
+            }
+          },
+          {
+            "rating": 39,
+            "mediaRecommendation": {
+              "id": 849,
+              "idMal": 849,
+              "type": "ANIME",
+              "title": {
+                "romaji": "Suzumiya Haruhi no Yuuutsu",
+                "english": "The Melancholy of Haruhi Suzumiya",
+                "native": "\u6dbc\u5bae\u30cf\u30eb\u30d2\u306e\u6182\u9b31"
+              },
+              "coverImage": {
+                "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx849-wQM3GqLvl62P.png",
+                "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx849-wQM3GqLvl62P.png"
+              },
+              "format": "TV",
+              "status": "FINISHED",
+              "episodes": 14,
+              "season": "SPRING",
+              "seasonYear": 2006,
+              "averageScore": 76,
+              "isAdult": false
+            }
+          },
+          {
+            "rating": 34,
+            "mediaRecommendation": {
+              "id": 13601,
+              "idMal": 13601,
+              "type": "ANIME",
+              "title": {
+                "romaji": "PSYCHO-PASS",
+                "english": "PSYCHO-PASS",
+                "native": "PSYCHO-PASS \u30b5\u30a4\u30b3\u30d1\u30b9"
+              },
+              "coverImage": {
+                "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx13601-i42VFuHpqEOJ.jpg",
+                "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx13601-i42VFuHpqEOJ.jpg"
+              },
+              "format": "TV",
+              "status": "FINISHED",
+              "episodes": 22,
+              "season": "FALL",
+              "seasonYear": 2012,
+              "averageScore": 81,
+              "isAdult": false
+            }
+          }
+        ]
+      }
+    }
+  }
+}

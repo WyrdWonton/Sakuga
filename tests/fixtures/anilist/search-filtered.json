@@ -1,0 +1,64 @@
+{
+  "document": "query ($page: Int, $perPage: Int, $search: String, $sort: [MediaSort!], $genre_in: [String!], $season: MediaSeason, $seasonYear: Int, $format_in: [MediaFormat!], $status_in: [MediaStatus!]) {\n  Page(page: $page, perPage: $perPage) {\n    pageInfo { hasNextPage }\n    media(type: ANIME, isAdult: false, search: $search, sort: $sort, genre_in: $genre_in, season: $season, seasonYear: $seasonYear, format_in: $format_in, status_in: $status_in) { \n  id\n  idMal\n  isAdult\n  type\n  title { romaji english native }\n  coverImage { extraLarge large medium }\n  format\n  status\n  episodes\n  duration\n  season\n  seasonYear\n  averageScore\n  popularity\n  genres\n  nextAiringEpisode { airingAt timeUntilAiring episode }\n }\n  }\n}",
+  "variables": {
+    "page": 1,
+    "perPage": 6,
+    "search": "attack on titan",
+    "sort": [
+      "POPULARITY_DESC"
+    ],
+    "genre_in": [
+      "Action"
+    ],
+    "season": "SPRING",
+    "seasonYear": 2013,
+    "format_in": [
+      "TV"
+    ],
+    "status_in": [
+      "FINISHED"
+    ]
+  },
+  "response": {
+    "data": {
+      "Page": {
+        "pageInfo": {
+          "hasNextPage": false
+        },
+        "media": [
+          {
+            "id": 16498,
+            "idMal": 16498,
+            "isAdult": false,
+            "type": "ANIME",
+            "title": {
+              "romaji": "Shingeki no Kyojin",
+              "english": "Attack on Titan",
+              "native": "進撃の巨人"
+            },
+            "coverImage": {
+              "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx16498-buvcRTBx4NSm.jpg",
+              "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx16498-buvcRTBx4NSm.jpg",
+              "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx16498-buvcRTBx4NSm.jpg"
+            },
+            "format": "TV",
+            "status": "FINISHED",
+            "episodes": 25,
+            "duration": 24,
+            "season": "SPRING",
+            "seasonYear": 2013,
+            "averageScore": 85,
+            "popularity": 1075085,
+            "genres": [
+              "Action",
+              "Drama",
+              "Fantasy",
+              "Mystery"
+            ],
+            "nextAiringEpisode": null
+          }
+        ]
+      }
+    }
+  }
+}

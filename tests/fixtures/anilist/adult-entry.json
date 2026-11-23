@@ -1,0 +1,730 @@
+{
+  "data": {
+    "Media": {
+      "id": 113425,
+      "idMal": 40750,
+      "title": {
+        "romaji": "Kaifuku Jutsushi no Yarinaoshi",
+        "english": "Redo of Healer",
+        "native": "回復術士のやり直し"
+      },
+      "format": "TV",
+      "status": "FINISHED",
+      "episodes": 12,
+      "duration": 24,
+      "season": "WINTER",
+      "seasonYear": 2021,
+      "averageScore": 57,
+      "meanScore": 57,
+      "popularity": 150408,
+      "genres": [
+        "Action",
+        "Adventure",
+        "Ecchi",
+        "Fantasy"
+      ],
+      "synonyms": [
+        "回复术士的重启人生",
+        "La Venganza del Sanador"
+      ],
+      "description": "In a dark world of monsters, adventurers and mages, some of the most gifted healers are subjugated to brute force even by the hands of their compatriots. But one mage, Keyaru, gains the ability to rewind time, turn the tables and right all wrongs.<br>\n<br>\n(Source: Sentai Filmworks)<br>\n<br>\n<i>Note: This anime was aired at three broadcast censorship levels: a TV version, a streaming-exclusive \"Redo\" version, and an uncensored \"Complete Healing\" version, also translated as \"Complete Recovery,\" shown on AT-X.</i>",
+      "coverImage": {
+        "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx113425-tYGRUa5pgZje.jpg",
+        "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx113425-tYGRUa5pgZje.jpg",
+        "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx113425-tYGRUa5pgZje.jpg",
+        "color": "#1a78d6"
+      },
+      "bannerImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/113425-hcwuSZsuYMtt.jpg",
+      "nextAiringEpisode": null,
+      "trailer": {
+        "id": "dLwpj-sjnho",
+        "site": "youtube",
+        "thumbnail": "https://i.ytimg.com/vi/dLwpj-sjnho/hqdefault.jpg"
+      },
+      "studios": {
+        "edges": [
+          {
+            "isMain": true,
+            "node": {
+              "id": 120,
+              "name": "TNK"
+            }
+          },
+          {
+            "isMain": false,
+            "node": {
+              "id": 376,
+              "name": "Sentai Filmworks"
+            }
+          },
+          {
+            "isMain": false,
+            "node": {
+              "id": 6698,
+              "name": "KADOKAWA"
+            }
+          },
+          {
+            "isMain": false,
+            "node": {
+              "id": 6158,
+              "name": "Glovision"
+            }
+          },
+          {
+            "isMain": false,
+            "node": {
+              "id": 6679,
+              "name": "Docomo Anime Store"
+            }
+          },
+          {
+            "isMain": false,
+            "node": {
+              "id": 104,
+              "name": "Lantis"
+            }
+          },
+          {
+            "isMain": false,
+            "node": {
+              "id": 6313,
+              "name": "Kadokawa Media House"
+            }
+          },
+          {
+            "isMain": false,
+            "node": {
+              "id": 6331,
+              "name": "Bandai Namco Arts"
+            }
+          },
+          {
+            "isMain": false,
+            "node": {
+              "id": 238,
+              "name": "AT-X"
+            }
+          }
+        ],
+        "nodes": [
+          {
+            "id": 120,
+            "name": "TNK"
+          },
+          {
+            "id": 376,
+            "name": "Sentai Filmworks"
+          },
+          {
+            "id": 6698,
+            "name": "KADOKAWA"
+          },
+          {
+            "id": 6158,
+            "name": "Glovision"
+          },
+          {
+            "id": 6679,
+            "name": "Docomo Anime Store"
+          },
+          {
+            "id": 104,
+            "name": "Lantis"
+          },
+          {
+            "id": 6313,
+            "name": "Kadokawa Media House"
+          },
+          {
+            "id": 6331,
+            "name": "Bandai Namco Arts"
+          },
+          {
+            "id": 238,
+            "name": "AT-X"
+          }
+        ]
+      },
+      "isAdult": true,
+      "type": "ANIME",
+      "relations": {
+        "edges": [
+          {
+            "relationType": "ADAPTATION",
+            "isMainStudio": false,
+            "node": {
+              "id": 100231,
+              "idMal": 107279,
+              "title": {
+                "romaji": "Kaifuku Jutsushi no Yarinaoshi: Sokushi Mahou to Skill Copy no Chouetsu Heal",
+                "english": null,
+                "native": "回復術士のやり直し～即死魔法とスキルコピーの超越ヒール～"
+              },
+              "format": "NOVEL",
+              "status": "RELEASING",
+              "episodes": null,
+              "season": null,
+              "seasonYear": null,
+              "averageScore": 62,
+              "coverImage": {
+                "large": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/nx100231-WJxC0vJwIyjm.jpg"
+              }
+            }
+          },
+          {
+            "relationType": "ALTERNATIVE",
+            "isMainStudio": false,
+            "node": {
+              "id": 100476,
+              "idMal": 108197,
+              "title": {
+                "romaji": "Kaifuku Jutsushi no Yarinaoshi",
+                "english": null,
+                "native": "回復術士のやり直し"
+              },
+              "format": "MANGA",
+              "status": "RELEASING",
+              "episodes": null,
+              "season": null,
+              "seasonYear": null,
+              "averageScore": 55,
+              "coverImage": {
+                "large": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx100476-8bBh3TlJt9Pj.jpg"
+              }
+            }
+          }
+        ]
+      },
+      "recommendations": {
+        "nodes": [
+          {
+            "rating": 297,
+            "mediaRecommendation": {
+              "id": 99263,
+              "idMal": 35790,
+              "title": {
+                "romaji": "Tate no Yuusha no Nariagari",
+                "english": "The Rising of the Shield Hero",
+                "native": "盾の勇者の成り上がり"
+              },
+              "format": "TV",
+              "status": "FINISHED",
+              "episodes": 25,
+              "season": "WINTER",
+              "seasonYear": 2019,
+              "averageScore": 76,
+              "coverImage": {
+                "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx99263-LcazQwdlWzMy.jpg"
+              }
+            }
+          },
+          {
+            "rating": 254,
+            "mediaRecommendation": {
+              "id": 101165,
+              "idMal": 37349,
+              "title": {
+                "romaji": "Goblin Slayer",
+                "english": "GOBLIN SLAYER",
+                "native": "ゴブリンスレイヤー"
+              },
+              "format": "TV",
+              "status": "FINISHED",
+              "episodes": 12,
+              "season": "FALL",
+              "seasonYear": 2018,
+              "averageScore": 71,
+              "coverImage": {
+                "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx101165-v5NwPXWPFDuD.jpg"
+              }
+            }
+          },
+          {
+            "rating": 214,
+            "mediaRecommendation": {
+              "id": 100668,
+              "idMal": 36882,
+              "title": {
+                "romaji": "Arifureta Shokugyou de Sekai Saikyou",
+                "english": "Arifureta: From Commonplace to World's Strongest",
+                "native": "ありふれた職業で世界最強"
+              },
+              "format": "TV",
+              "status": "FINISHED",
+              "episodes": 13,
+              "season": "SUMMER",
+              "seasonYear": 2019,
+              "averageScore": 65,
+              "coverImage": {
+                "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx100668-DvOn5bMOt4cy.jpg"
+              }
+            }
+          },
+          {
+            "rating": 115,
+            "mediaRecommendation": {
+              "id": 110270,
+              "idMal": 40010,
+              "title": {
+                "romaji": "Ishuzoku Reviewers",
+                "english": "Interspecies Reviewers",
+                "native": "異種族レビュアーズ"
+              },
+              "format": "TV",
+              "status": "FINISHED",
+              "episodes": 12,
+              "season": "WINTER",
+              "seasonYear": 2020,
+              "averageScore": 72,
+              "coverImage": {
+                "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx110270-4NVRRcffK70k.jpg"
+              }
+            }
+          },
+          {
+            "rating": 5,
+            "mediaRecommendation": {
+              "id": 21378,
+              "idMal": 31845,
+              "title": {
+                "romaji": "Masou Gakuen H×H",
+                "english": "Hybrid x Heart Magias Academy Ataraxia",
+                "native": "魔装学園H×H"
+              },
+              "format": "TV",
+              "status": "FINISHED",
+              "episodes": 12,
+              "season": "SUMMER",
+              "seasonYear": 2016,
+              "averageScore": 56,
+              "coverImage": {
+                "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx21378-83u2Jo9aACxx.jpg"
+              }
+            }
+          },
+          {
+            "rating": 60,
+            "mediaRecommendation": {
+              "id": 20678,
+              "idMal": 23233,
+              "title": {
+                "romaji": "Shinmai Maou no Testament",
+                "english": "The Testament of Sister New Devil",
+                "native": "新妹魔王の契約者"
+              },
+              "format": "TV",
+              "status": "FINISHED",
+              "episodes": 12,
+              "season": "WINTER",
+              "seasonYear": 2015,
+              "averageScore": 63,
+              "coverImage": {
+                "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx20678-58D9Yhi4GcH2.png"
+              }
+            }
+          },
+          {
+            "rating": 14,
+            "mediaRecommendation": {
+              "id": 117448,
+              "idMal": 41623,
+              "title": {
+                "romaji": "Isekai Maou to Shoukan Shoujo no Dorei Majutsu Ω",
+                "english": "How NOT to Summon a Demon Lord Ω",
+                "native": "異世界魔王と召喚少女の奴隷魔術Ω"
+              },
+              "format": "TV",
+              "status": "FINISHED",
+              "episodes": 10,
+              "season": "SPRING",
+              "seasonYear": 2021,
+              "averageScore": 65,
+              "coverImage": {
+                "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx117448-bsPgVDD85sjB.jpg"
+              }
+            }
+          },
+          {
+            "rating": 3,
+            "mediaRecommendation": {
+              "id": 101004,
+              "idMal": 37210,
+              "title": {
+                "romaji": "Isekai Maou to Shoukan Shoujo no Dorei Majutsu",
+                "english": "How NOT to Summon a Demon Lord",
+                "native": "異世界魔王と召喚少女の奴隷魔術"
+              },
+              "format": "TV",
+              "status": "FINISHED",
+              "episodes": 12,
+              "season": "SUMMER",
+              "seasonYear": 2018,
+              "averageScore": 66,
+              "coverImage": {
+                "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx101004-rJLBIWGypbYK.png"
+              }
+            }
+          },
+          {
+            "rating": 2,
+            "mediaRecommendation": {
+              "id": 87480,
+              "idMal": 33712,
+              "title": {
+                "romaji": "BIKINI WARRIORS OVA",
+                "english": "Bikini Warriors OVA",
+                "native": "ビキニ・ウォリアーズ"
+              },
+              "format": "OVA",
+              "status": "FINISHED",
+              "episodes": 6,
+              "season": "FALL",
+              "seasonYear": 2016,
+              "averageScore": 51,
+              "coverImage": {
+                "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/87480-yrlSMyeujL0w.jpg"
+              }
+            }
+          },
+          {
+            "rating": 76,
+            "mediaRecommendation": {
+              "id": 10851,
+              "idMal": 10851,
+              "title": {
+                "romaji": "euphoria",
+                "english": null,
+                "native": "euphoria"
+              },
+              "format": "OVA",
+              "status": "FINISHED",
+              "episodes": 6,
+              "season": "WINTER",
+              "seasonYear": 2011,
+              "averageScore": 53,
+              "coverImage": {
+                "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx10851-FNTzFO5BJfPP.jpg"
+              }
+            }
+          },
+          {
+            "rating": 6,
+            "mediaRecommendation": {
+              "id": 109299,
+              "idMal": 39795,
+              "title": {
+                "romaji": "Ochi Mono RPG Seikishi Luvilias",
+                "english": "Corruption RPG Holy Knight Ruvyrias",
+                "native": "堕ちモノRPG 聖騎士ルヴィリアス"
+              },
+              "format": "OVA",
+              "status": "FINISHED",
+              "episodes": 4,
+              "season": "SUMMER",
+              "seasonYear": 2019,
+              "averageScore": 64,
+              "coverImage": {
+                "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx109299-Zoth6oQpEPBt.jpg"
+              }
+            }
+          },
+          {
+            "rating": 43,
+            "mediaRecommendation": {
+              "id": 20783,
+              "idMal": 25345,
+              "title": {
+                "romaji": "Rance 01: Hikari wo Motomete THE ANIMATION",
+                "english": null,
+                "native": "ランス01 光をもとめて THE ANIMATION"
+              },
+              "format": "OVA",
+              "status": "FINISHED",
+              "episodes": 4,
+              "season": "WINTER",
+              "seasonYear": 2014,
+              "averageScore": 71,
+              "coverImage": {
+                "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx20783-tAGqOxaFFNaO.png"
+              }
+            }
+          },
+          {
+            "rating": 3,
+            "mediaRecommendation": {
+              "id": 12055,
+              "idMal": 12055,
+              "title": {
+                "romaji": "Brandish",
+                "english": null,
+                "native": "Brandish"
+              },
+              "format": "OVA",
+              "status": "FINISHED",
+              "episodes": 2,
+              "season": "SUMMER",
+              "seasonYear": 2012,
+              "averageScore": 63,
+              "coverImage": {
+                "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/nx12055-NOvGwRthhS7j.jpg"
+              }
+            }
+          },
+          {
+            "rating": 8,
+            "mediaRecommendation": {
+              "id": 113417,
+              "idMal": 40746,
+              "title": {
+                "romaji": "Overflow",
+                "english": "Overflow",
+                "native": "おーばーふろぉ"
+              },
+              "format": "ONA",
+              "status": "FINISHED",
+              "episodes": 8,
+              "season": "WINTER",
+              "seasonYear": 2020,
+              "averageScore": 68,
+              "coverImage": {
+                "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx113417-yofUQOwPXWuE.png"
+              }
+            }
+          },
+          {
+            "rating": 1,
+            "mediaRecommendation": {
+              "id": 105606,
+              "idMal": 35926,
+              "title": {
+                "romaji": "Shishunki Sex",
+                "english": null,
+                "native": "思春期セックス"
+              },
+              "format": "OVA",
+              "status": "FINISHED",
+              "episodes": 4,
+              "season": "SPRING",
+              "seasonYear": 2019,
+              "averageScore": 69,
+              "coverImage": {
+                "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx105606-W1PlNAbB5V2m.jpg"
+              }
+            }
+          },
+          {
+            "rating": -2,
+            "mediaRecommendation": {
+              "id": 111319,
+              "idMal": 40337,
+              "title": {
+                "romaji": "Aibeya THE ANIMATION",
+                "english": null,
+                "native": "アイベヤ THE ANIMATION"
+              },
+              "format": "OVA",
+              "status": "FINISHED",
+              "episodes": 1,
+              "season": "FALL",
+              "seasonYear": 2019,
+              "averageScore": 69,
+              "coverImage": {
+                "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx111319-Nv03A87F1mq1.jpg"
+              }
+            }
+          },
+          {
+            "rating": 6,
+            "mediaRecommendation": {
+              "id": 122954,
+              "idMal": 43465,
+              "title": {
+                "romaji": "Ijirare: Fukushuu Sai○",
+                "english": null,
+                "native": "イジラレ ～復讐催○～"
+              },
+              "format": "OVA",
+              "status": "FINISHED",
+              "episodes": 4,
+              "season": "WINTER",
+              "seasonYear": 2021,
+              "averageScore": 71,
+              "coverImage": {
+                "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx122954-kOisr0EF5mRW.jpg"
+              }
+            }
+          },
+          {
+            "rating": 69,
+            "mediaRecommendation": {
+              "id": 127090,
+              "idMal": 44524,
+              "title": {
+                "romaji": "Isekai Meikyuu de Harem wo",
+                "english": "Harem in the Labyrinth of Another World",
+                "native": "異世界迷宮でハーレムを"
+              },
+              "format": "TV",
+              "status": "FINISHED",
+              "episodes": 12,
+              "season": "SUMMER",
+              "seasonYear": 2022,
+              "averageScore": 63,
+              "coverImage": {
+                "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx127090-ftd2rro80kk9.jpg"
+              }
+            }
+          },
+          {
+            "rating": 0,
+            "mediaRecommendation": {
+              "id": 116697,
+              "idMal": 41793,
+              "title": {
+                "romaji": "Hajimete no Orusuban",
+                "english": null,
+                "native": "はじめてのおるすばん"
+              },
+              "format": "OVA",
+              "status": "FINISHED",
+              "episodes": 2,
+              "season": "FALL",
+              "seasonYear": 2020,
+              "averageScore": 60,
+              "coverImage": {
+                "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx116697-iHF4HnuzBzxU.png"
+              }
+            }
+          },
+          {
+            "rating": 3,
+            "mediaRecommendation": {
+              "id": 126242,
+              "idMal": 44044,
+              "title": {
+                "romaji": "Jimihen!!: Jimiko wo Kaechau Jun Isei Kouyuu",
+                "english": "Simple yet Sexy",
+                "native": "じみへんっ！！～地味子を変えちゃう純異性交遊～"
+              },
+              "format": "ONA",
+              "status": "FINISHED",
+              "episodes": 8,
+              "season": "WINTER",
+              "seasonYear": 2021,
+              "averageScore": 60,
+              "coverImage": {
+                "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx126242-SMW2lQR0jLAp.jpg"
+              }
+            }
+          },
+          {
+            "rating": 15,
+            "mediaRecommendation": {
+              "id": 118465,
+              "idMal": 41946,
+              "title": {
+                "romaji": "Shuumatsu no Harem",
+                "english": "World's End Harem",
+                "native": "終末のハーレム"
+              },
+              "format": "TV",
+              "status": "FINISHED",
+              "episodes": 11,
+              "season": "WINTER",
+              "seasonYear": 2022,
+              "averageScore": 55,
+              "coverImage": {
+                "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx118465-EGB0OajA5rei.jpg"
+              }
+            }
+          },
+          {
+            "rating": 3,
+            "mediaRecommendation": {
+              "id": 148112,
+              "idMal": 51722,
+              "title": {
+                "romaji": "SLEEPLESS: A Midsummer Night's Dream - The Animation",
+                "english": null,
+                "native": "SLEEPLESS ~A Midsummer Night's Dream~ The Animation"
+              },
+              "format": "OVA",
+              "status": "FINISHED",
+              "episodes": 2,
+              "season": "SUMMER",
+              "seasonYear": 2022,
+              "averageScore": 52,
+              "coverImage": {
+                "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx148112-AiVskJiDqYzd.jpg"
+              }
+            }
+          },
+          {
+            "rating": 5,
+            "mediaRecommendation": {
+              "id": 159097,
+              "idMal": 53946,
+              "title": {
+                "romaji": "Futei with… The Animation: Hitozuma Nanpa NTR Onsen - Ryokousaki de Nakayoku Tanetsuke Saremashita",
+                "english": null,
+                "native": "不貞 with ... The Animation ～人妻ナンパNTR温泉 旅行先でナカよく種付けされました～"
+              },
+              "format": "OVA",
+              "status": "FINISHED",
+              "episodes": 1,
+              "season": "WINTER",
+              "seasonYear": 2023,
+              "averageScore": 62,
+              "coverImage": {
+                "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx159097-eowyDZ5vxc1m.jpg"
+              }
+            }
+          },
+          {
+            "rating": 0,
+            "mediaRecommendation": {
+              "id": 320,
+              "idMal": 320,
+              "title": {
+                "romaji": "A KITE",
+                "english": "Kite",
+                "native": "A KITE"
+              },
+              "format": "OVA",
+              "status": "FINISHED",
+              "episodes": 2,
+              "season": "WINTER",
+              "seasonYear": 1998,
+              "averageScore": 63,
+              "coverImage": {
+                "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx320-uoswyrIq31bG.png"
+              }
+            }
+          },
+          {
+            "rating": 4,
+            "mediaRecommendation": {
+              "id": 4714,
+              "idMal": 4714,
+              "title": {
+                "romaji": "The Rapeman Anime Version",
+                "english": "The Rapeman",
+                "native": "レイプマン アニメ・バージョン"
+              },
+              "format": "OVA",
+              "status": "FINISHED",
+              "episodes": 2,
+              "season": "FALL",
+              "seasonYear": 1994,
+              "averageScore": 57,
+              "coverImage": {
+                "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/4714.jpg"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

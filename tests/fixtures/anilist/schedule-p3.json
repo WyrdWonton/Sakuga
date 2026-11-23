@@ -1,0 +1,632 @@
+{
+  "data": {
+    "Page": {
+      "pageInfo": {
+        "hasNextPage": false
+      },
+      "airingSchedules": [
+        {
+          "airingAt": 1794147360,
+          "timeUntilAiring": 544035,
+          "episode": 5,
+          "media": {
+            "id": 206814,
+            "idMal": 63367,
+            "isAdult": false,
+            "type": "ANIME",
+            "title": {
+              "romaji": "Dragon Ball Super: Beerus",
+              "english": "Dragon Ball Super: Beerus",
+              "native": "ドラゴンボール超 ビルス"
+            },
+            "coverImage": {
+              "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx206814-PVVzRbf1IQpe.jpg",
+              "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx206814-PVVzRbf1IQpe.jpg",
+              "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx206814-PVVzRbf1IQpe.jpg"
+            },
+            "format": "TV",
+            "status": "RELEASING",
+            "episodes": null,
+            "duration": 23,
+            "season": "FALL",
+            "seasonYear": 2026,
+            "averageScore": 81,
+            "popularity": 29212,
+            "genres": [
+              "Action",
+              "Adventure",
+              "Sci-Fi"
+            ],
+            "nextAiringEpisode": {
+              "airingAt": 1794147360,
+              "timeUntilAiring": 544035,
+              "episode": 5
+            }
+          }
+        },
+        {
+          "airingAt": 1794148200,
+          "timeUntilAiring": 544875,
+          "episode": 7,
+          "media": {
+            "id": 185756,
+            "idMal": 60601,
+            "isAdult": false,
+            "type": "ANIME",
+            "title": {
+              "romaji": "Tensei Kizoku, Kantei Skill de Nariagaru 3rd Season",
+              "english": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World Season 3",
+              "native": "転生貴族、鑑定スキルで成り上がる 第3期"
+            },
+            "coverImage": {
+              "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx185756-xPCl0RyQ7fXD.jpg",
+              "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx185756-xPCl0RyQ7fXD.jpg",
+              "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx185756-xPCl0RyQ7fXD.jpg"
+            },
+            "format": "TV",
+            "status": "RELEASING",
+            "episodes": null,
+            "duration": 24,
+            "season": "FALL",
+            "seasonYear": 2026,
+            "averageScore": 69,
+            "popularity": 29030,
+            "genres": [
+              "Adventure",
+              "Fantasy"
+            ],
+            "nextAiringEpisode": {
+              "airingAt": 1794148200,
+              "timeUntilAiring": 544875,
+              "episode": 7
+            }
+          }
+        },
+        {
+          "airingAt": 1794148200,
+          "timeUntilAiring": 544875,
+          "episode": 5,
+          "media": {
+            "id": 205896,
+            "idMal": 63292,
+            "isAdult": false,
+            "type": "ANIME",
+            "title": {
+              "romaji": "Shinja Zero no Megami-sama to Hajimeru Isekai Kouryaku",
+              "english": "Full Clearing Another World under a Goddess with Zero Believers",
+              "native": "信者ゼロの女神サマと始める異世界攻略"
+            },
+            "coverImage": {
+              "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx205896-ElrV8oVAsuax.jpg",
+              "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx205896-ElrV8oVAsuax.jpg",
+              "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx205896-ElrV8oVAsuax.jpg"
+            },
+            "format": "TV",
+            "status": "RELEASING",
+            "episodes": null,
+            "duration": null,
+            "season": "FALL",
+            "seasonYear": 2026,
+            "averageScore": 65,
+            "popularity": 19297,
+            "genres": [
+              "Adventure",
+              "Fantasy"
+            ],
+            "nextAiringEpisode": {
+              "airingAt": 1794148200,
+              "timeUntilAiring": 544875,
+              "episode": 5
+            }
+          }
+        },
+        {
+          "airingAt": 1794148200,
+          "timeUntilAiring": 544875,
+          "episode": 6,
+          "media": {
+            "id": 200455,
+            "idMal": 62753,
+            "isAdult": false,
+            "type": "ANIME",
+            "title": {
+              "romaji": "Yowaki MAX Reijou Nano ni, Ratsuwan Konyakusha-sama no Kake ni Notte Shimatta",
+              "english": "Even Though I'm a Super Timid Noble Girl, I Accepted the Bet From My Cunning Fiancé",
+              "native": "弱気MAX令嬢なのに、辣腕婚約者様の賭けに乗ってしまった"
+            },
+            "coverImage": {
+              "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx200455-P3XStRQMJ7Di.png",
+              "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx200455-P3XStRQMJ7Di.png",
+              "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx200455-P3XStRQMJ7Di.png"
+            },
+            "format": "TV",
+            "status": "RELEASING",
+            "episodes": 12,
+            "duration": 24,
+            "season": "FALL",
+            "seasonYear": 2026,
+            "averageScore": 67,
+            "popularity": 12990,
+            "genres": [
+              "Comedy",
+              "Fantasy",
+              "Romance"
+            ],
+            "nextAiringEpisode": {
+              "airingAt": 1794148200,
+              "timeUntilAiring": 544875,
+              "episode": 6
+            }
+          }
+        },
+        {
+          "airingAt": 1794148200,
+          "timeUntilAiring": 544875,
+          "episode": 7,
+          "media": {
+            "id": 212888,
+            "idMal": 64340,
+            "isAdult": false,
+            "type": "ANIME",
+            "title": {
+              "romaji": "Tempal: Item no Chikara",
+              "english": "Overgeared",
+              "native": "テムパル～アイテムの力～"
+            },
+            "coverImage": {
+              "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx212888-NhyvqPt5aIuJ.jpg",
+              "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx212888-NhyvqPt5aIuJ.jpg",
+              "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx212888-NhyvqPt5aIuJ.jpg"
+            },
+            "format": "ONA",
+            "status": "RELEASING",
+            "episodes": 12,
+            "duration": 24,
+            "season": "FALL",
+            "seasonYear": 2026,
+            "averageScore": 76,
+            "popularity": 54201,
+            "genres": [
+              "Action",
+              "Adventure",
+              "Comedy",
+              "Fantasy"
+            ],
+            "nextAiringEpisode": {
+              "airingAt": 1794148200,
+              "timeUntilAiring": 544875,
+              "episode": 7
+            }
+          }
+        },
+        {
+          "airingAt": 1794149100,
+          "timeUntilAiring": 545775,
+          "episode": 6,
+          "media": {
+            "id": 199426,
+            "idMal": 62590,
+            "isAdult": false,
+            "type": "ANIME",
+            "title": {
+              "romaji": "Hotel Inhumans 2nd Season",
+              "english": "HOTEL INHUMANS Season 2",
+              "native": "ホテル・インヒューマンズ 第2期"
+            },
+            "coverImage": {
+              "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx199426-0nBgTV9BrcJn.jpg",
+              "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx199426-0nBgTV9BrcJn.jpg",
+              "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx199426-0nBgTV9BrcJn.jpg"
+            },
+            "format": "TV",
+            "status": "RELEASING",
+            "episodes": 13,
+            "duration": 23,
+            "season": "FALL",
+            "seasonYear": 2026,
+            "averageScore": 62,
+            "popularity": 3705,
+            "genres": [
+              "Action",
+              "Drama"
+            ],
+            "nextAiringEpisode": {
+              "airingAt": 1794149100,
+              "timeUntilAiring": 545775,
+              "episode": 6
+            }
+          }
+        },
+        {
+          "airingAt": 1794150000,
+          "timeUntilAiring": 546675,
+          "episode": 6,
+          "media": {
+            "id": 209463,
+            "idMal": 63753,
+            "isAdult": false,
+            "type": "ANIME",
+            "title": {
+              "romaji": "Kanata Kara",
+              "english": "From Far Away",
+              "native": "彼方から"
+            },
+            "coverImage": {
+              "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx209463-Yxk2q10RXgg8.jpg",
+              "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx209463-Yxk2q10RXgg8.jpg",
+              "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx209463-Yxk2q10RXgg8.jpg"
+            },
+            "format": "TV",
+            "status": "RELEASING",
+            "episodes": null,
+            "duration": null,
+            "season": "FALL",
+            "seasonYear": 2026,
+            "averageScore": 68,
+            "popularity": 6071,
+            "genres": [
+              "Adventure",
+              "Fantasy",
+              "Romance"
+            ],
+            "nextAiringEpisode": {
+              "airingAt": 1794150000,
+              "timeUntilAiring": 546675,
+              "episode": 6
+            }
+          }
+        },
+        {
+          "airingAt": 1794153600,
+          "timeUntilAiring": 550275,
+          "episode": 5,
+          "media": {
+            "id": 206774,
+            "idMal": 63381,
+            "isAdult": false,
+            "type": "ANIME",
+            "title": {
+              "romaji": "Mouse Cursor de Genjitsu wo Sousa Dekiru You ni Natta node, Onnanoko wo Ippai Click Shimasu",
+              "english": "Now That I Can Control Reality With A Mouse Cursor, I'm Gonna Click Away On The Girls!",
+              "native": "マウスカーソルで現実を操作できるようになったので、女の子をいっぱいクリックしまーす"
+            },
+            "coverImage": {
+              "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx206774-gXVdrySlLY6y.jpg",
+              "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx206774-gXVdrySlLY6y.jpg",
+              "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx206774-gXVdrySlLY6y.jpg"
+            },
+            "format": "TV_SHORT",
+            "status": "RELEASING",
+            "episodes": 8,
+            "duration": 6,
+            "season": "FALL",
+            "seasonYear": 2026,
+            "averageScore": 51,
+            "popularity": 7317,
+            "genres": [
+              "Ecchi",
+              "Romance",
+              "Supernatural"
+            ],
+            "nextAiringEpisode": {
+              "airingAt": 1794153600,
+              "timeUntilAiring": 550275,
+              "episode": 5
+            }
+          }
+        },
+        {
+          "airingAt": 1794153900,
+          "timeUntilAiring": 550575,
+          "episode": 6,
+          "media": {
+            "id": 211877,
+            "idMal": 64131,
+            "isAdult": false,
+            "type": "ANIME",
+            "title": {
+              "romaji": "Kanojo no Tomodachi",
+              "english": "My Girlfriend's Friend",
+              "native": "彼女の友達"
+            },
+            "coverImage": {
+              "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx211877-yWQ2r7XmWvG6.jpg",
+              "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx211877-yWQ2r7XmWvG6.jpg",
+              "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx211877-yWQ2r7XmWvG6.jpg"
+            },
+            "format": "TV_SHORT",
+            "status": "RELEASING",
+            "episodes": 12,
+            "duration": 12,
+            "season": "FALL",
+            "seasonYear": 2026,
+            "averageScore": 49,
+            "popularity": 13414,
+            "genres": [
+              "Drama",
+              "Ecchi",
+              "Romance"
+            ],
+            "nextAiringEpisode": {
+              "airingAt": 1794153900,
+              "timeUntilAiring": 550575,
+              "episode": 6
+            }
+          }
+        },
+        {
+          "airingAt": 1794153900,
+          "timeUntilAiring": 550575,
+          "episode": 5,
+          "media": {
+            "id": 212667,
+            "idMal": 64298,
+            "isAdult": true,
+            "type": "ANIME",
+            "title": {
+              "romaji": "Hitozukiai ga Nigate na Miboujin no Yukionna-san to Noroi no Yubiwa",
+              "english": "The Lonely Snow Widow and the Cursed Ring",
+              "native": "人付き合いが苦手な未亡人の雪女さんと呪いの指輪"
+            },
+            "coverImage": {
+              "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx212667-8g5ktyrx34Yl.jpg",
+              "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx212667-8g5ktyrx34Yl.jpg",
+              "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx212667-8g5ktyrx34Yl.jpg"
+            },
+            "format": "ONA",
+            "status": "RELEASING",
+            "episodes": null,
+            "duration": 7,
+            "season": "FALL",
+            "seasonYear": 2026,
+            "averageScore": 64,
+            "popularity": 5909,
+            "genres": [
+              "Hentai",
+              "Supernatural"
+            ],
+            "nextAiringEpisode": {
+              "airingAt": 1794153900,
+              "timeUntilAiring": 550575,
+              "episode": 5
+            }
+          }
+        },
+        {
+          "airingAt": 1794154620,
+          "timeUntilAiring": 551295,
+          "episode": 6,
+          "media": {
+            "id": 217782,
+            "idMal": 65167,
+            "isAdult": false,
+            "type": "ANIME",
+            "title": {
+              "romaji": "Kanojo no Tomodachi Mini Anime Gekijou",
+              "english": "My Girlfriend's Friend Mini Anime",
+              "native": "彼女の友達 ミニアニメ劇場"
+            },
+            "coverImage": {
+              "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx217782-DV0vODQ68ZRk.png",
+              "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx217782-DV0vODQ68ZRk.png",
+              "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx217782-DV0vODQ68ZRk.png"
+            },
+            "format": "TV_SHORT",
+            "status": "RELEASING",
+            "episodes": 12,
+            "duration": 12,
+            "season": "FALL",
+            "seasonYear": 2026,
+            "averageScore": null,
+            "popularity": 340,
+            "genres": [
+              "Drama",
+              "Ecchi",
+              "Romance"
+            ],
+            "nextAiringEpisode": {
+              "airingAt": 1794154620,
+              "timeUntilAiring": 551295,
+              "episode": 6
+            }
+          }
+        },
+        {
+          "airingAt": 1794154800,
+          "timeUntilAiring": 551475,
+          "episode": 6,
+          "media": {
+            "id": 208025,
+            "idMal": 63509,
+            "isAdult": false,
+            "type": "ANIME",
+            "title": {
+              "romaji": "Dark Summoner to Dekiteiru",
+              "english": "I'm Dating a Dark Summoner",
+              "native": "ダークサモナーとデキている"
+            },
+            "coverImage": {
+              "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx208025-JKvqWNr8rz8l.jpg",
+              "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx208025-JKvqWNr8rz8l.jpg",
+              "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx208025-JKvqWNr8rz8l.jpg"
+            },
+            "format": "TV_SHORT",
+            "status": "RELEASING",
+            "episodes": 12,
+            "duration": 12,
+            "season": "FALL",
+            "seasonYear": 2026,
+            "averageScore": 67,
+            "popularity": 27702,
+            "genres": [
+              "Comedy",
+              "Ecchi",
+              "Fantasy",
+              "Romance"
+            ],
+            "nextAiringEpisode": {
+              "airingAt": 1794154800,
+              "timeUntilAiring": 551475,
+              "episode": 6
+            }
+          }
+        },
+        {
+          "airingAt": 1794160800,
+          "timeUntilAiring": 557475,
+          "episode": 6,
+          "media": {
+            "id": 218217,
+            "idMal": 65169,
+            "isAdult": false,
+            "type": "ANIME",
+            "title": {
+              "romaji": "JK Dark Summoner to Deki......Dei Nai!?",
+              "english": null,
+              "native": "JKダークサモナーとデキ。。。。。。でいない!?"
+            },
+            "coverImage": {
+              "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx218217-crIGlnQDg0bJ.png",
+              "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx218217-crIGlnQDg0bJ.png",
+              "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx218217-crIGlnQDg0bJ.png"
+            },
+            "format": "TV_SHORT",
+            "status": "RELEASING",
+            "episodes": 12,
+            "duration": 10,
+            "season": "FALL",
+            "seasonYear": 2026,
+            "averageScore": null,
+            "popularity": 304,
+            "genres": [
+              "Comedy",
+              "Ecchi",
+              "Fantasy",
+              "Romance"
+            ],
+            "nextAiringEpisode": {
+              "airingAt": 1794160800,
+              "timeUntilAiring": 557475,
+              "episode": 6
+            }
+          }
+        },
+        {
+          "airingAt": 1794189600,
+          "timeUntilAiring": 586275,
+          "episode": 166,
+          "media": {
+            "id": 137653,
+            "idMal": 55809,
+            "isAdult": false,
+            "type": "ANIME",
+            "title": {
+              "romaji": "Xian Ni",
+              "english": "Renegade Immortal",
+              "native": "仙逆"
+            },
+            "coverImage": {
+              "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx137653-1wHbCVvABGOr.png",
+              "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx137653-1wHbCVvABGOr.png",
+              "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx137653-1wHbCVvABGOr.png"
+            },
+            "format": "ONA",
+            "status": "RELEASING",
+            "episodes": 180,
+            "duration": 23,
+            "season": null,
+            "seasonYear": null,
+            "averageScore": 83,
+            "popularity": 6632,
+            "genres": [
+              "Action",
+              "Adventure",
+              "Drama",
+              "Fantasy"
+            ],
+            "nextAiringEpisode": {
+              "airingAt": 1794189600,
+              "timeUntilAiring": 586275,
+              "episode": 166
+            }
+          }
+        },
+        {
+          "airingAt": 1794189600,
+          "timeUntilAiring": 586275,
+          "episode": 11,
+          "media": {
+            "id": 214593,
+            "idMal": null,
+            "isAdult": false,
+            "type": "ANIME",
+            "title": {
+              "romaji": "Yuusanchi! from Yuuhachi",
+              "english": "YU-SANCHi! from YU-HACHi",
+              "native": "ゆうさんち！from 遊ハち"
+            },
+            "coverImage": {
+              "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx214593-WZ0HaPSRae2E.png",
+              "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx214593-WZ0HaPSRae2E.png",
+              "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx214593-WZ0HaPSRae2E.png"
+            },
+            "format": "TV_SHORT",
+            "status": "RELEASING",
+            "episodes": null,
+            "duration": 1,
+            "season": "FALL",
+            "seasonYear": 2026,
+            "averageScore": null,
+            "popularity": 143,
+            "genres": [
+              "Comedy",
+              "Slice of Life"
+            ],
+            "nextAiringEpisode": {
+              "airingAt": 1793890800,
+              "timeUntilAiring": 287475,
+              "episode": 10
+            }
+          }
+        },
+        {
+          "airingAt": 1794193200,
+          "timeUntilAiring": 589875,
+          "episode": 6,
+          "media": {
+            "id": 218532,
+            "idMal": 65119,
+            "isAdult": false,
+            "type": "ANIME",
+            "title": {
+              "romaji": "Maomao no Hitorigoto 3rd Season",
+              "english": null,
+              "native": "猫猫のひとりごと 第3期"
+            },
+            "coverImage": {
+              "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx218532-I1GCprJrJ5sm.png",
+              "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx218532-I1GCprJrJ5sm.png",
+              "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx218532-I1GCprJrJ5sm.png"
+            },
+            "format": "ONA",
+            "status": "RELEASING",
+            "episodes": null,
+            "duration": 2,
+            "season": "FALL",
+            "seasonYear": 2026,
+            "averageScore": null,
+            "popularity": 435,
+            "genres": [
+              "Comedy"
+            ],
+            "nextAiringEpisode": {
+              "airingAt": 1794193200,
+              "timeUntilAiring": 589875,
+              "episode": 6
+            }
+          }
+        }
+      ]
+    }
+  }
+}

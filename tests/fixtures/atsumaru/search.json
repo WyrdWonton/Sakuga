@@ -1,0 +1,17 @@
+{
+ "found": 1,
+ "hits": [
+  {
+   "document": {
+    "id": "tUR3D",
+    "isAdult": false,
+    "poster": "/static/posters/IEaHNZCSoXjQ8qcd.jpg",
+    "posterMedium": "/static/posters/IEaHNZCSoXjQ8qcd-medium.avif",
+    "status": "Hiatus",
+    "title": "Frieren: Beyond Journey's End",
+    "type": "Manga",
+    "year": 2020
+   }
+  }
+ ]
+}

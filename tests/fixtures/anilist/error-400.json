@@ -1,0 +1,35 @@
+{
+  "errors": [
+    {
+      "message": "Unknown argument \"notGenre\" on field \"media\" of type \"Page\". Did you mean \"genre\"?",
+      "status": 400,
+      "locations": [
+        {
+          "line": 4,
+          "column": 64
+        }
+      ]
+    },
+    {
+      "message": "Cannot query field \"isMain\" on type \"Studio\".",
+      "status": 400,
+      "locations": [
+        {
+          "line": 24,
+          "column": 43
+        }
+      ]
+    },
+    {
+      "message": "Cannot query field \"version\" on type \"MediaEdge\".",
+      "status": 400,
+      "locations": [
+        {
+          "line": 27,
+          "column": 36
+        }
+      ]
+    }
+  ],
+  "data": null
+}

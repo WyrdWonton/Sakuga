@@ -1,0 +1,20 @@
+! Sakuga seed filter list (step 1c).
+! Our own small text list, used only when there is no cached engine and no
+! network (first launch offline). It is grown from the ad/tracker domains
+! observed in the diagnostics logs of the real embed sources (step 1j).
+!
+! Simple domain rules only: ||example.com^
+||doubleclick.net^
+||googlesyndication.com^
+||google-analytics.com^
+||googletagmanager.com^
+||adservice.google.com^
+||facebook.net^
+||amazon-adsystem.com^
+||criteo.com^
+||taboola.com^
+||outbrain.com^
+||scorecardresearch.com^
+||quantserve.com^
+||mopub.com^
+||unityads.unity3d.com^

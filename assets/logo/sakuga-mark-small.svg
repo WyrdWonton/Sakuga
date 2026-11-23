@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Sakuga">
+  <!-- Simplified version for 16 to 32 px (sidebar, tray): one ghost frame, heavier strokes. -->
+  <g fill="none" stroke-linejoin="round" stroke-linecap="round" style="color:var(--accent, #c8371f)">
+    <path d="M62 70 L62 186 L156 128 Z" stroke="currentColor" stroke-width="18" opacity="0.5"/>
+    <path d="M112 62 L112 194 L214 128 Z" fill="currentColor" stroke="currentColor" stroke-width="20"/>
+  </g>
+</svg>

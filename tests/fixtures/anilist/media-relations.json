@@ -1,0 +1,156 @@
+{
+  "data": {
+    "Media": {
+      "id": 5114,
+      "idMal": 5114,
+      "relations": {
+        "edges": [
+          {
+            "relationType": "ADAPTATION",
+            "node": {
+              "id": 30025,
+              "idMal": 25,
+              "type": "MANGA",
+              "title": {
+                "romaji": "Hagane no Renkinjutsushi",
+                "english": "Fullmetal Alchemist",
+                "native": "\u92fc\u306e\u932c\u91d1\u8853\u5e2b"
+              },
+              "coverImage": {
+                "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx30025-mpPVpCKFTowt.png",
+                "large": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx30025-mpPVpCKFTowt.png"
+              },
+              "format": "MANGA",
+              "status": "FINISHED",
+              "episodes": null,
+              "season": null,
+              "seasonYear": null,
+              "averageScore": 89,
+              "isAdult": false
+            }
+          },
+          {
+            "relationType": "SIDE_STORY",
+            "node": {
+              "id": 6421,
+              "idMal": 6421,
+              "type": "ANIME",
+              "title": {
+                "romaji": "Hagane no Renkinjutsushi: FULLMETAL ALCHEMIST Mihousou Episode",
+                "english": "Fullmetal Alchemist: Brotherhood OVA Collection",
+                "native": "\u92fc\u306e\u932c\u91d1\u8853\u5e2b FULLMETAL ALCHEMIST \u672a\u653e\u9001\u30a8\u30d4\u30bd\u30fc\u30c9"
+              },
+              "coverImage": {
+                "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/6421.jpg",
+                "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/6421.jpg"
+              },
+              "format": "OVA",
+              "status": "FINISHED",
+              "episodes": 4,
+              "season": "SUMMER",
+              "seasonYear": 2009,
+              "averageScore": 77,
+              "isAdult": false
+            }
+          },
+          {
+            "relationType": "SIDE_STORY",
+            "node": {
+              "id": 9135,
+              "idMal": 9135,
+              "type": "ANIME",
+              "title": {
+                "romaji": "Hagane no Renkinjutsushi: Milos no Seinaru Hoshi",
+                "english": "Fullmetal Alchemist: The Sacred Star of Milos",
+                "native": "\u92fc\u306e\u932c\u91d1\u8853\u5e2b \u5606\u304d\u306e\u4e18\u306e\u8056\u306a\u308b\u661f"
+              },
+              "coverImage": {
+                "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx9135-nPvbvO7QCx7L.jpg",
+                "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx9135-nPvbvO7QCx7L.jpg"
+              },
+              "format": "MOVIE",
+              "status": "FINISHED",
+              "episodes": 1,
+              "season": "SUMMER",
+              "seasonYear": 2011,
+              "averageScore": 69,
+              "isAdult": false
+            }
+          },
+          {
+            "relationType": "ALTERNATIVE",
+            "node": {
+              "id": 121,
+              "idMal": 121,
+              "type": "ANIME",
+              "title": {
+                "romaji": "Hagane no Renkinjutsushi",
+                "english": "Fullmetal Alchemist",
+                "native": "\u92fc\u306e\u932c\u91d1\u8853\u5e2b"
+              },
+              "coverImage": {
+                "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx121-zjmixZ428Mwv.png",
+                "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx121-zjmixZ428Mwv.png"
+              },
+              "format": "TV",
+              "status": "FINISHED",
+              "episodes": 51,
+              "season": "FALL",
+              "seasonYear": 2003,
+              "averageScore": 79,
+              "isAdult": false
+            }
+          },
+          {
+            "relationType": "SPIN_OFF",
+            "node": {
+              "id": 7902,
+              "idMal": 7902,
+              "type": "ANIME",
+              "title": {
+                "romaji": "Hagane no Renkinjutsushi: FULLMETAL ALCHEMIST - Arakawa Hiromu Kaki Oroshi 4-koma Gekijou",
+                "english": "Fullmetal Alchemist: Brotherhood: 4-Koma Theater",
+                "native": "\u92fc\u306e\u932c\u91d1\u8853\u5e2b FULLMETAL ALCHEMIST \u8352\u5ddd\u5f18 \u63cf\u304d\u4e0b\u308d\u30574\u30b3\u30de\u5287\u5834"
+              },
+              "coverImage": {
+                "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/7902.jpg",
+                "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/7902.jpg"
+              },
+              "format": "SPECIAL",
+              "status": "FINISHED",
+              "episodes": 16,
+              "season": "SUMMER",
+              "seasonYear": 2009,
+              "averageScore": 70,
+              "isAdult": false
+            }
+          },
+          {
+            "relationType": "CHARACTER",
+            "node": {
+              "id": 195600,
+              "idMal": 62001,
+              "type": "ANIME",
+              "title": {
+                "romaji": "Yomi no Tsugai",
+                "english": "Daemons of the Shadow Realm",
+                "native": "\u9ec4\u6cc9\u306e\u30c4\u30ac\u30a4"
+              },
+              "coverImage": {
+                "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx195600-moI0UFArtOme.jpg",
+                "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx195600-moI0UFArtOme.jpg"
+              },
+              "format": "TV",
+              "status": "FINISHED",
+              "episodes": 24,
+              "season": "SPRING",
+              "seasonYear": 2026,
+              "averageScore": 78,
+              "isAdult": false
+            }
+          }
+        ]
+      }
+    }
+  }
+}

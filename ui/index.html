@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#151412" />
+    <meta media="(prefers-color-scheme: light)" name="theme-color" content="#f3efe6" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Sakuga" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png?v=7f1b4513cc" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; frame-src 'self' https: http:; img-src 'self' data: blob: covercache: mangacache: sakugalocal: https: http:; media-src 'self' https: http: blob: sakugalocal:; connect-src 'self' https: http: data:; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'"
+    />
+    <title>Sakuga</title>
+    <script src="./theme-boot.js"></script>
+    <link rel="stylesheet" href="./theme.css" />
+    <link rel="stylesheet" href="./app.css" />
+    <link rel="stylesheet" href="./mobile.css" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- Shell: one top bar laid out like a timeline ruler. The page
+           names sit on a hairline with frame ticks and the active page is
+           marked by a sliding playhead. No sidebar: content gets the width.
+           On the phone (body.is-phone) the same bar becomes the compact app
+           bar and a bottom tab bar is added by mobile-ui.ts. -->
+      <header class="topbar" id="topbar">
+        <a class="brand" href="#/browse" aria-label="Sakuga, go to Browse">
+          <svg class="brand-mark" viewBox="0 0 256 256" aria-hidden="true">
+            <g class="bm" fill="none" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M46 76 L46 180 L134 128 Z" stroke-width="9" opacity="0.28"></path>
+              <path d="M82 76 L82 180 L170 128 Z" stroke-width="9" opacity="0.55"></path>
+              <path class="bm-key" d="M118 76 L118 180 L206 128 Z" stroke-width="14"></path>
+            </g>
+          </svg>
+          <span class="brand-word">Sakuga</span>
+        </a>
+        <div class="nav-arrows">
+          <button id="nav-back" class="nav-arrow" type="button" title="Back (Alt+Left)" aria-label="Back" disabled>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>
+          </button>
+          <button id="nav-forward" class="nav-arrow" type="button" title="Forward (Alt+Right)" aria-label="Forward" disabled>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg>
+          </button>
+        </div>
+        <h1 id="page-title">Browse</h1>
+        <nav class="nav tl-nav" id="nav" aria-label="Main">
+          <span class="tl-playhead" aria-hidden="true"></span>
+        </nav>
+        <form class="quick-search" id="quick-search" role="search" autocomplete="off">
+          <svg class="qs-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.35-4.35"></path></svg>
+          <input id="quick-search-input" type="search" placeholder="Search anime" aria-label="Search anime" spellcheck="false" />
+          <kbd class="qs-key" aria-hidden="true">/</kbd>
+        </form>
+        <div class="sidebar-footer topbar-meta" id="sidebar-footer"></div>
+      </header>
+      <div class="main">
+        <main class="content" id="content"></main>
+      </div>
+    </div>
+    <!-- Remote boot: installs window.sakuga in a phone browser;
+         a no-op inside Electron where the preload already set it. Must load
+         before main.ts. -->
+    <script type="module" src="./mobile.ts"></script>
+    <script type="module" src="./remote/boot.ts"></script>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

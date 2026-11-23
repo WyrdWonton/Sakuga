@@ -1,0 +1,9 @@
+{
+  "errors": [
+    {
+      "message": "Rate limit exceeded",
+      "status": 429
+    }
+  ],
+  "data": null
+}

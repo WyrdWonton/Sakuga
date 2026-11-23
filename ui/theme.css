@@ -1,0 +1,324 @@
+/* Sakuga renderer theme — an earlier version "cel & pencil".
+ *
+ * Two palettes borrowed from hand-drawn animation: warm animation PAPER for
+ * the light theme and a charcoal LIGHT TABLE AT NIGHT for the dark one (never
+ * navy, never purple). Body text is near-ink / near-paper with high contrast,
+ * not medium grey. The single accent is the animator's KEYFRAME RED (user-
+ * configurable; its text variant is derived by shared/accent's
+ * ensureReadableText — the literals below are that function's output for the
+ * default). PENCIL BLUE is the quiet second colour: focus rings, links and
+ * informational marks only.
+ *
+ * This file is the ONLY place colours may be written as literals
+ * (tests/theme-guard.test.ts). Structural tokens (type, radii, spacing,
+ * motion) are theme-independent and live in the first block; every colour
+ * token is defined in BOTH the dark and the light block.
+ */
+
+/* ---- bundled fonts (latin subsets, OFL — ui/public/fonts/LICENSE-OFL.txt).
+ * Display: Dela Gothic One (page titles, wordmark only). UI: Zen Kaku Gothic
+ * New. Mono: JetBrains Mono (episode numbers, timecodes, counts). Served from
+ * the app bundle and by the remote server; never fetched from the network. */
+@font-face {
+  font-family: 'Dela Gothic One';
+  src: url('/fonts/dela-gothic-one-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Zen Kaku Gothic New';
+  src: url('/fonts/zen-kaku-gothic-new-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Zen Kaku Gothic New';
+  src: url('/fonts/zen-kaku-gothic-new-500.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Zen Kaku Gothic New';
+  src: url('/fonts/zen-kaku-gothic-new-700.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/fonts/jetbrains-mono-var.woff2') format('woff2');
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* guard: an element that gets `.hidden = true` must actually
+   disappear, even when a component rule gives it `display: grid`. It lives
+   here (theme.css loads before app.css / mobile.css) so both stylesheets get
+   the fix; tests/hidden-overlay.test.ts enforces its presence. */
+[hidden] {
+  display: none !important;
+}
+
+/* ---- structural tokens (same in both themes) ---- */
+:root {
+  --font-ui: 'Zen Kaku Gothic New', 'Noto Sans', system-ui, sans-serif;
+  --font-body: var(--font-ui);
+  --font-display: 'Dela Gothic One', 'Zen Kaku Gothic New', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-md: 14px;
+  --fs-lg: 16px;
+  --fs-xl: 20px;
+  --fs-2xl: 26px;
+  --fs-3xl: 34px;
+
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  --bar-h: 56px;
+  --rail-max: 1440px;
+  --gutter: clamp(16px, 3vw, 40px);
+  /* the legacy layout token; the new shell has no sidebar */
+  --sidebar-w: 0px;
+
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-1: 120ms;
+  --dur-2: 200ms;
+  --dur-3: 320ms;
+  --transition: var(--dur-1) ease;
+  --motion-section: var(--dur-2) var(--ease-out);
+
+  /* A colourless shape used as a CSS mask (colour comes from
+     background-color, so no literal colour lives in the views' rules): the
+     timeline ruler's frame ticks. */
+  --tick-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Crect x='0' y='0' width='1' height='8'/%3E%3Crect x='6' y='4' width='1' height='4'/%3E%3C/svg%3E");
+}
+
+/* ---- dark: "light table at night" (the :root default, so a missing
+ * data-theme attribute never flashes; theme-boot.js sets it before paint) */
+:root {
+  color-scheme: dark;
+  --bg: #151412;
+  --bg-elevated: #1c1b18;
+  --surface: #23211e;
+  --surface-2: #2c2a26;
+  --surface-3: #36332e;
+  --border: #3d3933;
+  --border-strong: #57524a;
+  --text: #f2ede3;
+  --text-dim: #cfc8ba;
+  --text-faint: #aca496;
+
+  --accent: #c8371f;
+  --accent-hover: #af321c;
+  --accent-soft: rgba(200, 55, 31, 0.2);
+  /* text/icon colour on accent fills (accentTheme(): white clears AA) */
+  --accent-on: #ffffff;
+  /* accent used AS text: ensureReadableText(#c8371f, --surface) */
+  --accent-text: #da7a6a;
+  --pencil: #86a8ff;
+  --pencil-soft: rgba(134, 168, 255, 0.18);
+  --danger-text: #ff8a7a;
+  --ok-text: #8fd19e;
+
+  /* watched episode cells: an ink fill on paper, paper on the light table */
+  --cell-done: #d9d2c4;
+  --cell-done-text: #151412;
+
+  /* over-video layers: dark in BOTH themes */
+  --stage: #000000;
+  --scrim: rgba(0, 0, 0, 0.55);
+  --scrim-strong: rgba(8, 7, 6, 0.94);
+  --panel-veil: rgba(16, 15, 13, 0.9);
+  --panel-veil-strong: rgba(16, 15, 13, 0.97);
+  --on-stage: #f2ede3;
+
+  --veil: rgba(242, 237, 227, 0.06);
+  --veil-strong: rgba(242, 237, 227, 0.11);
+  --track: rgba(242, 237, 227, 0.14);
+
+  /* neutral drops only — never a coloured glow */
+  --shadow: none;
+  --shadow-1: 0 4px 14px rgba(0, 0, 0, 0.4);
+  --shadow-2: 0 10px 28px rgba(0, 0, 0, 0.45);
+  --shadow-3: 0 18px 48px rgba(0, 0, 0, 0.55);
+  --shadow-up-1: 0 -4px 16px rgba(0, 0, 0, 0.35);
+  --shadow-up-2: 0 -8px 28px rgba(0, 0, 0, 0.45);
+
+  --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--pencil);
+
+  --health-ok: #4cc27a;
+  --health-warn: #e9a23b;
+  --health-warn-soft: rgba(233, 162, 59, 0.14);
+
+  --mask: #000;
+  /* select chevron, drawn in this theme's --text-dim */
+  --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 6l4.5 4.5L12.5 6' fill='none' stroke='%23cfc8ba' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+/* ---- light: animation paper; overrides every colour token above ---- */
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f3efe6;
+  --bg-elevated: #ece7dc;
+  --surface: #fbf9f4;
+  --surface-2: #f0ebe1;
+  --surface-3: #e5dfd2;
+  --border: #d8d0c0;
+  --border-strong: #b5ac9b;
+  --text: #1d1b18;
+  --text-dim: #4f4a42;
+  --text-faint: #635d53;
+
+  --accent: #c8371f;
+  --accent-hover: #af321c;
+  --accent-soft: rgba(200, 55, 31, 0.12);
+  --accent-on: #ffffff;
+  /* ensureReadableText(#c8371f, --surface) */
+  --accent-text: #b9341e;
+  --pencil: #2b59c3;
+  --pencil-soft: rgba(43, 89, 195, 0.12);
+  --danger-text: #a8321f;
+  --ok-text: #276b3a;
+
+  --cell-done: #2a2723;
+  --cell-done-text: #fbf9f4;
+
+  --stage: #000000;
+  --scrim: rgba(0, 0, 0, 0.55);
+  --scrim-strong: rgba(8, 7, 6, 0.94);
+  --panel-veil: rgba(16, 15, 13, 0.9);
+  --panel-veil-strong: rgba(16, 15, 13, 0.97);
+  --on-stage: #f2ede3;
+
+  --veil: rgba(29, 27, 24, 0.05);
+  --veil-strong: rgba(29, 27, 24, 0.09);
+  --track: rgba(29, 27, 24, 0.13);
+
+  --shadow: none;
+  --shadow-1: 0 3px 12px rgba(60, 48, 30, 0.12);
+  --shadow-2: 0 10px 26px rgba(60, 48, 30, 0.16);
+  --shadow-3: 0 18px 44px rgba(60, 48, 30, 0.2);
+  --shadow-up-1: 0 -4px 14px rgba(60, 48, 30, 0.1);
+  --shadow-up-2: 0 -8px 28px rgba(60, 48, 30, 0.14);
+
+  --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--pencil);
+
+  --health-ok: #1f7a45;
+  --health-warn: #8a5a06;
+  --health-warn-soft: rgba(138, 90, 6, 0.12);
+
+  --mask: #000;
+  --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 6l4.5 4.5L12.5 6' fill='none' stroke='%234f4a42' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: var(--fs-md);
+  line-height: 1.5;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Element resets. These live here (not in app.css) so no component rule can
+ * be beaten by the browser default: a `<button>` with no background paints
+ * Chrome's native ButtonFace grey otherwise. */
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+input,
+select {
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-2) var(--space-3);
+  outline: none;
+  transition:
+    border-color var(--transition),
+    box-shadow var(--transition);
+}
+
+textarea {
+  font: inherit;
+  color: var(--text);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--border-strong);
+  box-shadow: var(--focus-ring);
+}
+
+/* Keyboard focus: one ring everywhere (pencil blue, offset from the surface
+ * by a ring of page colour), in both themes. */
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+::selection {
+  background: var(--accent-soft);
+}
+
+/* Scrollbars are token-driven: thin pencil-line thumbs. */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--surface-2);
+  border-radius: 5px;
+  border: 2px solid var(--bg);
+  min-height: 32px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-strong);
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}

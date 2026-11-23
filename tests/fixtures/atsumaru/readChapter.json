@@ -1,0 +1,36 @@
+{
+ "readChapter": {
+  "id": "BUWQY",
+  "number": 147,
+  "title": "Chapter 147",
+  "pages": [
+   {
+    "id": "BUWQY-0",
+    "image": "/static/pages/tUR3D/BUWQY/0.webp",
+    "number": 0,
+    "width": 784,
+    "height": 1145,
+    "aspectRatio": 0.6847161572052402,
+    "spreadStart": true
+   },
+   {
+    "id": "BUWQY-1",
+    "image": "/static/pages/tUR3D/BUWQY/1.webp",
+    "number": 1,
+    "width": 784,
+    "height": 1145,
+    "aspectRatio": 0.6847161572052402,
+    "spreadStart": false
+   },
+   {
+    "id": "BUWQY-2",
+    "image": "/static/pages/tUR3D/BUWQY/2.webp",
+    "number": 2,
+    "width": 784,
+    "height": 1145,
+    "aspectRatio": 0.6847161572052402,
+    "spreadStart": false
+   }
+  ]
+ }
+}

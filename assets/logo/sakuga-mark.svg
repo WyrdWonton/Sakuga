@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Sakuga">
+  <!-- Play triangle with two fading onion-skin frames behind it, a nod to animation. -->
+  <!-- The color follows the CSS variable accent when inlined in the app; the default accent otherwise. -->
+  <g fill="none" stroke-linejoin="round" stroke-linecap="round" style="color:var(--accent, #c8371f)">
+    <path d="M46 76 L46 180 L134 128 Z" stroke="currentColor" stroke-width="9" opacity="0.28"/>
+    <path d="M82 76 L82 180 L170 128 Z" stroke="currentColor" stroke-width="9" opacity="0.55"/>
+    <path d="M118 76 L118 180 L206 128 Z" fill="currentColor" stroke="currentColor" stroke-width="14"/>
+  </g>
+</svg>

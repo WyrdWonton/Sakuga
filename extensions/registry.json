@@ -1,0 +1,48 @@
+{
+  "extensions": [
+    {
+      "folder": "anikoto",
+      "enabled": true,
+      "name": "Anikoto",
+      "version": "1.0.0"
+    },
+    {
+      "folder": "animegg",
+      "enabled": true,
+      "name": "ANIMEGG",
+      "version": "1.0.0"
+    },
+    {
+      "folder": "animeheaven",
+      "enabled": true,
+      "name": "AnimeHeaven",
+      "version": "1.0.0"
+    },
+    {
+      "folder": "atsumaru",
+      "enabled": true,
+      "name": "Atsumaru",
+      "version": "1.0.0",
+      "kind": "manga"
+    },
+    {
+      "folder": "mangadex",
+      "enabled": true,
+      "name": "MangaDex",
+      "version": "1.0.0",
+      "kind": "manga"
+    },
+    {
+      "folder": "mock",
+      "enabled": false,
+      "name": "Mock Source",
+      "version": "1.0.0"
+    },
+    {
+      "folder": "reanime",
+      "enabled": true,
+      "name": "ReAnime.to",
+      "version": "1.0.0"
+    }
+  ]
+}

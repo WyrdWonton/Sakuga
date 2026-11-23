@@ -1,0 +1,2094 @@
+/* Sakuga phone layout.
+ *
+ * 2a foundation: viewport meta + manifest live in index.html; this file holds
+ * the CSS the phone layout needs. The class `body.is-phone` is set by
+ * ui/mobile.ts when matchMedia('(max-width: 820px),
+ * (pointer: coarse) and (max-width: 1024px)') matches (live on resize/rotate).
+ * It also applies in Electron when the window is narrow (a testing
+ * convenience). The desktop layout must not change visibly: everything phone-
+ * specific is scoped under body.is-phone or under safe-area rules that are
+ * no-ops where env() resolves to 0.
+ */
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Interactive elements: kill the 300 ms tap delay / double-tap zoom without
+   breaking scroll+zoom gestures on content areas. */
+body.is-phone button,
+body.is-phone a,
+body.is-phone input,
+body.is-phone select,
+body.is-phone textarea,
+body.is-phone label,
+body.is-phone [role='button'],
+body.is-phone [tabindex] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Safe-area variables — the ONLY place
+   env(safe-area-inset-*) appears in the phone CSS; every other rule uses
+   these variables. Ownership: --safe-top belongs to the top bar only;
+   --safe-bottom belongs to the tab bar only (plus full-screen elements at
+   the very bottom, such as sheets, that add it themselves when they are NOT
+   above the tab bar). .content and #app must not add the insets again. */
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --topbar-h: 48px;
+  --tabbar-h: 49px;
+  /* Total tab bar height (bar + home-indicator slack). Every element docked
+     above the tab bar uses this variable, not a hardcoded 56/76/136 px. */
+  --tabbar-total: calc(var(--tabbar-h) + max(var(--safe-bottom) - 14px, 6px));
+  /* height of the phone Settings save bar, which docks
+     above the tab bar. The `.content` bottom reserve further down adds it, and
+     the mobile harness measures the rendered bar and fails if its real height
+     is larger than this, so the number cannot drift out of sync with the
+     reserve: a 44px touch row (mobile.css gives `.btn-primary` `min-height:
+     44px` on the phone) + 2 x var(--space-2) padding + the 1px top edge. */
+  --settings-savebar-h: 61px;
+}
+
+/* iOS Safari: keep the web-app status bar area transparent so the app can
+   paint under it; the top bar owns the top inset. (The old `.content,
+   .sidebar { padding-bottom: env(safe-area-inset-bottom) }` rule is removed:
+   the bottom inset is owned by the tab bar, not the content.) */
+.topbar {
+  padding-top: var(--safe-top);
+}
+
+/* Full-height layouts: dvh with a vh fallback (dvh avoids the iOS URL-bar
+   collapse). */
+#app {
+  height: 100vh;
+}
+@supports (height: 100dvh) {
+  #app {
+    height: 100dvh;
+  }
+}
+
+/* Scroll areas: no rubber-band chaining to the page behind. */
+.content,
+.card-grid,
+.row-scroll {
+  overscroll-behavior: contain;
+}
+
+/* ---- phone shell: compact app bar + bottom tab bar ----
+   The desktop top bar becomes the app bar: its brand, timeline nav, quick
+   search and version step aside; the page title (visually hidden on desktop)
+   shows here in the display face, with the back arrow before it and a
+   search button after it. */
+body.is-phone .topbar .brand,
+body.is-phone .topbar .tl-nav,
+body.is-phone .topbar .quick-search,
+body.is-phone .topbar .topbar-meta {
+  display: none;
+}
+body.is-phone .topbar {
+  height: calc(var(--topbar-h) + var(--safe-top));
+  min-height: calc(var(--topbar-h) + var(--safe-top));
+  box-sizing: border-box;
+  padding: var(--safe-top) var(--space-2) 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 4px;
+  background: var(--bg);
+}
+body.is-phone .topbar .nav-arrows {
+  gap: 0;
+}
+body.is-phone .topbar h1#page-title {
+  position: static;
+  width: auto;
+  height: auto;
+  clip: auto;
+  overflow: hidden;
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 19px;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+body.is-phone #nav-forward { display: none; }
+/* Back button: 44 px tap area, visually a 36 px circle (the circle is the
+   svg box; the button itself stays transparent). */
+body.is-phone .nav-arrow {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 4px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text);
+}
+body.is-phone .nav-arrow svg {
+  width: 36px;
+  height: 36px;
+  padding: 7px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+  box-sizing: border-box;
+}
+body.is-phone .nav-arrow:disabled {
+  opacity: 0.35;
+}
+.phone-brand-mark { display: none; }
+body.is-phone .phone-brand-mark {
+  display: block;
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  margin: 0 6px 0 2px;
+}
+.phone-brand-mark svg { width: 100%; height: 100%; display: block; }
+#phone-search { display: none; }
+body.is-phone #phone-search {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--text);
+}
+#phone-search svg { width: 21px; height: 21px; }
+#phone-search:active { background: var(--surface); }
+
+/* Bottom tab bar (Browse / Library / Discover / More), with the timeline
+   playhead riding its top edge. */
+.tabbar { display: none; }
+body.is-phone .tabbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 90;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  height: var(--tabbar-total);
+  box-sizing: border-box;
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+}
+body.is-phone .tabbar .tl-playhead {
+  top: -1px;
+  bottom: auto;
+  height: 3px;
+  border-radius: 0 0 2px 2px;
+}
+body.is-phone .tabbar .tl-playhead::before {
+  top: 3px;
+  bottom: auto;
+}
+.tab-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 7px;
+  gap: 3px;
+  min-height: 44px;
+  color: var(--text-dim);
+  font-size: 11px;
+  font-weight: 500;
+  transition: color var(--transition);
+}
+.tab-item svg { width: 23px; height: 23px; }
+.tab-item:active { background: var(--surface); }
+.tab-item.active { color: var(--text); font-weight: 700; }
+
+/* Keep content clear of the fixed tab bar. tighten the phone
+ vertical padding so the library grid starts higher — the
+ first 390x844 screen must show as many grid rows as fit. */
+body.is-phone .content {
+  padding-top: 12px;
+  /* tab bar + the Settings save bar that docks above it + slack */
+  padding-bottom: calc(var(--tabbar-total) + var(--settings-savebar-h) + 12px);
+}
+
+/* phone offline banner. Fixed just below the top
+   bar so it clears the status bar (it used to be an in-flow strip above
+   #app, i.e. under the notch in home-screen mode). While visible, JS puts
+   the banner height on body as --banner-h and .content gains that as top
+   padding. The slide-in respects the app's reduce-motion setting (the
+   global html.reduce-motion rule kills the animation). Desktop keeps the
+   in-flow strip (app.css .offline-banner, unchanged). */
+body.is-phone .offline-banner {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: calc(var(--safe-top) + var(--topbar-h));
+  z-index: 95;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 40px;
+  box-sizing: border-box;
+  padding: 6px 14px;
+  font-size: 13px;
+}
+body.is-phone .offline-banner[hidden] { display: none; }
+body.is-phone .offline-banner:not([hidden]) {
+  animation: offline-banner-in 0.25s ease;
+}
+@keyframes offline-banner-in {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(0); }
+}
+body.is-phone .offline-banner .offline-retry {
+  margin-left: 0;
+  min-width: 44px;
+  min-height: 44px;
+}
+body.is-phone.banner-visible .content {
+  padding-top: var(--banner-h, 0px);
+}
+
+/* Grids: 2 columns on phones, 3 on tablets (coarse pointer, wider). */
+body.is-phone .anime-grid,
+body.is-phone .skeleton-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+body.is-phone .anime-grid .card-title { font-size: 13px; }
+@media (min-width: 700px) {
+  body.is-phone .anime-grid,
+  body.is-phone .skeleton-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Horizontal rows keep scroll-snap with a peek of the next card. */
+body.is-phone .cw-row {
+  scroll-snap-type: x mandatory;
+  padding-left: var(--space-4);
+  padding-right: var(--space-4);
+}
+body.is-phone .cw-card {
+  scroll-snap-align: start;
+  width: min(210px, calc((100vw - 40px) * 0.8));
+}
+
+/* Tap targets and inputs. */
+body.is-phone .btn,
+body.is-phone .btn-primary,
+body.is-phone .btn-ghost,
+body.is-phone .latest-btn,
+body.is-phone .server-btn {
+  min-height: 44px;
+}
+body.is-phone input,
+body.is-phone select,
+body.is-phone textarea {
+  font-size: 16px;
+}
+
+/* ---- Bottom sheet / action sheet / segmented control ---- */
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: var(--scrim);
+  display: flex;
+  align-items: flex-end;
+}
+.sheet {
+  width: 100%;
+  max-height: 85dvh;
+  overflow-y: auto;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-bottom: none;
+  border-radius: 16px 16px 0 0;
+  padding: 6px 16px calc(16px + var(--safe-bottom));
+  box-sizing: border-box;
+  box-shadow: var(--shadow-up-2);
+}
+.sheet-handle {
+  width: 36px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--border);
+  margin: 6px auto 10px;
+}
+.sheet-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 4px 0 10px;
+}
+.sheet-content { min-height: 0; }
+.sheet-text {
+  font-size: 14px;
+  color: var(--text-dim);
+  line-height: 1.45;
+}
+.sheet-action-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.sheet-action {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  color: var(--text);
+  font-size: 15px;
+  text-align: left;
+}
+.sheet-action:active { background: var(--surface); }
+.sheet-action.danger { color: var(--danger-text); }
+.sheet-action-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  color: var(--text-dim);
+}
+.sheet-action-icon svg { width: 20px; height: 20px; }
+.sheet-action.danger .sheet-action-icon { color: var(--danger-text); }
+.sheet-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+.sheet-actions .btn-primary,
+.sheet-actions .btn-ghost {
+  flex: 1;
+  min-height: 48px;
+}
+.seg {
+  display: flex;
+  gap: 2px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 3px;
+}
+.seg-opt {
+  flex: 1;
+  min-height: 44px;
+  border-radius: 8px;
+  color: var(--text-dim);
+  font-size: 13px;
+  font-weight: 600;
+}
+.seg-opt.active {
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+/* ================= phone page pass ================= */
+/* Every rule is scoped under body.is-phone (plus two utilities below),
+   so the desktop layout is untouched. */
+
+/* Safety net: nothing should push the page sideways on the phone. */
+body.is-phone img,
+body.is-phone video,
+body.is-phone canvas {
+  max-width: 100%;
+}
+body.is-phone .content {
+  overflow-x: hidden;
+}
+
+/* Utility: element only exists on the phone. */
+.phone-only {
+  display: none !important;
+}
+body.is-phone .phone-only {
+  display: inline-flex !important;
+  align-items: center;
+}
+
+/* ---- Browse ---- */
+body.is-phone .search-row {
+  position: sticky;
+  /* flush with the app bar while stuck (the content pane's 12 px top
+     padding is what left a gap) and full-bleed (the gutter is moved inside),
+     so it reads as part of the chrome, not a box floating over the cards */
+  top: -12px;
+  z-index: 30;
+  background: var(--bg);
+  margin-left: calc(-1 * var(--gutter));
+  margin-right: calc(-1 * var(--gutter));
+  padding: var(--space-2) var(--gutter);
+  gap: var(--space-2);
+  /* the Search section on the phone. The desktop moves the
+   *  row from the bottom of the feed to the top with a transform; the phone's
+   *  bar is already pinned to the top of the scroll container (that rule is
+   *  why the phone never loses the search bar while scrolling), so the
+   *  section's state change on the phone has nothing to travel — the state
+   *  changes (feed hidden, grid shown) and the row stays where it is. The
+   *  phone rule keeps its own position, so this only cancels the desktop's
+   *  motion; a phone-only behaviour stays phone-only. */
+  transform: none;
+  transition: none;
+}
+
+/* The desktop reserves the band its absolutely positioned row sits in while
+ *  the section is engaged; the phone's bar is sticky and gets its place from
+ *  this page's flow, so a reserve would push it 56px down when the section
+ *  opens (measured). The phone keeps no reserve — the grid the section shows
+ *  already flows under the pinned bar, which is why the phone has no seat to
+ *  travel to. */
+body.is-phone .browse.search-open {
+  padding-top: 0;
+}
+body.is-phone .search-row input {
+  height: 44px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+body.is-phone .search-row #browse-btn {
+  flex: none;
+  min-height: 44px;
+}
+body.is-phone .search-row .search-close {
+  width: 44px;
+  height: 44px;
+}
+body.is-phone .recent {
+  max-height: min(60vh, 420px);
+  overflow-y: auto;
+}
+
+/* ---- Detail ---- */
+/* 3a: two-column compact header */
+body.is-phone .detail-header {
+  gap: 12px;
+  align-items: flex-start;
+}
+body.is-phone .detail-cover {
+  width: 96px;
+  min-width: 96px;
+  height: auto;
+  aspect-ratio: 2 / 3;
+  margin: 0;
+}
+body.is-phone .detail-main {
+  gap: 8px;
+}
+body.is-phone .detail-title {
+  font-size: 18px;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+body.is-phone .detail-meta .chip:not(.detail-score) {
+  display: none; /* 3a: phone header shows key facts only, not genres */
+}
+body.is-phone .detail-extra {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 0;
+}
+body.is-phone .detail-extra .chip {
+  font-size: 11px;
+  padding: 2px 8px;
+}
+body.is-phone .detail-desc {
+  font-size: 14px;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+body.is-phone .detail-desc.desc-open {
+  -webkit-line-clamp: unset;
+}
+body.is-phone .detail-more {
+  align-self: flex-start;
+  min-height: 40px; /* d4: interactive */
+  padding: 8px 0;
+  margin-top: -4px;
+  background: none;
+  border: none;
+  color: var(--accent-text);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+}
+body.is-phone .mal-link {
+  min-height: 44px;
+}
+/* phone-wide touch target (d4): content-area icon buttons were 34px */
+body.is-phone .icon-btn {
+  width: 44px;
+  height: 44px;
+}
+/* 3b: collapsible "Your list entry" panel (phone) */
+body.is-phone .entry-details {
+  padding: 6px 8px;
+  gap: 6px;
+  scroll-margin-top: 56px;
+}
+body.is-phone .ed-summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px; /* d4: interactive */
+  padding: 4px 6px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-size: 13px;
+  text-align: left;
+}
+body.is-phone .ed-summary-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+body.is-phone .ed-caret {
+  display: inline-flex;
+  color: var(--text-dim);
+  transition: transform var(--transition);
+}
+body.is-phone .entry-details.ed-open .ed-caret {
+  transform: rotate(180deg);
+}
+body.is-phone .entry-details:not(.ed-open) .ed-body {
+  display: none;
+}
+body.is-phone .ed-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+body.is-phone .ed-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 12px;
+}
+body.is-phone .ed-grid .ed-label {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+body.is-phone .ed-grid .ed-score,
+body.is-phone .ed-grid .ed-date {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  min-height: 44px;
+}
+body.is-phone .ed-grid .ed-date {
+  -webkit-appearance: none;
+  appearance: none;
+}
+body.is-phone .ed-grid .ed-star {
+  width: 100%;
+  justify-content: flex-start;
+  min-height: 44px; /* d4: interactive */
+}
+@media (max-width: 339.98px) {
+  body.is-phone .ed-grid {
+    grid-template-columns: 1fr;
+  }
+}
+body.is-phone .detail-lib-btn {
+  min-height: 44px;
+  justify-content: center;
+}
+body.is-phone .detail-lib-caret {
+  display: none;
+}
+body.is-phone .server-row {
+  display: none; /* replaced by an action sheet on the phone */
+}
+body.is-phone .also-row {
+  flex-wrap: wrap;
+  align-items: center;
+}
+body.is-phone .detail-episodes .section-title {
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+body.is-phone .ep-unall {
+  min-height: 44px;
+  font-size: 12px;
+}
+body.is-phone .episode-btn {
+  padding: 12px;
+  font-size: 15px;
+  min-height: 56px;
+  gap: 12px;
+}
+body.is-phone .ep-num {
+  width: 40px;
+  height: 26px;
+  font-size: 13px;
+}
+body.is-phone .ep-toggle,
+body.is-phone .ep-up {
+  width: 32px;
+  height: 32px;
+}
+body.is-phone .ep-toggle {
+  font-size: 16px;
+}
+body.is-phone .ep-up {
+  font-size: 14px;
+}
+body.is-phone .ep-note {
+  display: none;
+}
+body.is-phone .continue-btn {
+  align-self: stretch;
+  width: 100%;
+  height: 48px;
+  margin: 0 0 16px;
+  font-size: 16px;
+}
+body.is-phone .ep-more {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-faint);
+  font-size: 16px;
+}
+body.is-phone .ex-relations {
+  flex-direction: row;
+  overflow-x: auto;
+  gap: 8px;
+  padding: 0 0 6px;
+}
+body.is-phone .ex-rel {
+  width: 180px;
+  min-width: 180px;
+  flex: 0 0 auto;
+  /* The card is 180px: cover + text. "Watch next season" does not fit beside
+     the text, so it wraps to a second line instead of squeezing the title to
+     nothing (the mobile harness measures that squeeze). */
+  align-items: flex-start;
+  flex-wrap: wrap;
+  row-gap: 6px;
+}
+body.is-phone .ex-rel-main {
+  flex: 1 1 100px;
+  min-width: 0;
+}
+/* The relation title IS the link, so it has to be tappable on its own. */
+body.is-phone .ex-rel-title {
+  min-height: 40px;
+  line-height: 1.35;
+}
+body.is-phone .ex-next-btn {
+  /* 0 shrink: with any shrink at all it squeezes the title instead of moving
+     to its own line. */
+  flex: 0 0 100%;
+  min-height: 44px;
+}
+body.is-phone .mal-link {
+  min-height: 44px;
+}
+
+/* ---- Library ---- */
+body.is-phone .lib-tabs {
+  display: none; /* replaced by the segmented control */
+}
+/* compact phone chrome — the head row (h2 + New bookshelf) is
+ dropped: the top bar already titles the page and the phone has no
+ bookshelf create/rename UI in an earlier version (mgmt gated !isPhone()). Saves a
+ full 60px row so the grid starts higher (spec 2e: 6 titles on the first
+ 390x844 screen). Desktop head row untouched. */
+body.is-phone .lib-head {
+  display: none;
+}
+/* tighter phone library block (top padding 18->8, gap 16->12;
+   horizontal 22px kept so card widths are unchanged). */
+body.is-phone .library {
+  padding: 8px 22px;
+  gap: 12px;
+}
+/* 2d: compact phone chrome — row 1: segmented tabs + one search field;
+   row 2: one "Filters & sort" button (carrying the result count) followed
+   by the bookshelf chips in a single horizontal scroll row. The status and
+   tag chip rows are hidden on the phone; their filters live in the
+   Filters & sort sheet. */
+body.is-phone .lib-phoneseg {
+  margin: 0;
+  flex: none;
+  align-self: center;
+}
+body.is-phone .lib-controls {
+  flex-wrap: wrap;
+  row-gap: 4px;
+  align-items: center;
+}
+body.is-phone .lib-search {
+  flex: 1 1 0;
+  min-width: 90px;
+  padding: 0 12px;
+  min-height: 40px; /* d4: interactive controls stay >= 40px */
+}
+/* the sheet's segmented control is one row of chrome on the
+   phone; 40px keeps the tap target >= 40 while saving 4px of row height. */
+body.is-phone .lib-phoneseg .seg-opt {
+  min-height: 40px;
+}
+body.is-phone .lib-desktop-ctl {
+  display: none !important;
+}
+body.is-phone .lib-controls > .chip-btn:not(.lib-filters-btn) {
+  display: none; /* Clear filters / Select: sheet + select bar instead */
+}
+/* Pick for me as an icon beside the search field */
+body.is-phone .lib-pick-btn {
+  flex: none;
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
+  justify-content: center;
+}
+body.is-phone .lib-pick-btn span {
+  display: none;
+}
+body.is-phone .lib-filters-btn {
+  flex: none;
+  min-height: 40px; /* d4: interactive controls stay >= 40px */
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+body.is-phone .lib-filters-btn .lib-count {
+  flex: none;
+  text-align: right;
+}
+body.is-phone .lib-shelf-row {
+  flex: 1 1 0;
+  min-width: 0;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  mask-image: linear-gradient(
+    to right,
+    var(--mask) calc(100% - 20px),
+    transparent 100%
+  );
+}
+body.is-phone .lib-shelf-row::-webkit-scrollbar {
+  display: none;
+}
+body.is-phone .lib-shelf-row .chip {
+  flex: none;
+  min-height: 40px; /* d4: interactive controls stay >= 40px */
+  min-width: 40px;
+}
+/* the desktop filter band is desktop-only. On the
+   phone the status/tag chips live in the Filters & sort sheet, and hiding the
+   band along with the two rows keeps an empty band from leaving a 16px gap in
+   the phone column. The row class names are unchanged: the harness selectors
+   and the sheet builders match on them. */
+body.is-phone .lib-filters {
+  display: none;
+}
+body.is-phone .lib-status-row,
+body.is-phone .lib-tag-row {
+  display: none; /* filters live in the Filters & sort sheet */
+}
+body.is-phone .lib-shelf-hint {
+  flex: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text-dim);
+}
+/* 2d: the author CSS (display:flex) outranks the [hidden] attribute's UA
+   rule, so the two chrome bars render as empty rows above the grid even
+   while hidden. Hide them properly on the phone (desktop unchanged). */
+body.is-phone .lib-stale-banner[hidden],
+body.is-phone .lib-selectbar[hidden] {
+  display: none;
+}
+/* 2d: the stale-titles banner collapses to one line on the phone.
+ slimmer padding to keep the grid high. */
+body.is-phone .lib-stale-banner {
+  flex-wrap: nowrap;
+  padding: 6px var(--space-3);
+}
+body.is-phone .lib-stale-banner .lib-stale-label {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+body.is-phone .lib-selectbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: var(--tabbar-total);
+  z-index: 85;
+  background: var(--bg-elevated);
+  border-top: 1px solid var(--border);
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 8px var(--space-3) 10px;
+  mask-image: linear-gradient(
+    to right,
+    var(--mask) calc(100% - 24px),
+    transparent 100%
+  );
+}
+body.is-phone .lib-selectbar::-webkit-scrollbar {
+  display: none;
+}
+body.is-phone .lib-selectbar .chip-btn {
+  flex: none;
+  min-height: 44px;
+}
+body.is-phone .lib-selectbar .lib-note {
+  flex: none;
+  align-self: center;
+}
+body.is-phone.lib-selecting .content {
+  padding-bottom: calc(var(--tabbar-total) + 72px);
+}
+body.is-phone .lib-grid {
+  gap: 10px;
+}
+/* 2b: fixed phone column counts. */
+body.is-phone .lib-grid.grid-small {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+body.is-phone .lib-grid.grid-medium {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+body.is-phone .lib-grid.grid-large {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 599.98px) {
+  body.is-phone .lib-grid.grid-small {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  body.is-phone .lib-grid.grid-medium {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  body.is-phone .lib-grid.grid-large {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+}
+/* 2e: at the smallest phone the third grid row would otherwise
+   straddle the fold, and the card's absolute-positioned controls (dots) are
+   overlays for d2. Push the grid down so that row starts fully below the
+   fold instead of crossing it. */
+@media (max-width: 379.98px) {
+  body.is-phone .lib-grid {
+    margin-top: 40px;
+  }
+}
+/* 2b: compact phone card — cover with overlays, 2-line title, one meta line. */
+body.is-phone .lib-cover-wrap {
+  position: relative;
+}
+body.is-phone .lib-cover-wrap .lib-cover {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  display: block;
+}
+/* 5c: card controls live in the in-flow body, not cover overlays — the
+   absolute play/score/prog overlays were cut by the fold at 360x740 and
+   poked past the viewport bottom (d2). Score moved into the meta line. */
+body.is-phone .lib-card .lib-progress {
+  margin: 5px 0 6px;
+}
+body.is-phone .lib-card .lib-card-actions {
+  display: flex;
+  gap: 6px;
+  align-items: stretch;
+}
+body.is-phone .lib-card .lib-card-actions .lib-play {
+  flex: 1;
+  min-height: 44px;
+  font-size: 13px;
+  padding: 0 8px;
+}
+body.is-phone .lib-card .lib-card-actions .lib-card-dots {
+  width: 40px;
+  flex: 0 0 40px;
+  font-size: 16px;
+  line-height: 1;
+}
+body.is-phone .lib-card .ep-badge {
+  top: 8px;
+  right: 8px;
+  font-size: 10.5px;
+}
+body.is-phone .lib-card .lib-body {
+  display: flex;
+  flex-direction: column;
+  padding: 4px 8px 6px;
+  gap: 2px;
+}
+body.is-phone .lib-card .lib-card-title {
+  font-size: 12.5px;
+  line-height: 1.2;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+body.is-phone .lib-card .lib-card-meta {
+  font-size: 11.5px;
+  color: var(--text-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+body.is-phone .lib-card .sel-check {
+  z-index: 3;
+}
+/* 2c: purpose-built phone list row — 48x68 cover, 2-line clamped title,
+   meta line of nowrap chunks that wrap as whole chunks, thin progress bar
+   spanning the middle column's full width, 44px Play + 44px "..." on the
+   right. Replaces the fixed 90px bar and the three desktop buttons. */
+body.is-phone .lib-row {
+  padding: 8px 10px;
+  gap: 10px;
+}
+body.is-phone .lib-row .lib-list-cover {
+  width: 48px;
+  height: 68px;
+}
+body.is-phone .lib-row .lib-row-title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  overflow: hidden;
+  min-width: 0;
+}
+body.is-phone .lib-row .lib-row-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 8px;
+  min-width: 0;
+}
+body.is-phone .lib-row .lib-meta-chunk {
+  white-space: nowrap;
+  font-size: 11.5px;
+  color: var(--text-dim);
+}
+body.is-phone .lib-row .lib-status-chunk {
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 1px 7px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-2);
+}
+body.is-phone .lib-row .lib-row-meta .lib-score-chip {
+  font-size: 10.5px;
+}
+body.is-phone .lib-row .lib-row-progress {
+  width: 100%;
+  margin-top: 3px;
+}
+body.is-phone .lib-row .lib-row-actions {
+  gap: 8px;
+}
+body.is-phone .lib-phone-play {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+body.is-phone .lib-phone-play svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+body.is-phone .lib-phone-dots {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--text-dim);
+  font-size: 17px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+body.is-phone .lib-phone-dots:active {
+  background: var(--veil-strong);
+}
+/* Stale-watch rows: action buttons wrap onto their own row. */
+body.is-phone .lib-row:has(.lib-stale-actions) {
+  flex-wrap: wrap;
+}
+body.is-phone .lib-row:has(.lib-stale-actions) .lib-stale-actions {
+  flex: 1 1 100%;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+body.is-phone .lib-row:has(.lib-stale-actions) .btn-ghost {
+  flex: 1 1 auto;
+  min-height: 44px;
+}
+
+/* Phone filters sheet internals. */
+body.is-phone .lib-phone-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+body.is-phone .lib-phone-filters .sheet-field-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-faint);
+  letter-spacing: 0;
+}
+body.is-phone .lib-phone-filters .setting-select {
+  width: 100%;
+  min-height: 44px;
+  font-size: 16px;
+}
+body.is-phone .lib-phone-filters .chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ---- Discover ---- */
+body.is-phone .disc-tabs {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+body.is-phone .disc-tabs::-webkit-scrollbar {
+  display: none;
+}
+body.is-phone .disc-tab {
+  white-space: nowrap;
+  flex: none;
+  min-height: 44px;
+}
+body.is-phone .disc-day-tabs {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding-bottom: 4px;
+}
+body.is-phone .disc-day-tabs::-webkit-scrollbar {
+  display: none;
+}
+body.is-phone .disc-day {
+  flex: none;
+  min-height: 44px;
+  min-width: 44px;
+}
+/* The schedule / season / top-40 panes are answered by AniList, so on a phone
+   these rows are on screen for real. Their title IS the link, so it has to be
+   at least a 40px band, and a relation/recommendation card must not collapse
+   to a label when its cover is still loading (or never arrives). */
+body.is-phone .disc-entry-title {
+  min-height: 40px;
+}
+body.is-phone .ex-card {
+  min-height: 44px;
+}
+body.is-phone .disc-countdown {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* ---- Export: one column, touch-sized controls ---- */
+body.is-phone .xp-grid {
+  grid-template-columns: 1fr;
+}
+body.is-phone .xp-card {
+  padding: var(--space-3);
+}
+body.is-phone .xp-card .btn,
+body.is-phone .xp-card .btn-primary,
+body.is-phone .xp-card .btn-ghost,
+body.is-phone .xp-toggle,
+body.is-phone .xp-fold-sum,
+body.is-phone .xp-pick,
+body.is-phone .xp-paste .setting-input {
+  min-height: 44px;
+}
+body.is-phone .xp-fold-sum {
+  display: flex;
+  align-items: center;
+}
+body.is-phone .xp-check {
+  min-height: 44px;
+}
+body.is-phone .xp-check input[type='checkbox'] {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+}
+body.is-phone .xp-pick,
+body.is-phone .xp-paste {
+  flex-basis: 100%;
+}
+
+/* ---- Settings: grouped collapsible list, stacked rows ---- */
+body.is-phone .settings {
+  margin-left: 12px;
+  margin-right: 12px;
+}
+/* the desktop section list is not used on the phone - the
+   collapsible groups are the navigation there. */
+body.is-phone .settings-nav {
+  display: none;
+}
+body.is-phone .settings-body {
+  display: block;
+}
+body.is-phone .settings-cols {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+body.is-phone .settings-nomatch,
+body.is-phone .settings-match {
+  opacity: 1;
+}
+body.is-phone .settings-section {
+  padding: 0;
+  gap: 0;
+}
+body.is-phone .settings-section .section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 12px;
+  margin: 0;
+  cursor: pointer;
+  user-select: none;
+  scroll-margin-top: calc(var(--topbar-h, 48px) + 4px);
+}
+body.is-phone .settings-section .settings-summary {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-faint);
+}
+body.is-phone .settings-section .settings-chev {
+  margin-left: auto;
+  color: var(--text-faint);
+  display: inline-flex;
+  flex: none;
+  transition: transform 120ms ease;
+}
+body.is-phone .settings-section.collapsed .settings-chev {
+  transform: rotate(-90deg);
+}
+body.is-phone .settings-section.collapsed > :not(.section-title) {
+  display: none;
+}
+/* stacked rows: label + hint on top, control below at full width */
+body.is-phone .setting-row {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  min-height: 48px;
+  padding: 10px 12px;
+}
+/* switch/checkbox rows keep the control on line 1, right-aligned */
+body.is-phone .setting-row-check {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+body.is-phone .setting-row > .setting-label-block {
+  flex: 1;
+  min-width: 0;
+}
+body.is-phone .setting-label {
+  font-size: 14.5px;
+}
+body.is-phone .setting-hint {
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--text-faint);
+  max-width: none;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow-wrap: anywhere;
+  overflow: hidden;
+}
+body.is-phone .setting-hint.hint-more {
+  -webkit-line-clamp: unset;
+  display: block;
+}
+body.is-phone .hint-more {
+  margin-top: 4px;
+  min-height: 40px;
+  padding: 0 14px;
+}
+body.is-phone .setting-check {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  flex: none;
+  accent-color: var(--accent-text);
+}
+body.is-phone .setting-select,
+body.is-phone .setting-input {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  height: auto;
+  min-height: 44px;
+  font-size: 16px;
+}
+body.is-phone .accent-row {
+  width: 100%;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+body.is-phone .accent-color {
+  width: 56px;
+  height: 40px;
+}
+body.is-phone .accent-hex {
+  flex: 1;
+  min-width: 100px;
+}
+body.is-phone .accent-presets {
+  width: 100%;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+body.is-phone .accent-swatch {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+}
+/* storage rows: name + size stay on one line, clear buttons take line 2 */
+body.is-phone .storage-line {
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+body.is-phone .storage-name {
+  width: auto;
+  flex: 1;
+}
+body.is-phone .storage-size {
+  flex: none;
+}
+body.is-phone .storage-line .btn-ghost {
+  width: 100%;
+  margin-left: 0;
+}
+/* tablet-width phones: two columns of groups */
+@media (min-width: 700px) {
+  body.is-phone .settings {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+  body.is-phone .settings > .lib-head {
+    grid-column: 1 / -1;
+  }
+}
+
+/* the phone had NO Save control at all. The button
+   lived in the view's `.lib-head` row, and that class is the Library head row
+   which `body.is-phone .lib-head { display: none }` above hides - the Settings
+   head was collateral. Measured pre-fix on 390x844 and 412x915: no `.btn-primary`
+   containing 'Save settings' existed anywhere in the rendered DOM (the selector
+   matched nothing), so every change the user made in every group was collected
+   and thrown away on unmount. The bar is fixed above the phone tab bar, using
+   the same `--tabbar-total` the tab bar itself is placed with, so it cannot
+   drift under the nav; `--settings-savebar-h` is its height, and the `.content`
+   bottom padding below reserves that much space so the last group is never
+   hidden behind it. The mobile harness re-measures the bar's height and fails
+   if this number drifts.
+*/
+body.is-phone .settings-savebar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: var(--tabbar-total);
+  z-index: 85;
+  box-sizing: border-box;
+  min-height: var(--settings-savebar-h);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-5);
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+/* ---- Diagnostics: logs wrap inside their own scroller ---- */
+body.is-phone .diag-logbox {
+  height: 280px;
+  font-size: 11px;
+}
+body.is-phone .diag-logline {
+  grid-template-columns: 34px 58px 1fr auto;
+  gap: 6px;
+}
+body.is-phone .diag-table td,
+body.is-phone .diag-table th {
+  overflow-wrap: anywhere;
+}
+body.is-phone .diag-actions {
+  flex-wrap: wrap;
+}
+body.is-phone .diag-actions .btn-primary,
+body.is-phone .diag-actions .btn-secondary {
+  flex: 1 1 auto;
+}
+
+/* ---- Player ---- */
+body.is-phone .player {
+  gap: var(--space-2);
+}
+/* phone resolving overlay — ONE overlay in the stage
+   (spinner + elapsed only); the skip button lives below the controls. */
+body.is-phone .player-resolving .resolving-skip {
+  display: none;
+}
+body.is-phone .resolving-skip-phone {
+  display: none;
+}
+body.is-phone .resolving-skip-phone:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 44px;
+  margin: 0 0 12px;
+  font-size: 14px;
+}
+body.is-phone .player-stage {
+  flex: none;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 16 / 9;
+  border-radius: 0;
+}
+/* two-row phone control bar that never exceeds the
+   viewport width — row 1: time / full-width seek / duration; row 2: grid
+   of 44px icon buttons. The volume slider and inline speed/subtitle
+   controls are gone on the phone (speed + subtitles open sheets). */
+body.is-phone .player-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  padding: 8px 10px 10px;
+  min-height: 0;
+}
+body.is-phone .player-bar .vol,
+body.is-phone .player-bar .op-wrap,
+body.is-phone .player-bar .sub-select,
+body.is-phone .player-bar .speed-wrap,
+body.is-phone .player-bar .speed-menu {
+  display: none;
+}
+/* Anime4K keeps its button on the phone (its choices open as a sheet) */
+body.is-phone .player-bar .a4k-wrap {
+  display: inline-flex;
+}
+body.is-phone .player-bar .a4k-menu {
+  display: none;
+}
+body.is-phone .a4k-btn {
+  min-width: 44px;
+  min-height: 44px;
+}
+body.is-phone .a4k-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+body.is-phone .a4k-sheet .speed-opt {
+  min-height: 44px;
+  font-size: var(--fs-md);
+}
+body.is-phone .player-bar .seek-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+body.is-phone .player-bar .seek-row .time,
+body.is-phone .player-bar .seek-row .time-dur {
+  flex: none;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+body.is-phone .player-bar .seek-row .time-dur {
+  /* the rail is dark in both themes: page text colours are unreadable on it */
+  color: var(--on-stage);
+}
+body.is-phone .player-bar .seek-row .seek-wrap {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+body.is-phone .player-bar .btn-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(44px, 1fr));
+  gap: 4px;
+  width: 100%;
+}
+body.is-phone .player-bar .btn-row .icon-btn,
+body.is-phone .player-bar .btn-row .speed-btn {
+  width: 100%;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  font-size: 13px;
+}
+body.is-phone .player-bar .seek-wrap input.seek {
+  width: 100%;
+  height: 44px;
+}
+body.is-phone .player-sheet-opts {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+body.is-phone .player-sheet-opts .speed-opt {
+  width: 100%;
+  min-height: 44px;
+  font-size: 14px;
+  text-align: left;
+}
+/* landscape fullscreen — the control bar overlays the bottom
+   with side safe-area padding, the title + back button overlay the top;
+   nothing sits under the notch. */
+body.is-phone .player:fullscreen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: var(--stage);
+  gap: 0;
+}
+body.is-phone .player:fullscreen .player-stage {
+  position: absolute;
+  inset: 0;
+  flex: none;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  aspect-ratio: auto;
+  border-radius: 0;
+}
+body.is-phone .player:fullscreen .player-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 6;
+  padding: calc(var(--safe-top) + 8px) calc(var(--safe-right) + 12px) 14px calc(var(--safe-left) + 12px);
+  background: linear-gradient(var(--scrim), transparent);
+}
+body.is-phone .player:fullscreen .player-top .ep-prev,
+body.is-phone .player:fullscreen .player-top .ep-next,
+body.is-phone .player:fullscreen .player-top .server-switch {
+  display: none;
+}
+body.is-phone .player:fullscreen .player-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 6;
+  margin: 0;
+  padding: 12px calc(var(--safe-right) + 10px) calc(var(--safe-bottom) + 8px) calc(var(--safe-left) + 10px);
+  background: linear-gradient(transparent, var(--scrim-strong));
+  border: 0;
+  border-radius: 0;
+}
+body.is-phone .player:fullscreen .resolving-skip-phone {
+  display: none;
+}
+body.is-phone .player-bar .seek-bubble {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  transform: translateX(-50%);
+  padding: 2px 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 8;
+}
+body.is-phone .player.phone-controls-hidden .player-bar {
+  display: none;
+}
+body.is-phone .skip-op-btn {
+  min-height: 44px;
+  padding: 10px 16px;
+  font-size: 14px;
+}
+body.is-phone .op-hint {
+  display: none;
+}
+body.is-phone .server-btn {
+  min-height: 44px;
+  font-size: 13px;
+}
+body.is-phone .resume-actions .btn-primary,
+body.is-phone .resume-actions .btn-ghost {
+  min-height: 44px;
+}
+
+/* ---- Step 5b: phone layout fixes for long pages ---- */
+/* Browse: pill buttons keep >=40px in the smaller dimension. */
+body.is-phone .latest-btn {
+  min-width: 44px;
+  justify-content: center;
+}
+/* Continue Watching: title box stops short of the badge so the two
+   sibling text boxes never overlap (d5). */
+body.is-phone .cw-title {
+  display: inline-block;
+  width: calc(100% - 44px);
+  max-width: calc(100% - 44px);
+}
+
+/* Diagnostics: touch targets, scrollable tables, level badge, collapsible
+   section headers. */
+body.is-phone .btn-secondary {
+  min-height: 44px;
+}
+body.is-phone .diag-redact {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+body.is-phone .diag-redact input[type='checkbox'] {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+}
+body.is-phone .diag-logcontrols input,
+body.is-phone .diag-logcontrols select {
+  min-height: 44px;
+}
+body.is-phone .diag-session {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+body.is-phone .diag-table {
+  display: block;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+body.is-phone .diag-error summary {
+  flex-wrap: wrap;
+}
+body.is-phone .diag-error .diag-bad,
+body.is-phone .diag-error .diag-warn {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+body.is-phone .diag-section {
+  padding: 0;
+}
+body.is-phone .diag-section-toggle {
+  width: 100%;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 14px;
+  background: none;
+  border: none;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-align: left;
+  cursor: pointer;
+}
+body.is-phone .diag-toggle-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+body.is-phone .diag-toggle-chev {
+  flex: 0 0 auto;
+  color: var(--text-faint);
+}
+body.is-phone .diag-section .diag-body {
+  padding: 0 14px 14px;
+}
+/* Help: long inline code must wrap instead of stretching the page (d1);
+   tables size to content inside their existing scroll wrapper so cells do
+   not squeeze (d3). */
+body.is-phone .help code {
+  overflow-wrap: anywhere;
+}
+body.is-phone .help .markdown table {
+  width: max-content;
+  min-width: 100%;
+}
+
+/* Keyboard focus: one visible ring in both themes. Phone
+   controls are keyboard-reachable on a keyboard phone or a narrow desktop
+   window, and the ring color comes from --accent, which is AA in both sets. */
+body.is-phone .tabbar-item:focus-visible {
+  box-shadow: var(--focus-ring);
+}
+
+/* on the phone the Filters sheet is the only way to
+   set a status, a tag or favorites, so its chips are the filter controls —
+   measured at 25px tall (45-100px wide), under this app's own 40px tap
+   minimum (D4). The sheet is closed while the walk's detectors run, which is
+   how it stayed unmeasured: D4 saw the page-level chip rows only when they
+   were display:none. They grow here; the desktop toolbar chip keeps its
+   compact 25px because it sits in a toolbar, not in a phone sheet. */
+body.is-phone .lib-phone-filters .chip {
+  min-height: 40px;
+  min-width: 40px; /* D4 measures the SMALLER side; a two-letter tag would fail it */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 0;
+  padding-bottom: 0;
+  font-size: 13px;
+}
+
+/* Sources & Extensions: source settings are app settings, so
+   the phone page shows the same four controls the desktop shows. Measured
+   pre-fix at 360x740 and 430x932: the reorder buttons painted 24x24 and the
+   sub/dub radios 13x13, under this app's own 40px tap minimum (D4). They had
+   never been measured before because the phone's Settings page kept that block
+   detached (the extension rows it fed are desktop-only) — the page moved, the
+   controls did not, so the tap targets are what the new page has to satisfy.
+   The radio column stacks: three labels of ~110px do not fit in a 360px page
+   in a row. */
+body.is-phone .prio-btn {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+}
+body.is-phone .prio-btn svg { width: 18px; height: 18px; }
+body.is-phone .sd-opts {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: var(--space-2);
+}
+body.is-phone .sd-opt {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  gap: 10px;
+}
+body.is-phone .sd-opt input[type='radio'] {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+
+}
+body.is-phone .setting-select { min-height: 44px; }
+
+/* ==========================================================================
+ * phone pass for the new desktop layouts ("cel & pencil")
+ * ========================================================================== */
+/* title / detail header: the desktop's 220 px cover column becomes 96 px */
+body.is-phone .detail-header {
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 14px;
+}
+body.is-phone .detail-header > .detail-cover,
+body.is-phone .detail-header > .cover-frame {
+  border-radius: var(--radius);
+  box-shadow:
+    4px 4px 0px -1px var(--bg),
+    4px 4px 0px 0px var(--border-strong);
+}
+body.is-phone .detail-header > .cover-frame img {
+  border-radius: var(--radius);
+}
+body.is-phone .detail-header > .cover-frame.no-cover::after {
+  font-size: 36px;
+}
+body.is-phone .detail-title {
+  font-size: 20px;
+  line-height: 1.2;
+}
+body.is-phone .detail-alt {
+  font-size: 12px;
+}
+body.is-phone .detail-top {
+  margin-bottom: 0;
+}
+body.is-phone .detail {
+  gap: var(--space-5);
+}
+/* exposure sheet: finger-sized cells */
+body.is-phone .ep-sheet {
+  grid-template-columns: repeat(auto-fill, minmax(52px, 1fr));
+}
+body.is-phone .ep-sheet .ep-cell {
+  min-height: 48px;
+}
+body.is-phone .ep-resume {
+  flex-wrap: wrap;
+}
+/* where to watch: two columns of source cards */
+body.is-phone .title-sources {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4) var(--space-3);
+}
+/* feed rows: smaller cels, touch scrolling, no arrow buttons */
+body.is-phone .latest-row > .anime-card,
+body.is-phone .latest-row > .skeleton {
+  width: 124px;
+}
+body.is-phone .latest-row,
+body.is-phone .cw-row {
+  -webkit-mask-image: none;
+  mask-image: none;
+  scroll-snap-type: x mandatory;
+}
+body.is-phone .row-arrow {
+  display: none;
+}
+body.is-phone .latest-header {
+  flex-wrap: wrap;
+}
+body.is-phone .latest-header::after {
+  display: none;
+}
+body.is-phone .latest-name,
+body.is-phone .cw .section-title {
+  font-size: 18px;
+  margin-right: auto;
+}
+body.is-phone .latest-btn[aria-label^='Refresh'] {
+  width: 44px;
+}
+body.is-phone .cw-card {
+  width: min(280px, calc((100vw - 40px) * 0.86));
+  grid-template-columns: 64px 1fr;
+}
+/* no hover on a phone; removing is in the long-press sheet */
+body.is-phone .cw-remove {
+  display: none;
+}
+body.is-phone .cw-title {
+  padding-right: 0;
+}
+body.is-phone .cw-cover {
+  width: 64px;
+}
+body.is-phone .browse {
+  gap: var(--space-5);
+}
+body.is-phone .search-row {
+  max-width: none;
+}
+/* the "Show more" sheet rises from the bottom on the phone */
+body.is-phone .more-overlay {
+  width: 100%;
+  top: calc(var(--safe-top) + 24px);
+  border-left: none;
+  border-top: 1px solid var(--border);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  animation-name: sheet-in-up;
+}
+@keyframes sheet-in-up {
+  from {
+    transform: translateY(32px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+/* schedule: the time column narrows; the badge wraps under */
+/* the time column holds the clock and a wrapping countdown; a real
+   gap separates it from the cover */
+body.is-phone .disc-entry {
+  grid-template-columns: 64px 44px minmax(0, 1fr);
+  column-gap: 12px;
+  align-items: start;
+}
+body.is-phone .disc-entry-when {
+  min-width: 0;
+}
+body.is-phone .disc-countdown {
+  white-space: normal;
+  line-height: 1.3;
+}
+body.is-phone .disc-lib-badge {
+  grid-column: 3;
+  justify-self: start;
+}
+body.is-phone .disc-entry-time {
+  font-size: 14px;
+}
+/* statistics ledger: one column */
+body.is-phone .stats-cards {
+  grid-template-columns: minmax(0, 1fr);
+}
+/* player rail on the phone stays dark and rounded */
+body.is-phone .player-stage {
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+body.is-phone .player-bar {
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+/* toasts sit above the tab bar */
+body.is-phone #sakuga-toast {
+  left: var(--space-4);
+  right: var(--space-4);
+  bottom: calc(var(--tabbar-total) + 12px);
+  max-width: none;
+}
+/* the title page's facts chips wrap instead of running off the screen */
+body.is-phone .detail-extra .chip,
+body.is-phone .detail-meta .chip {
+  white-space: normal;
+  max-width: 100%;
+  height: auto;
+  min-height: 26px;
+  padding: 3px 10px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+body.is-phone .detail-main {
+  min-width: 0;
+}
+body.is-phone .detail-more {
+  min-width: 64px;
+  padding: 8px 14px;
+}
+/* a compact library card: the cover crops to 3:4 so three rows of the
+ medium grid start on the first screen (the requirement) */
+body.is-phone .lib-cover-wrap .lib-cover {
+  aspect-ratio: 4 / 5;
+}
+body.is-phone .lib-card .lib-progress {
+  margin: 3px 0 4px;
+}
+body.is-phone .library {
+  gap: 8px;
+  padding-top: 4px;
+}
+body.is-phone .lib-grid {
+  gap: 8px;
+}
+body.is-phone .lib-card .lib-body {
+  padding: 4px 8px 5px;
+}
+/* phones scroll with overlay bars; keep the walked layout's width */
+body.is-phone .content {
+  scrollbar-gutter: auto;
+}
+/* sweep: the app bar already has Back — the page's own back button
+   would be a second one on title/detail pages and in the player */
+body.is-phone .detail-top {
+  display: none;
+}
+body.is-phone .player-top > .icon-btn:first-child {
+  display: none;
+}
+/* a facts chip that wraps onto several lines is a tag, not a pill */
+body.is-phone .detail-extra .chip,
+body.is-phone .detail-meta .chip {
+  border-radius: var(--radius-sm);
+}
+
+
+/* ---- an earlier version manga (phone) ---- */
+body.is-phone .mode-switch {
+  margin-left: 0;
+  flex: 0 0 auto;
+}
+body.is-phone .mode-opt {
+  min-height: 40px;
+  padding: 0 10px;
+}
+/* the manga source page keeps its read mark on the row (the anime
+   page moves it into a sheet); the mark gets a full touch target. */
+body.is-phone .manga-detail .ep-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+}
+/* the reader takes the whole screen: no app bar, no tab bar */
+body.is-phone[data-route='read'] .topbar,
+body.is-phone[data-route='read'] .tabbar {
+  display: none;
+}
+body.is-phone[data-route='read'] .content {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+body.is-phone .reader {
+  margin: 0 calc(-1 * var(--gutter));
+}
+body.is-phone .rd-bar {
+  position: sticky;
+  top: 0;
+  min-height: calc(48px + var(--safe-top));
+  padding-top: calc(2px + var(--safe-top));
+  padding-bottom: 2px;
+}
+/* rotation lock. When the phone turns while locked, the reader
+   becomes a fixed layer turned back by the same angle (it scrolls by itself),
+   so it stays upright relative to the phone. */
+body.is-phone .rd-lock.on {
+  color: var(--accent);
+}
+body.rd-rotation-active {
+  overflow: hidden;
+}
+body.is-phone .reader.rd-rotated {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 50;
+  margin: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: var(--bg);
+  transform-origin: top left;
+  -webkit-overflow-scrolling: touch;
+}
+body.is-phone .reader.rd-rot-90 {
+  width: 100vh;
+  height: 100vw;
+  transform: translateY(100vh) rotate(-90deg);
+}
+body.is-phone .reader.rd-rot-270 {
+  width: 100vh;
+  height: 100vw;
+  transform: translateX(100vw) rotate(90deg);
+}
+body.is-phone .reader.rd-rot-180 {
+  width: 100vw;
+  height: 100vh;
+  transform-origin: center;
+  transform: rotate(180deg);
+}
+body.is-phone .reader.rd-rotated .rd-bar {
+  padding-top: 2px;
+  min-height: 48px;
+}
+body.is-phone .reader.rd-paged .rd-page {
+  height: calc(100vh - 52px - var(--safe-top));
+}
+body.is-phone .rd-mode-menu {
+  right: 8px;
+  left: 8px;
+  top: calc(52px + var(--safe-top));
+}
+body.is-phone .rd-column {
+  max-width: none;
+}
+body.is-phone .rd-list-btn,
+body.is-phone .rd-mode,
+body.is-phone .rd-lock,
+body.is-phone .rd-back {
+  min-height: 44px;
+  min-width: 44px;
+}
+body.is-phone .rd-sheet {
+  left: 0;
+  right: 0;
+  top: auto;
+  bottom: 0;
+  width: auto;
+  max-height: 70vh;
+  border-radius: var(--radius) var(--radius) 0 0;
+  padding-bottom: var(--safe-bottom);
+}
+body.is-phone .rd-sheet-item {
+  min-height: 48px;
+}
+
+/* Sources page: fingers */
+body.is-phone .src-switch {
+  min-height: 44px;
+}
+body.is-phone .src-default,
+body.is-phone .ext-remove {
+  min-height: 44px;
+}

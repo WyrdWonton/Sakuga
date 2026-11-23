@@ -1,0 +1,12 @@
+{
+  "name": "Sakuga",
+  "short_name": "Sakuga",
+  "display": "standalone",
+  "start_url": "./",
+  "background_color": "#151412",
+  "theme_color": "#151412",
+  "icons": [
+    { "src": "./icons/sakuga-256.png?v=39b3abdfea", "sizes": "256x256", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/sakuga-512.png?v=2114dc427f", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

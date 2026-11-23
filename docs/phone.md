@@ -1,0 +1,105 @@
+# Phone setup
+
+The phone uses the computer's Sakuga through its browser: same library, settings and
+sources. Browsing, search and playback run on the computer, which must be on and running
+Sakuga. Episodes and chapters saved to the phone play without the computer.
+
+Nothing is installed from an app store. The phone page can be added to the home screen as an
+installable web app.
+
+## Connection modes
+
+**Settings → Remote access → Allow my phone to use Sakuga**, then choose
+**Where phones can connect from**:
+
+| Mode | Reachable from | Use |
+| --- | --- | --- |
+| This computer only | Loopback | Behind `tailscale serve` (HTTPS) |
+| Tailscale only | Your tailnet | Away from home, plain HTTP on port 47800 |
+| Home network and Tailscale | LAN and tailnet | At home on Wi-Fi |
+
+The server listens on port 47800 (configurable). On a LAN, allow the port in the computer's
+firewall for your local network only (see [Linux](install-linux.md#firewall); Windows prompts
+on first start).
+
+## Pairing
+
+1. **Settings → Remote access → Pair a new device.**
+2. On the phone, open the address listed under **Addresses** (use the IP address, not a
+   `.local` name) and enter the six-digit code, or scan the QR code.
+3. Name the device.
+
+Codes expire after five minutes. Five wrong codes block that address for five minutes.
+Paired devices are listed in the same section and can be revoked individually.
+
+## Tailscale
+
+Tailscale connects the phone and the computer over an encrypted tunnel without opening a
+port to the internet.
+
+1. Install Tailscale on the computer and sign in:
+
+   ```bash
+   sudo systemctl enable --now tailscaled
+   sudo tailscale up
+   ```
+
+   Other platforms: <https://tailscale.com/download>.
+2. Install the Tailscale app on the phone and sign in to the same tailnet.
+3. In Sakuga choose **Tailscale only**. **Addresses** shows `http://100.x.y.z:47800`.
+
+### HTTPS (required for offline use)
+
+Offline downloads and the installable app need a secure origin. Enable **HTTPS
+Certificates** in the Tailscale admin console, then:
+
+```bash
+sudo tailscale serve --bg 47800
+```
+
+Set Sakuga to **This computer only** and open `https://<computer>.<tailnet>.ts.net` on the
+phone, without a port. **Check connection** in Remote access verifies each step from the
+computer.
+
+Do not enable Tailscale Funnel for Sakuga; it exposes the computer to the internet.
+
+## Installing the web app
+
+- **iOS (Safari):** Share → Add to Home Screen.
+- **Android (Chrome):** menu → Install app.
+
+Open Sakuga from the home screen icon afterwards. The installed app has its own storage,
+separate from the browser tab.
+
+## Offline downloads
+
+Over HTTPS, the phone's **Downloads** page shows **On this phone**:
+
+- **Save to phone** copies an episode or chapter the computer has downloaded into the
+  phone's private storage. **Download to this phone** in the download menu downloads on
+  the computer and copies it to the phone when it is ready.
+- Saving runs only while the app is open; mobile browsers suspend it in the background.
+- **Keep my downloads** asks the browser to make the storage persistent. iOS may still clear
+  website storage under severe storage pressure.
+
+When the computer cannot be reached, Library, Downloads, the player and the reader work from
+what is stored on the phone. Playback progress made offline is sent to the computer when it
+is reachable again; a newer record on the computer takes precedence and watched episodes
+stay watched.
+
+## Limits
+
+- Installing extensions, changing download folders, updating the app and writing to AniList
+  are only available on the computer.
+- Website players (embeds) run on the phone and show the site's ads. A content blocker
+  helps (wBlock on iOS, Firefox with uBlock Origin on Android). If an embed stays black,
+  **Try without sandbox** appears after about eight seconds.
+
+## Troubleshooting
+
+| Symptom | Check |
+| --- | --- |
+| The address does not open | Same network; guest Wi-Fi and AP isolation block devices; firewall rule; connection mode includes the network |
+| Asked to pair again | The device was revoked or the browser's site data was cleared |
+| Offline features missing | The page is not on the HTTPS address, or not opened from the home screen icon |
+| Tailscale page does not load | **Check connection** in Remote access names the failing step |

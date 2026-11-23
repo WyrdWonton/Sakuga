@@ -1,0 +1,115 @@
+{
+  "data": {
+    "Page": {
+      "pageInfo": {
+        "hasNextPage": true
+      },
+      "media": [
+        {
+          "id": 21,
+          "idMal": 21,
+          "isAdult": false,
+          "type": "ANIME",
+          "title": {
+            "romaji": "ONE PIECE",
+            "english": "ONE PIECE",
+            "native": "ONE PIECE"
+          },
+          "coverImage": {
+            "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21-ELSYx3yMPcKM.jpg",
+            "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx21-ELSYx3yMPcKM.jpg",
+            "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx21-ELSYx3yMPcKM.jpg"
+          },
+          "format": "TV",
+          "status": "RELEASING",
+          "episodes": null,
+          "duration": 24,
+          "season": "FALL",
+          "seasonYear": 1999,
+          "averageScore": 87,
+          "popularity": 764872,
+          "genres": [
+            "Action",
+            "Adventure",
+            "Comedy",
+            "Drama",
+            "Fantasy"
+          ],
+          "nextAiringEpisode": {
+            "airingAt": 1798985760,
+            "timeUntilAiring": 5392106,
+            "episode": 1181
+          }
+        },
+        {
+          "id": 195516,
+          "idMal": 61987,
+          "isAdult": false,
+          "type": "ANIME",
+          "title": {
+            "romaji": "Kusuriya no Hitorigoto 3rd Season",
+            "english": "The Apothecary Diaries Season 3",
+            "native": "\u85ac\u5c4b\u306e\u3072\u3068\u308a\u3054\u3068 \u7b2c3\u671f"
+          },
+          "coverImage": {
+            "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx195516-MJpUZlOberqH.jpg",
+            "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx195516-MJpUZlOberqH.jpg",
+            "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx195516-MJpUZlOberqH.jpg"
+          },
+          "format": "TV",
+          "status": "RELEASING",
+          "episodes": 12,
+          "duration": 24,
+          "season": "FALL",
+          "seasonYear": 2026,
+          "averageScore": 85,
+          "popularity": 108141,
+          "genres": [
+            "Drama",
+            "Mystery"
+          ],
+          "nextAiringEpisode": {
+            "airingAt": 1793973600,
+            "timeUntilAiring": 379946,
+            "episode": 6
+          }
+        },
+        {
+          "id": 195604,
+          "idMal": 61967,
+          "isAdult": false,
+          "type": "ANIME",
+          "title": {
+            "romaji": "Black Clover 2nd Season",
+            "english": "Black Clover Season 2",
+            "native": "\u30d6\u30e9\u30c3\u30af\u30af\u30ed\u30fc\u30d0\u30fc \u7b2c2\u671f"
+          },
+          "coverImage": {
+            "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx195604-tSZcfKbVqSEG.jpg",
+            "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx195604-tSZcfKbVqSEG.jpg",
+            "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx195604-tSZcfKbVqSEG.jpg"
+          },
+          "format": "TV",
+          "status": "RELEASING",
+          "episodes": null,
+          "duration": 24,
+          "season": "FALL",
+          "seasonYear": 2026,
+          "averageScore": 87,
+          "popularity": 102567,
+          "genres": [
+            "Action",
+            "Adventure",
+            "Comedy",
+            "Fantasy"
+          ],
+          "nextAiringEpisode": {
+            "airingAt": 1794060000,
+            "timeUntilAiring": 466346,
+            "episode": 6
+          }
+        }
+      ]
+    }
+  }
+}

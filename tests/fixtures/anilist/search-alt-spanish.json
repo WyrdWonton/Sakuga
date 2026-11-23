@@ -1,0 +1,110 @@
+{
+ "data": {
+  "Page": {
+   "pageInfo": {
+    "hasNextPage": false
+   },
+   "media": [
+    {
+     "id": 16498,
+     "idMal": 16498,
+     "isAdult": false,
+     "type": "ANIME",
+     "title": {
+      "romaji": "Shingeki no Kyojin",
+      "english": "Attack on Titan",
+      "native": "進撃の巨人"
+     },
+     "coverImage": {
+      "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx16498-buvcRTBx4NSm.jpg",
+      "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx16498-buvcRTBx4NSm.jpg",
+      "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx16498-buvcRTBx4NSm.jpg"
+     },
+     "format": "TV",
+     "status": "FINISHED",
+     "episodes": 25,
+     "duration": 24,
+     "season": "SPRING",
+     "seasonYear": 2013,
+     "averageScore": 85,
+     "popularity": 1075085,
+     "genres": [
+      "Action",
+      "Drama",
+      "Fantasy",
+      "Mystery"
+     ],
+     "nextAiringEpisode": null,
+     "synonyms": [
+      "SnK",
+      "AoT",
+      "Ataque a los Titanes",
+      "Ataque dos Titãs",
+      "L'Attacco dei Giganti",
+      "מתקפת הטיטאנים",
+      "进击的巨人",
+      "L’Attaque des Titans",
+      "الهجوم على العمالقة",
+      "ผ่าพิภพไททัน",
+      "حمله به تایتان",
+      "Ataque de Titãs",
+      "Atak Tytanów",
+      "Атака титанов",
+      "Đại Chiến Titan"
+     ],
+     "trending": 20,
+     "favourites": 80347,
+     "updatedAt": 1793822459,
+     "startDate": {
+      "year": 2013,
+      "month": 4,
+      "day": 7
+     }
+    },
+    {
+     "id": 21281,
+     "idMal": 31374,
+     "isAdult": false,
+     "type": "ANIME",
+     "title": {
+      "romaji": "Shingeki! Kyojin Chuugakkou",
+      "english": "Attack on Titan: Junior High",
+      "native": "進撃！巨人中学校"
+     },
+     "coverImage": {
+      "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b21281-GwCKcZii6fVf.jpg",
+      "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b21281-GwCKcZii6fVf.jpg",
+      "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/b21281-GwCKcZii6fVf.jpg"
+     },
+     "format": "TV",
+     "status": "FINISHED",
+     "episodes": 12,
+     "duration": 18,
+     "season": "FALL",
+     "seasonYear": 2015,
+     "averageScore": 70,
+     "popularity": 71148,
+     "genres": [
+      "Comedy",
+      "Fantasy",
+      "Slice of Life"
+     ],
+     "nextAiringEpisode": null,
+     "synonyms": [
+      "Ataque a los Titanes: Junior High",
+      "ผ่ามัธยมไททัน",
+      "ผ่า! มัธยมไททัน"
+     ],
+     "trending": 0,
+     "favourites": 852,
+     "updatedAt": 1793815352,
+     "startDate": {
+      "year": 2015,
+      "month": 10,
+      "day": 4
+     }
+    }
+   ]
+  }
+ }
+}

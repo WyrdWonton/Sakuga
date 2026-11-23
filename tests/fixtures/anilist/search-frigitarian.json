@@ -1,0 +1,188 @@
+{
+  "data": {
+    "Page": {
+      "pageInfo": {
+        "hasNextPage": false
+      },
+      "media": [
+        {
+          "id": 154587,
+          "idMal": 52991,
+          "isAdult": false,
+          "type": "ANIME",
+          "title": {
+            "romaji": "Sousou no Frieren",
+            "english": "Frieren: Beyond Journey’s End",
+            "native": "葬送のフリーレン"
+          },
+          "coverImage": {
+            "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx154587-qQTzQnEJJ3oB.jpg",
+            "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx154587-qQTzQnEJJ3oB.jpg",
+            "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx154587-qQTzQnEJJ3oB.jpg"
+          },
+          "format": "TV",
+          "status": "FINISHED",
+          "episodes": 28,
+          "duration": 24,
+          "season": "FALL",
+          "seasonYear": 2023,
+          "averageScore": 91,
+          "popularity": 495407,
+          "genres": [
+            "Adventure",
+            "Drama",
+            "Fantasy"
+          ],
+          "nextAiringEpisode": null
+        },
+        {
+          "id": 209939,
+          "idMal": 63816,
+          "isAdult": false,
+          "type": "ANIME",
+          "title": {
+            "romaji": "Sousou no Frieren 3rd Season",
+            "english": null,
+            "native": "葬送のフリーレン 第3期"
+          },
+          "coverImage": {
+            "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx209939-g2Njkml1rheG.jpg",
+            "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx209939-g2Njkml1rheG.jpg",
+            "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx209939-g2Njkml1rheG.jpg"
+          },
+          "format": "TV",
+          "status": "NOT_YET_RELEASED",
+          "episodes": null,
+          "duration": null,
+          "season": "FALL",
+          "seasonYear": 2027,
+          "averageScore": null,
+          "popularity": 48122,
+          "genres": [
+            "Adventure",
+            "Drama",
+            "Fantasy"
+          ],
+          "nextAiringEpisode": null
+        },
+        {
+          "id": 182255,
+          "idMal": 59978,
+          "isAdult": false,
+          "type": "ANIME",
+          "title": {
+            "romaji": "Sousou no Frieren 2nd Season",
+            "english": "Frieren: Beyond Journey’s End Season 2",
+            "native": "葬送のフリーレン 第2期"
+          },
+          "coverImage": {
+            "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx182255-butzrqd4I0aC.jpg",
+            "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx182255-butzrqd4I0aC.jpg",
+            "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx182255-butzrqd4I0aC.jpg"
+          },
+          "format": "TV",
+          "status": "FINISHED",
+          "episodes": 10,
+          "duration": 24,
+          "season": "WINTER",
+          "seasonYear": 2026,
+          "averageScore": 87,
+          "popularity": 234744,
+          "genres": [
+            "Adventure",
+            "Drama",
+            "Fantasy"
+          ],
+          "nextAiringEpisode": null
+        },
+        {
+          "id": 170068,
+          "idMal": 56885,
+          "isAdult": false,
+          "type": "ANIME",
+          "title": {
+            "romaji": "Sousou no Frieren: ●● no Mahou",
+            "english": null,
+            "native": "葬送のフリーレン ～●●の魔法～"
+          },
+          "coverImage": {
+            "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx170068-ijY3tCP8KoWP.jpg",
+            "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx170068-ijY3tCP8KoWP.jpg",
+            "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx170068-ijY3tCP8KoWP.jpg"
+          },
+          "format": "ONA",
+          "status": "FINISHED",
+          "episodes": 12,
+          "duration": 1,
+          "season": "FALL",
+          "seasonYear": 2023,
+          "averageScore": 73,
+          "popularity": 11233,
+          "genres": [
+            "Comedy",
+            "Fantasy"
+          ],
+          "nextAiringEpisode": null
+        },
+        {
+          "id": 189513,
+          "idMal": null,
+          "isAdult": false,
+          "type": "ANIME",
+          "title": {
+            "romaji": "Sousou no Frieren: ●● no Mahou Part 2",
+            "english": null,
+            "native": "葬送のフリーレン ～●●の魔法～ 2クール"
+          },
+          "coverImage": {
+            "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx189513-1R9Sryve0K53.png",
+            "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx189513-1R9Sryve0K53.png",
+            "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx189513-1R9Sryve0K53.png"
+          },
+          "format": "ONA",
+          "status": "FINISHED",
+          "episodes": 6,
+          "duration": 1,
+          "season": "SPRING",
+          "seasonYear": 2025,
+          "averageScore": 71,
+          "popularity": 4683,
+          "genres": [
+            "Comedy",
+            "Fantasy"
+          ],
+          "nextAiringEpisode": null
+        },
+        {
+          "id": 206425,
+          "idMal": null,
+          "isAdult": false,
+          "type": "ANIME",
+          "title": {
+            "romaji": "Sousou no Frieren: ●● no Mahou Part 3",
+            "english": null,
+            "native": "葬送のフリーレン ～●●の魔法～ 3クール"
+          },
+          "coverImage": {
+            "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b206425-WOwXsfDbHZwb.jpg",
+            "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b206425-WOwXsfDbHZwb.jpg",
+            "medium": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/b206425-WOwXsfDbHZwb.jpg"
+          },
+          "format": "ONA",
+          "status": "FINISHED",
+          "episodes": 6,
+          "duration": 1,
+          "season": "WINTER",
+          "seasonYear": 2026,
+          "averageScore": 70,
+          "popularity": 2374,
+          "genres": [
+            "Comedy",
+            "Fantasy"
+          ],
+          "nextAiringEpisode": null
+        }
+      ]
+    }
+  }
+}
