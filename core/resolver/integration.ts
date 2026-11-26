@@ -8,6 +8,7 @@
  * Hard limit the design notes design notes): the resolver only ever opens the URL an
  * extension's getStream() returned; clients pass ids only, never URLs.
  */
+import { isThumbnailTrack } from '../../shared/downloads';
 import type { Stream, SubtitleTrack } from '../../shared/extension-api';
 import type { ResolveResult } from './capture';
 
@@ -56,7 +57,9 @@ export function toResolvedStream(
   result: SuccessResult,
   embedUrl: string
 ): Stream {
-  const subtitles: SubtitleTrack[] = result.subtitles.map((t) => ({
+  // a player's preview-image track ("thumbnails") is captured like a
+  // subtitle file but is not one
+  const subtitles: SubtitleTrack[] = result.subtitles.filter((t) => !isThumbnailTrack(t as never)).map((t) => ({
     lang: t.label,
     label: t.label,
     url: t.url

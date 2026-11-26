@@ -48,7 +48,7 @@ Delete `~/.config/Sakuga` to reset Sakuga.
 
 ## Firewall
 
-Phone access listens on TCP 47800 by default. Allow it from your local network only, for
+Remote access (other devices) listens on TCP 47800 by default. Allow it from your local network only, for
 example:
 
 ```bash
@@ -60,4 +60,4 @@ sudo firewall-cmd --permanent --add-rich-rule='family=ipv4 source address=192.16
 sudo firewall-cmd --reload
 ```
 
-Adjust the address range to your network. See [Phone setup](phone.md).
+Adjust the address range to your network. See [Other devices](devices.md).

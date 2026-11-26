@@ -1,16 +1,17 @@
-# Phone setup
+# Other devices
 
-The phone uses the computer's Sakuga through its browser: same library, settings and
-sources. Browsing, search and playback run on the computer, which must be on and running
-Sakuga. Episodes and chapters saved to the phone play without the computer.
+A phone, tablet or another computer uses this computer's Sakuga through its browser: same
+library, settings, sources and downloads. Browsing, search and playback run on the computer
+running Sakuga, which must be on. Nothing is installed on the other device.
 
-Nothing is installed from an app store. The phone page can be added to the home screen as an
-installable web app.
+On a phone, the page can be added to the home screen as an installable web app; episodes and
+chapters saved there then play without the computer. Another computer simply opens the
+address in its browser (or another copy of Sakuga can be used on its own instead).
 
 ## Connection modes
 
-**Settings → Remote access → Allow my phone to use Sakuga**, then choose
-**Where phones can connect from**:
+**Settings → Remote access → Allow other devices to use Sakuga**, then choose
+**Where devices can connect from**:
 
 | Mode | Reachable from | Use |
 | --- | --- | --- |
@@ -25,8 +26,9 @@ on first start).
 ## Pairing
 
 1. **Settings → Remote access → Pair a new device.**
-2. On the phone, open the address listed under **Addresses** (use the IP address, not a
-   `.local` name) and enter the six-digit code, or scan the QR code.
+2. On the other device, open the address listed under **Addresses** in a browser (use the IP
+   address, not a `.local` name) and enter the six-digit code. A phone can scan the QR code
+   instead.
 3. Name the device.
 
 Codes expire after five minutes. Five wrong codes block that address for five minutes.
@@ -99,7 +101,7 @@ next episode, Skip opening, volume, fullscreen and Stop.
 With **Play on computer** switched on in a title's **Where to watch** section (or above a
 source's episode list), choosing an episode on the phone opens it on the computer.
 
-The computer setting **Allow phones to control playback** (Settings → Phone access) turns
+The computer setting **Allow devices to control playback** (Settings → Remote access) turns
 both off.
 
 ## Limits

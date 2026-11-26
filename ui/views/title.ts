@@ -232,7 +232,7 @@ export function titleView(
   header.appendChild(facts);
 
   const skeleton = document.createElement('span');
-  skeleton.className = 'skeleton';
+  skeleton.className = 'skeleton skeleton-text';
   skeleton.textContent = isManga ? 'Finding where you can read this…' : 'Finding where you can watch this…';
   wrap.appendChild(skeleton);
 
@@ -316,7 +316,7 @@ export function titleView(
     const link = document.createElement('button');
     link.type = 'button';
     link.className = 'mal-link';
-    link.textContent = 'AniList page';
+    link.textContent = 'AniList website';
     link.addEventListener('click', () => {
       window.open(anilistUrl(anilistId, media), '_blank', 'noopener');
     });

@@ -87,3 +87,47 @@ export function missingSourceBox(id: string, state: 'off' | 'missing'): HTMLElem
 export function sourceInstalled(id: string): boolean {
   return id === 'local' || id === 'anilist' || !namesLoaded || names.has(id);
 }
+
+const ANILIST_ICON =
+  '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M7 9h10M7 13h6"></path></svg>';
+
+/**
+ * "AniList page" on a source page: opens the in-app AniList title (every
+ * source, the downloads, the library entry). The row's AniList title comes
+ * from the library, else from matching; without one, AniList is searched for
+ * the row's name.
+ */
+export function titlePageButton(o: { media: 'anime' | 'manga'; sourceId: string; animeId: string; title: () => string; anilistId?: number | null }): HTMLButtonElement {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'btn-ghost dl-src-btn title-page-link';
+  const label = (t: string): void => {
+    b.innerHTML = `${ANILIST_ICON}<span></span>`;
+    (b.lastElementChild as HTMLElement).textContent = t;
+  };
+  label('AniList page');
+  b.title = o.media === 'manga' ? 'Open the AniList page in Sakuga: every source for this title, and its chapters' : 'Open the AniList page in Sakuga: every source for this title, its episodes and downloads';
+  b.addEventListener('click', () => {
+    const go = (id: number): void => {
+      location.hash = `#/title/${id}`;
+    };
+    if (o.anilistId) return go(o.anilistId);
+    b.disabled = true;
+    label('Finding the title…');
+    void window.sakuga
+      .titleForRow(o.media, o.sourceId, o.animeId, o.title())
+      .then((r) => {
+        if (r.anilistId) go(r.anilistId);
+        else {
+          // no confident match: AniList's search for the row's name
+          void import('./pending-search').then((m) => m.requestSearch(o.title()));
+        }
+      })
+      .catch(() => void import('./pending-search').then((m) => m.requestSearch(o.title())))
+      .finally(() => {
+        b.disabled = false;
+        label('AniList page');
+      });
+  });
+  return b;
+}

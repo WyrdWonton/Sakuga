@@ -1573,14 +1573,14 @@ export function settingsView(root: HTMLElement, params: string[] = []): HTMLElem
   } else {
     const remoteEnableEl = rowCheckbox(
       remoteSec,
-      'Allow my phone to use Sakuga',
-      'Serve the app over HTTP so a phone or tablet on your network can pair and stream.'
+      'Allow other devices to use Sakuga',
+      'A phone, tablet or another computer opens Sakuga in its browser, pairs once, and uses this library, its sources and downloads. Nothing is installed on the other device (on a phone it can be added to the Home Screen).'
     );
     const modeRow = document.createElement('div');
     modeRow.className = 'setting-row';
     modeRow.appendChild(
       labelBlock(
-        'Where phones can connect from',
+        'Where devices can connect from',
         'This computer only: only this machine can connect. Tailscale only: encrypted tunnel, works anywhere. Home network and Tailscale: any device on your home network, plus the tunnel.'
       )
     );
@@ -1620,13 +1620,13 @@ export function settingsView(root: HTMLElement, params: string[] = []): HTMLElem
     );
     const remoteControlEl = rowCheckbox(
       remoteSec,
-      'Allow phones to control playback',
-      'A paired phone shows what plays here and can pause, seek, change episode, or open an episode on this computer.'
+      'Allow devices to control playback',
+      'A paired device shows what plays here and can pause, seek, change episode, or open an episode on this computer.'
     );
     const remoteRunNote = document.createElement('div');
     remoteRunNote.className = 'setting-hint';
     remoteRunNote.textContent =
-      'Sakuga must keep running while a phone is connected (closing to the tray keeps it running), and the computer must be awake.';
+      'Sakuga must keep running while a device is connected (closing to the tray keeps it running), and this computer must be awake.';
     remoteSec.appendChild(remoteRunNote);
 
     const statusEl = document.createElement('div');
@@ -1712,7 +1712,7 @@ export function settingsView(root: HTMLElement, params: string[] = []): HTMLElem
       if (res.urls.length) {
         const h = document.createElement('div');
         h.className = 'setting-label';
-        h.textContent = 'Open this URL on the phone';
+        h.textContent = 'Open this address on the other device';
         checkBox.appendChild(h);
         for (const u of res.urls) {
           const line = document.createElement('div');
@@ -1744,8 +1744,8 @@ export function settingsView(root: HTMLElement, params: string[] = []): HTMLElem
       stamp.className = 'setting-hint managed-note';
       stamp.textContent =
         'Checked ' + new Date(res.at).toLocaleTimeString() + '. If every check passes but the ' +
-        'phone still fails, the problem is between the phone and this machine: check the phone’s ' +
-        'Tailscale is connected, and that the host firewall allows traffic on the tailscale interface.';
+        'device still fails, the problem is between that device and this machine: check that its ' +
+        'Tailscale is connected, and that this computer’s firewall allows traffic on the tailscale interface.';
       checkBox.appendChild(stamp);
     }
 
@@ -1845,11 +1845,17 @@ export function settingsView(root: HTMLElement, params: string[] = []): HTMLElem
 
     // pairing data arrives with the single remote:overview
     // poll; only the QR needs its own call, and only while pairing.
+    let pairingShown = '';
     async function renderPairing(
       p: { code: string; secret: string; expiresAt: number } | null,
       st: { port: number } | null,
       addrs: { tailscale: string[]; lan: string[]; magicDns: string | null } | null
     ): Promise<void> {
+      // the same pairing as shown: leave the code, QR and countdown alone
+      // (rebuilding them every poll made the section jump)
+      const key = p && st && addrs ? JSON.stringify([p.code, p.expiresAt, st.port, addrs]) : '';
+      if (key === pairingShown) return;
+      pairingShown = key;
       pairNote.style.display = 'none';
       pairQr.innerHTML = '';
       if (pairTimer !== null) {
@@ -1859,7 +1865,7 @@ export function settingsView(root: HTMLElement, params: string[] = []): HTMLElem
       if (!p || !st || !addrs) return;
       pairNote.style.display = '';
       pairNote.textContent =
-        'Code: ' + p.code + ' (single use). Enter it on the phone, or scan the QR code.';
+        'Code: ' + p.code + ' (single use). Enter it on the other device, or scan the QR code with a phone.';
       void (async () => {
         const port = st.port || Number(remotePortEl.value) || 47800;
         const pref = preferredRemoteAddress(addrs) ?? '127.0.0.1';
@@ -1877,7 +1883,7 @@ export function settingsView(root: HTMLElement, params: string[] = []): HTMLElem
           pairNote.textContent =
             'Code: ' + p.code + ' — ' +
             pairingCountdown(p.expiresAt, Date.now()) +
-            ' left (single use). Enter it on the phone, or scan the QR code.';
+            ' left (single use). Enter it on the other device, or scan the QR code with a phone.';
         };
         tick();
         pairTimer = window.setInterval(tick, 1000);
@@ -1901,13 +1907,29 @@ export function settingsView(root: HTMLElement, params: string[] = []): HTMLElem
       connDot.style.display = st.connected > 0 ? '' : 'none';
       connDot.textContent =
         '● ' + st.connected + ' device(s) connected right now';
-      addrBox.textContent = '';
       const addrs = ov.addresses;
+      const addrKey = JSON.stringify([addrs, remotePortEl.value]);
+      if (addrKey !== addrShown) {
+        addrShown = addrKey;
+        paintAddresses(addrs);
+      }
+      void renderPairing(ov.pairing, ov.status, ov.addresses);
+      const devKey = JSON.stringify(ov.devices.map((d) => [d.id, d.label, d.revoked, d.lastSeenAt]));
+      if (devKey !== devShown) {
+        devShown = devKey;
+        renderDevices(ov.devices);
+      }
+    }
+
+    let addrShown = '';
+    let devShown = '';
+    function paintAddresses(addrs: RemoteOverview['addresses']): void {
+      addrBox.textContent = '';
       if (addrs.tailscale.length === 0) {
         const e = document.createElement('div');
         e.className = 'setting-hint';
         e.textContent =
-          'Tailscale not detected. See docs/phone.md on the project page for setup.';
+          'Tailscale not detected. See "Other devices" in the documentation for setup.';
         addrBox.appendChild(e);
       }
       for (const t of addrs.tailscale)
@@ -1919,8 +1941,6 @@ export function settingsView(root: HTMLElement, params: string[] = []): HTMLElem
         e.textContent = 'No addresses found on this machine.';
         addrBox.appendChild(e);
       }
-      void renderPairing(ov.pairing, ov.status, ov.addresses);
-      void renderDevices(ov.devices);
     }
 
     pairBtn.addEventListener('click', () => {

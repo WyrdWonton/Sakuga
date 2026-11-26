@@ -474,6 +474,7 @@ export interface SakugaApi {
   onPlayerState(cb: (s: import('../shared/player-remote').PlayerState) => void): () => void;
   onPlayerRemote(cb: (c: import('../shared/player-remote').RemoteCommand) => void): () => void;
   onPlayerOpen(cb: (p: { route: string; from: string }) => void): () => void;
+  titleForRow(media: 'anime' | 'manga', sourceId: string, animeId: string, title: string): Promise<{ anilistId: number | null; verdict: string }>;
   // extension repositories
   reposState(): Promise<import('../shared/extension-repo').ReposState>;
   reposRefresh(): Promise<import('../shared/extension-repo').ReposState>;

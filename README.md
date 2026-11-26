@@ -4,8 +4,8 @@
 
 Sakuga is a desktop app for watching anime and reading manga. It keeps one library across
 every source, remembers where you stopped, and plays episodes from websites through
-extensions. A phone can use the computer's library through its browser, and can keep
-downloaded episodes for offline viewing.
+extensions. A phone, tablet or another computer can use the library through its browser,
+and a phone can keep downloaded episodes for offline viewing.
 
 Windows and Linux. MIT licensed.
 
@@ -20,8 +20,9 @@ Windows and Linux. MIT licensed.
 - **Manga reader** with vertical, paged, right-to-left and two-page modes.
 - **Downloads** for anime and manga, with a queue, multiple folders and local playback;
   automatic downloads of new episodes, the next episodes kept ready, watched ones cleaned up.
-- **Phone access** over your network or Tailscale, with offline downloads on the phone,
-  progress sync when it reconnects, and a remote for the computer's player.
+- **Remote access** from a phone, tablet or another computer over your network or Tailscale,
+  with offline downloads on the phone, progress sync when it reconnects, and a remote for the
+  computer's player.
 - **AniList and MyAnimeList** export, AniList import and automatic AniList sync.
 - **Extensions** add sources; each one is a single JavaScript module. The official ones are
   installed on first launch from [sakuga-extensions](https://github.com/WyrdWonton/sakuga-extensions)
@@ -34,7 +35,7 @@ Windows and Linux. MIT licensed.
 | --- | --- |
 | Windows 10 / 11 (x64) | [Windows installation](docs/install-windows.md) |
 | Linux (x64) | [Linux installation](docs/install-linux.md) |
-| Phone (iOS, Android) | [Phone setup](docs/phone.md) |
+| Phone, tablet or another computer | [Other devices](docs/devices.md) |
 
 Downloads are on the [Releases](https://github.com/WyrdWonton/Sakuga/releases/latest) page.
 
@@ -55,5 +56,3 @@ MIT, see [LICENSE](LICENSE). Bundled fonts are under the SIL Open Font License
 
 Sakuga does not host or distribute any media. Sources are third-party websites accessed
 through extensions; their availability and content are the responsibility of those sites.
-
-*AI helped with extensions, code organization, code comments, unit test, documentation, bugs. Anything AI does is reviewed and tested before implementation. Model used - Qwen-flash-next MoE via strata

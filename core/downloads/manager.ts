@@ -19,7 +19,9 @@ import {
   type DownloadRequest,
   type QualityPref,
   type RecordItem,
-  type ServerLike
+  type ServerLike,
+  isThumbnailTrack,
+  subtitleLang
 } from '../../shared/downloads';
 import type { Stream } from '../../shared/extension-api';
 import {
@@ -303,10 +305,20 @@ export class DownloadManager {
       const same = ordered.filter((s) => s.name === job.serverName);
       ordered = same.concat(ordered.filter((s) => s.name !== job.serverName));
     }
+    const work = workDir(job);
+    fs.mkdirSync(work, { recursive: true });
+    const tmp = path.join(work, 'video.mp4');
+    const cap = job.quality === 'highest' || !job.quality ? Infinity : Number(String(job.quality).replace('p', '')) || Infinity;
     let chosen: { server: ServerLike; stream: Stream } | null = null;
+    let fetchImpl: ReturnType<ManagerDeps['fetchFor']> | null = null;
+    let headers: Record<string, string> = {};
+    let height = 0;
     let embedOnly = 0;
     let lastErr = '';
-    for (const s of ordered) {
+    // each server in order: one whose video host refuses it or breaks off (a
+    // site that changed, a dead mirror, an expired link) hands over to the
+    // next one; when none delivers, the job's own retries start over
+    for (const [si, s] of ordered.entries()) {
       if (l.ctrl.signal.aborted) throw new DownloadError('stopped', false);
       const st = await this.d.getStream(job.sourceId, s.id);
       if (isErr(st)) {
@@ -317,26 +329,39 @@ export class DownloadManager {
         embedOnly++;
         continue;
       }
+      updateJob(job.id, { serverName: s.name });
+      const f = this.d.fetchFor(job.sourceId, st);
+      const h = { ...(st.headers ?? {}) };
+      try {
+        if (st.type === 'hls') {
+          const r = await downloadHls(f, st.url, h, cap, path.join(work, 'hls'), tmp, (d, t) => this.progress(l, d, t, 'parts'), l.ctrl.signal);
+          height = r.height;
+        } else {
+          await downloadFile(f, st.url, h, tmp, (d, t) => this.progress(l, d, t, 'bytes'), l.ctrl.signal);
+        }
+      } catch (e) {
+        const last = !ordered.slice(si + 1).some(() => true);
+        // a refusal (an HTTP error, not a video) moves on; a blip after data
+        // arrived (stall, timeout, dropped connection) keeps the partial so the
+        // job's retry resumes it on this server
+        const refused = e instanceof DownloadError && /answered HTTP \d+|not a video/.test(e.message);
+        if (l.ctrl.signal.aborted || last || !(e instanceof DownloadError) || e.message === 'stopped' || (l.done > 0 && !refused)) throw e;
+        lastErr = `${s.name}: ${e.message}`;
+        this.d.log('server refused, trying the next', { id: job.id, server: s.name, error: e.message });
+        fs.rmSync(path.join(work, 'hls'), { recursive: true, force: true });
+        fs.rmSync(tmp, { force: true });
+        fs.rmSync(tmp + '.part', { force: true });
+        this.progress(l, 0, 0, 'bytes');
+        continue;
+      }
       chosen = { server: s, stream: st };
+      fetchImpl = f;
+      headers = h;
       break;
     }
-    if (!chosen) {
+    if (!chosen || !fetchImpl) {
       if (embedOnly > 0 && !lastErr) throw new DownloadError("This source only offers its site's player, and Sakuga could not get a plain video from it, so it cannot be downloaded. Use Change source to pick another.", false);
       throw new DownloadError(lastErr ? `no server gave a video: ${lastErr}` : 'no server gave a video', true);
-    }
-    updateJob(job.id, { serverName: chosen.server.name });
-    const fetchImpl = this.d.fetchFor(job.sourceId, chosen.stream);
-    const headers = { ...(chosen.stream.headers ?? {}) };
-    const work = workDir(job);
-    fs.mkdirSync(work, { recursive: true });
-    const tmp = path.join(work, 'video.mp4');
-    const cap = job.quality === 'highest' || !job.quality ? Infinity : Number(String(job.quality).replace('p', '')) || Infinity;
-    let height = 0;
-    if (chosen.stream.type === 'hls') {
-      const r = await downloadHls(fetchImpl, chosen.stream.url, headers, cap, path.join(work, 'hls'), tmp, (d, t) => this.progress(l, d, t, 'parts'), l.ctrl.signal);
-      height = r.height;
-    } else {
-      await downloadFile(fetchImpl, chosen.stream.url, headers, tmp, (d, t) => this.progress(l, d, t, 'bytes'), l.ctrl.signal);
     }
     const q = qualityOf(chosen.server.name) || height;
     const quality = q ? `${q}p` : '';
@@ -348,9 +373,9 @@ export class DownloadManager {
     moveInto(tmp, path.join(dir, file));
     const bytes = fs.statSync(path.join(dir, file)).size;
     const subtitles: RecordItem['subtitles'] = [];
-    for (const [i, sub] of (chosen.stream.subtitles ?? []).entries()) {
-      if (!sub || typeof sub.url !== 'string' || !/^https?:/i.test(sub.url)) continue;
-      const lang = String(sub.lang || 'und').replace(/[^a-zA-Z0-9-]/g, '').slice(0, 12) || 'und';
+    const subs = (chosen.stream.subtitles ?? []).filter((t) => t && typeof t.url === 'string' && /^https?:/i.test(t.url) && !isThumbnailTrack(t));
+    for (const [i, sub] of subs.entries()) {
+      const lang = subtitleLang(sub);
       const sf = `${base}.${lang}${i > 0 ? '-' + i : ''}.vtt`;
       try {
         await downloadSmall(fetchImpl, sub.url, headers, path.join(dir, sf), l.ctrl.signal);

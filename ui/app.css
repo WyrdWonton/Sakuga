@@ -852,6 +852,19 @@ img.fade-in.loaded {
     opacity: 0.5;
   }
 }
+/* a loading line of text breathes less, so it stays readable (contrast) */
+.skeleton.skeleton-text {
+  animation-name: onion-text;
+}
+@keyframes onion-text {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
 .reduce-motion .skeleton {
   animation: none;
 }
@@ -1855,6 +1868,11 @@ body[data-route='browse'] .quick-search {
 .detail-header > .cover-frame img {
   border-radius: var(--radius-lg);
 }
+/* a bare cover image (source pages): overflow: visible on an <img> lets the
+   picture paint past its rounded corners, so it keeps its own clip */
+.detail-header > img.detail-cover {
+  overflow: clip;
+}
 .detail-header > .cover-frame.no-cover::after {
   font-size: 64px;
 }
@@ -1882,18 +1900,24 @@ body[data-route='browse'] .quick-search {
 .detail-links {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2) var(--space-4);
+  gap: var(--space-2);
 }
+/* "Open on MyAnimeList", "Open trailer", "AniList website": buttons like the
+   page's other controls (the same pill as Download), never underlined text */
 .mal-link {
-  padding: 0;
-  color: var(--pencil);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  color: var(--text);
   font-size: var(--fs-sm);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  text-decoration-thickness: 1px;
+  font-weight: 600;
+  text-decoration: none;
 }
 .mal-link:hover {
-  text-decoration-thickness: 2px;
+  border-color: var(--accent);
 }
 .detail-main > .mal-link {
   align-self: flex-start;
@@ -6547,7 +6571,7 @@ body.is-phone .offline-banner .offline-close {
 }
 
 /* download menu — pick episodes, three actions */
-.dl-menu-pick {
+.dl-menu-pick .dl-menu-grid {
   max-height: 220px;
   overflow-y: auto;
 }
@@ -6767,4 +6791,50 @@ body.is-phone .offline-banner .offline-close {
 }
 .title-sources > .no-sources {
   grid-column: 1 / -1;
+}
+
+/* download picker: typed ranges */
+.dl-range {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+.dl-range-input {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+/* Show more: search this source */
+.more-search {
+  flex: 0 1 280px;
+  min-width: 140px;
+  margin-left: auto;
+}
+body.is-phone .more-header {
+  flex-wrap: wrap;
+}
+body.is-phone .more-search {
+  order: 5;
+  flex: 1 1 100%;
+  margin-left: 0;
+}
+.more-header .more-search ~ .more-status {
+  margin-left: 0;
+}
+
+/* source pages: Download and AniList page side by side */
+.detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin: var(--space-2) 0;
+}
+.detail-actions .detail-download {
+  margin: 0;
+}
+.detail-actions .mal-link {
+  min-height: 34px;
 }

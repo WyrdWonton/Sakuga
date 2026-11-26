@@ -38,6 +38,8 @@ import { LOCAL_ID, localAnimeSource, localMangaSource, mediaUrl, titleKeyOf } fr
 import type { DlFetch } from './fetchers';
 import type { SettingsData } from '../../shared/ipc';
 
+const DEFAULT_UA = 'Mozilla/5.0 (compatible; Sakuga)';
+
 export interface DownloadSettings {
   folders: string[];
   defaultFolder: string | null;
@@ -81,6 +83,8 @@ export interface DownloadServiceDeps {
   episodesFor?(media: DownloadMedia, sourceId: string, animeId: string): Promise<EpisodeRef[] | { error: true; message: string }>;
   /** an episode a rule queued finished */
   autoFinished?(job: DownloadJob): void;
+  /** User-Agent for download requests that do not set one */
+  userAgent?: string;
 }
 
 export class DownloadService {
@@ -178,7 +182,11 @@ export class DownloadService {
     void sourceId;
     return (url, init) => {
       const plan = this.d.planFor(url);
+      // some image and video hosts refuse a request without a browser-like
+      // user agent (Node's default is "node"): send the app's own, as every
+      // other request the app makes does, unless the stream says otherwise
       const headers: Record<string, string> = { ...init.headers };
+      if (!Object.keys(headers).some((h) => h.toLowerCase() === 'user-agent')) headers['User-Agent'] = this.d.userAgent ?? DEFAULT_UA;
       if (plan) {
         for (const [k, v] of Object.entries(plan.set)) headers[k] = v;
         for (const k of plan.remove) {

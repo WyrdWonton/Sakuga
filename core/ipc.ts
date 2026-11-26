@@ -2183,6 +2183,20 @@ export function registerIpc(ctx: AppContext): void {
       return row ? toEntryInfo(row) : null;
     }
   );
+  // a source page's "Title page": the AniList title this source row is. The
+  // library's recorded answer first, else the reverse matching (anime)
+  ipcMain.handle('title:forRow', async (_e, media: unknown, sourceId: unknown, animeId: unknown, title: unknown) => {
+    const src = String(sourceId ?? '');
+    const id = String(animeId ?? '');
+    const owner = aliasOwner(src, id);
+    if (owner) {
+      const r = getDb().prepare('SELECT anilist_id FROM library WHERE id = ?').get(owner.libraryId) as { anilist_id: number | null } | undefined;
+      if (r?.anilist_id) return { anilistId: Number(r.anilist_id), verdict: 'matched' };
+    }
+    if (media === 'manga') return { anilistId: null, verdict: 'unmatched' };
+    const res = await resolveRowToAnilist({ sourceId: src, animeId: id, title: String(title ?? '') });
+    return { anilistId: res.verdict === 'matched' ? res.anilistId : null, verdict: res.verdict };
+  });
   ipcMain.handle('library:kickRefresh', () => {
     kickEpisodeRefresh({ fetchEpisodeCount: makeEpisodeCountFetcher(ctx) });
     return { ok: true };

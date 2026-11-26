@@ -90,7 +90,8 @@ test('available rows: installed repo wins, updates only from the same repo', () 
 
 test('first launch offers sources only when none is installed', () => {
   assert.ok(shouldOfferSources({ installedIds: [], dismissed: false, isPhone: false }));
-  assert.ok(shouldOfferSources({ installedIds: ['local', 'mock'], dismissed: false, isPhone: false }));
+  assert.ok(shouldOfferSources({ installedIds: ['local'], dismissed: false, isPhone: false }));
+  assert.ok(!shouldOfferSources({ installedIds: ['local', 'mock'], dismissed: false, isPhone: false }), 'test runs with the mock source');
   assert.ok(!shouldOfferSources({ installedIds: ['animegg'], dismissed: false, isPhone: false }));
   assert.ok(!shouldOfferSources({ installedIds: [], dismissed: true, isPhone: false }));
   assert.ok(!shouldOfferSources({ installedIds: [], dismissed: false, isPhone: true }));

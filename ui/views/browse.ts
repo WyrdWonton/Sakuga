@@ -731,7 +731,13 @@ export function browseView(root: HTMLElement): HTMLElement {
     const count = document.createElement('div');
     count.className = 'more-status';
     count.textContent = 'Loading…';
-    header.append(back, title, count);
+    // search this source only (not AniList); clearing it returns to the feed
+    const search = document.createElement('input');
+    search.type = 'search';
+    search.className = 'setting-input more-search';
+    search.placeholder = `Search ${src.name}`;
+    search.setAttribute('aria-label', `Search ${src.name}`);
+    header.append(back, title, search, count);
 
     const body = document.createElement('div');
     body.className = 'more-body';
@@ -763,6 +769,48 @@ export function browseView(root: HTMLElement): HTMLElement {
     let done = false;
     let closed = false;
     let firstGrid = true; // the first appended page replaces the skeleton
+    let query = ''; // '' = the source's latest feed
+    const shownIds = new Set<string>(); // sites often ignore the page of a search
+    let generation = 0; // a search started after a request makes its answer stale
+    const fetchPage = async (p: number): Promise<AnimeEntry[]> => {
+      if (!query) return fetchLatestPage(src.id, p, false, media);
+      if (media === 'manga') return (await window.sakuga.mangaSearch(src.id, query, p)) as unknown as AnimeEntry[];
+      const r = await window.sakuga.searchCross({ query, page: p, extensionIds: [src.id] });
+      if (r.errors[src.id]) throw new Error(r.errors[src.id]);
+      return r.byExtension[src.id] ?? [];
+    };
+    const restart = (): void => {
+      generation++;
+      busy = false;
+      done = false;
+      total = 0;
+      firstGrid = true;
+      shownIds.clear();
+      loadMore.hidden = false;
+      title.textContent = query ? `${src.name} — “${query}”` : `${src.name} — Latest`;
+      count.textContent = 'Loading…';
+      showFeedSkeleton(grid, 12, feedSkeletonTile);
+      body.querySelectorAll('.more-loading').forEach((x) => x.remove());
+      void loadPage(query ? 1 : feed.pagesLoaded + 1);
+    };
+    let searchTimer: ReturnType<typeof setTimeout> | null = null;
+    search.addEventListener('input', () => {
+      if (searchTimer) clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => {
+        const q = search.value.trim();
+        if (q === query || (q.length > 0 && q.length < 2)) return;
+        query = q;
+        restart();
+      }, 450);
+    });
+    search.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && search.value) {
+        e.stopPropagation();
+        search.value = '';
+        query = '';
+        restart();
+      }
+    });
 
     function close(): void {
       if (closed) return;
@@ -780,6 +828,7 @@ export function browseView(root: HTMLElement): HTMLElement {
     async function loadPage(p: number): Promise<void> {
       if (busy || done || closed) return;
       busy = true;
+      const gen = generation;
       loadMore.disabled = true;
       err.hidden = true;
       err.textContent = '';
@@ -792,8 +841,9 @@ export function browseView(root: HTMLElement): HTMLElement {
       }
       let entries: AnimeEntry[];
       try {
-        entries = await fetchLatestPage(src.id, p, false, media);
+        entries = await fetchPage(p);
       } catch (e) {
+        if (gen !== generation) return;
         sk?.remove();
         err.textContent = e instanceof Error ? e.message : String(e);
         err.hidden = false;
@@ -802,14 +852,22 @@ export function browseView(root: HTMLElement): HTMLElement {
         loadMore.disabled = false;
         return;
       }
-      if (closed) return;
+      if (closed || gen !== generation) return;
       sk?.remove();
       if (firstGrid) {
         grid.innerHTML = '';
         firstGrid = false;
       }
       if (entries.length === 0) {
-        if (feed.pagesLoaded === 0) {
+        if (query && total === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'empty-text';
+          empty.textContent = `${src.name} has nothing for “${query}”.`;
+          grid.appendChild(empty);
+          count.textContent = '';
+        } else if (query) {
+          count.textContent = `${total} result${total === 1 ? '' : 's'}`;
+        } else if (feed.pagesLoaded === 0) {
           const empty = document.createElement('div');
           empty.className = 'empty-text';
           empty.textContent = 'No titles from this source yet.';
@@ -824,7 +882,16 @@ export function browseView(root: HTMLElement): HTMLElement {
         busy = false;
         return;
       }
-      for (const entry of entries) {
+      const fresh = entries.filter((en) => !shownIds.has(String(en.id)));
+      for (const en of fresh) shownIds.add(String(en.id));
+      if (fresh.length === 0 && total > 0) {
+        count.textContent = query ? `${total} result${total === 1 ? '' : 's'}` : 'Nothing more to show.';
+        done = true;
+        loadMore.hidden = true;
+        busy = false;
+        return;
+      }
+      for (const entry of fresh) {
         grid.appendChild(
           cardEl({
             entry,
@@ -837,8 +904,8 @@ export function browseView(root: HTMLElement): HTMLElement {
         );
       }
       page = p;
-      total += entries.length;
-      count.textContent = `${total} title${total === 1 ? '' : 's'}`;
+      total += fresh.length;
+      count.textContent = query ? `${total} result${total === 1 ? '' : 's'}` : `${total} title${total === 1 ? '' : 's'}`;
       busy = false;
       loadMore.disabled = false;
     }

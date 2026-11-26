@@ -28,7 +28,7 @@ function sleep(ms: number): Promise<void> {
 // source_map, title_progress).
 test('migration 18: watch_events exists and is empty, LATEST_DB_VERSION is 30', () => {
   fresh();
-  assert.equal(db.LATEST_DB_VERSION, 31); // bumped with migration 31
+  assert.equal(db.LATEST_DB_VERSION, 32); // bumped with migration 32
   assert.equal(db.listWatchEvents(10).length, 0);
   finish();
 });

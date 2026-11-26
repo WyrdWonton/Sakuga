@@ -179,7 +179,9 @@ export function availableRows(
 /** First launch: show "Get sources" when no site source is installed. */
 export function shouldOfferSources(p: { installedIds: string[]; dismissed: boolean; isPhone: boolean }): boolean {
   if (p.isPhone || p.dismissed) return false;
-  return !p.installedIds.some((id) => id !== 'local' && id !== 'mock');
+  // the offline mock source is loaded only for tests and development: no offer
+  if (p.installedIds.includes('mock')) return false;
+  return !p.installedIds.some((id) => id !== 'local');
 }
 
 /** What the Sources page and the first-launch dialog get from the computer. */

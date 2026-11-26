@@ -112,7 +112,7 @@ test('migration 20: server_protection_remote table exists on a fresh db (2f)', (
     path.join(os.tmpdir(), 'sakuga-prot-remote-mig-')
   );
   db.openDb(dir);
-  assert.equal(db.LATEST_DB_VERSION, 31); // bumped with migration 31
+  assert.equal(db.LATEST_DB_VERSION, 32); // bumped with migration 32
   const t = db
     .getDb()
     .prepare(

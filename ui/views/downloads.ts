@@ -90,6 +90,7 @@ export function downloadsView(root: HTMLElement): HTMLElement {
   grid.append(queueCard, listCard, autoCard, storageCard, foldersCard, settingsCard);
 
   let snap: DownloadsSnapshot | null = null;
+  let queueShape = '';
   const open = new Set<string>();
   let destroyed = false;
 
@@ -123,7 +124,30 @@ export function downloadsView(root: HTMLElement): HTMLElement {
     return `${formatBytes(j.bytesDone)} of ${formatBytes(j.bytesTotal)}${sp}`;
   }
 
+  function jobMeta(j: DownloadJobInfo): string {
+    return [STATE_WORD[j.state] ?? j.state, progressText(j), j.audio ? j.audio : ''].filter(Boolean).join(' · ');
+  }
+  function jobFill(j: DownloadJobInfo): string {
+    return j.bytesTotal > 0 ? `${Math.min(100, (100 * j.bytesDone) / j.bytesTotal).toFixed(1)}%` : '0%';
+  }
+
   function paintQueue(): void {
+    // progress only (the same jobs in the same states): update the numbers in
+    // place; rebuilding the card twice a second lost hovers and clicks
+    const jobsNow = snap?.jobs ?? [];
+    const shape = JSON.stringify(jobsNow.map((j) => [j.id, j.state, j.error, j.anilistId]));
+    if (shape === queueShape) {
+      for (const j of jobsNow) {
+        const row = queueCard.querySelector<HTMLElement>(`.dl-job[data-job="${j.id}"]`);
+        if (!row) continue;
+        const meta = row.querySelector('.dl-job-meta');
+        if (meta) meta.textContent = jobMeta(j);
+        const fill = row.querySelector<HTMLElement>('.xp-progress-fill');
+        if (fill) fill.style.width = jobFill(j);
+      }
+      return;
+    }
+    queueShape = shape;
     queueCard.innerHTML = '';
     const jobs = snap?.jobs ?? [];
     const active = jobs.some((j) => j.state === 'queued' || j.state === 'downloading');
@@ -141,11 +165,12 @@ export function downloadsView(root: HTMLElement): HTMLElement {
     const rows = el('div', 'xp-rows');
     for (const j of jobs.slice().reverse()) {
       const row = el('div', `xp-row dl-job state-${j.state}`);
+      row.dataset.job = String(j.id);
       const top = el('div', 'dl-job-top');
       const words = el('div', 'xp-row-words');
       words.append(
         el('div', 'xp-row-title', `${j.title} — ${manga ? 'Chapter' : 'Episode'} ${j.number}`),
-        el('div', 'xp-row-meta', [STATE_WORD[j.state] ?? j.state, progressText(j), j.audio ? j.audio : ''].filter(Boolean).join(' · '))
+        el('div', 'xp-row-meta dl-job-meta', jobMeta(j))
       );
       if (j.error) words.appendChild(el('div', j.state === 'failed' ? 'error-text small' : 'xp-row-meta', j.error));
       top.appendChild(words);
@@ -162,7 +187,7 @@ export function downloadsView(root: HTMLElement): HTMLElement {
       if (j.state === 'downloading' || j.state === 'paused' || j.state === 'queued') {
         const bar = el('div', 'xp-progress');
         const fill = el('div', 'xp-progress-fill');
-        fill.style.width = j.bytesTotal > 0 ? `${Math.min(100, (100 * j.bytesDone) / j.bytesTotal).toFixed(1)}%` : '0%';
+        fill.style.width = jobFill(j);
         bar.appendChild(fill);
         row.appendChild(bar);
       }
@@ -281,6 +306,7 @@ export function downloadsView(root: HTMLElement): HTMLElement {
   }
 
   function paintList(): void {
+    shown.list = JSON.stringify([snap?.titles, [...open], phoneStateKey()]);
     listCard.innerHTML = '';
     const titles = snap?.titles ?? [];
     const count = titles.reduce((a, t) => a + t.items.length, 0);
@@ -494,13 +520,23 @@ export function downloadsView(root: HTMLElement): HTMLElement {
     settingsCard.appendChild(el('p', 'xp-hint', 'Without an internet connection a downloaded episode always plays the download.'));
   }
 
+  // what each card last showed: a card is rebuilt only when its own content
+  // changed. Progress arrives twice a second while downloading, and
+  // rebuilding the Downloaded list reloaded every cover each time (flashing).
+  const shown: Record<string, string> = {};
+  function changed(card: string, data: unknown): boolean {
+    const k = JSON.stringify(data);
+    if (shown[card] === k) return false;
+    shown[card] = k;
+    return true;
+  }
   function paint(): void {
     paintQueue();
-    paintList();
-    paintAuto();
-    paintStorage();
-    paintFolders();
-    paintSettings();
+    if (changed('list', [snap?.titles, [...open], phoneStateKey()])) paintList();
+    if (changed('auto', [snap?.rules, snap?.autoPaused])) paintAuto();
+    if (changed('storage', [snap?.folders, snap?.total])) paintStorage();
+    if (changed('folders', [snap?.folders?.map((f) => [f.path, f.connected]), snap?.settings.defaultFolder])) paintFolders();
+    if (changed('settings', snap?.settings)) paintSettings();
   }
 
   let loading: Promise<void> | null = null;

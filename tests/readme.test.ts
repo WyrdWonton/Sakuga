@@ -7,7 +7,7 @@ import path from 'node:path';
 const ROOT = path.join(import.meta.dirname, '..');
 const read = (p: string) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const README = read('README.md');
-const DOCS = ['docs/install-windows.md', 'docs/install-linux.md', 'docs/phone.md', 'docs/building.md', 'docs/extensions.md', 'docs/extension-api.md', 'docs/guide.md'];
+const DOCS = ['docs/install-windows.md', 'docs/install-linux.md', 'docs/devices.md', 'docs/building.md', 'docs/extensions.md', 'docs/extension-api.md', 'docs/guide.md'];
 
 test('the README links every document, and every link points at a file that exists', () => {
   for (const d of DOCS) assert.ok(README.includes(`](${d})`), `README does not link ${d}`);

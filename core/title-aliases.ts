@@ -32,6 +32,8 @@ import {
   VerifyResult,
   nameSetOf,
   verifyCandidate,
+  baseNameOf,
+  unclaimedSeasonRows,
   chooseCandidate,
   episodeNumberMap
 } from '../shared/title-identity';
@@ -74,6 +76,8 @@ export const NAME_QUERIES_MAX = 6;
  * title page.
  */
 export const SOURCES_MAX = 6;
+/** related anime whose names are read (each is one cached AniList lookup) */
+export const RELATED_MAX = 6;
 /** Rows kept per name query; past this the source's own limit decides. */
 export const SEARCH_ROWS_MAX = 24;
 
@@ -134,15 +138,27 @@ export async function titleCardOf(
   if (!detail) {
     return { card: { id: anilistId }, meta: null };
   }
+  // the related anime (prequel, sequel, side stories) with their own names:
+  // a site row named as one of them is that title, not this one
+  const related = relations.filter((r) => r.media !== 'manga' && Number(r.anilistId) > 0 && Number(r.anilistId) !== anilistId).slice(0, RELATED_MAX);
+  const nodes = await Promise.all(
+    related.map(async (r) => {
+      const d = await getDetail({ anilistId: Number(r.anilistId) }, deps).catch(() => null);
+      const node: AniCard = d
+        ? { id: Number(r.anilistId), title: { romaji: d.title }, synonyms: d.altTitles, format: d.mediaType, episodes: d.episodes }
+        : { id: Number(r.anilistId), title: { romaji: r.title } };
+      return { relationType: r.relation, node };
+    })
+  );
   const card: AniCard = {
     id: anilistId,
     title: { romaji: detail.title },
     synonyms: detail.altTitles,
     format: detail.mediaType,
     episodes: detail.episodes,
-    seasonYear: detail.year
+    seasonYear: detail.year,
+    relations: { edges: nodes }
   };
-  void relations;
   return { card, meta: detail };
 }
 
@@ -166,7 +182,9 @@ async function searchOneName(
 /** Search one source for a title: primary name first, stop at the first hit. */
 async function searchOneSource(
   ext: AnimeExtension,
-  names: string[]
+  names: string[],
+  matches: (title: string) => boolean = () => true,
+  extraNames: string[] = []
 ): Promise<{
   candidates: Array<SourceCandidate & { cover: string }>;
   nameSearches: number;
@@ -176,17 +194,26 @@ async function searchOneSource(
   const candidates: Array<SourceCandidate & { cover: string }> = [];
   const failures: AliasFailure[] = [];
   let nameSearches = 0;
-  for (const name of names.slice(0, NAME_QUERIES_MAX)) {
+  const seen = new Set<string>();
+  let answeredWithoutMatch = 0;
+  const regular = names.slice(0, NAME_QUERIES_MAX);
+  // the names in order, then the base names (searched only when no name found
+  // a row that matches: a site may name the title differently)
+  for (const [i, name] of [...regular, ...extraNames].entries()) {
+    // two names answered with other titles only: the remaining spellings buy
+    // noise, so go straight to the base names
+    if (i < regular.length && answeredWithoutMatch >= 2) continue;
     nameSearches++;
     const got = await searchOneName(ext, name);
     if (got.error !== null) {
+      // a source that fails fails for every name: report it once, ask no more
       failures.push({ sourceId, message: got.error });
-      continue;
+      break;
     }
     if (got.rows.length === 0) continue;
-    // 1a measured that a later name query adds rows for the SAME show only
-    // when the first name missed it; wider spellings buy noise, not coverage.
     for (const row of got.rows) {
+      if (seen.has(row.id)) continue;
+      seen.add(row.id);
       candidates.push({
         sourceId,
         animeId: row.id,
@@ -194,7 +221,10 @@ async function searchOneSource(
         cover: row.cover
       });
     }
-    break;
+    // a later name adds rows for the same show only when the earlier ones
+    // missed it: stop at the first name that found a matching row
+    if (got.rows.some((r) => matches(r.title))) break;
+    answeredWithoutMatch++;
   }
   return { candidates, nameSearches, failures };
 }
@@ -307,11 +337,13 @@ export async function findTitleAliases(
   // extensions; the calls run in parallel.
   const sources = req.sources.slice(0, SOURCES_MAX);
   stats.sourcesTried = sources.length;
+  const card = found.card;
+  const baseNames = [...new Set(nameSetOf(card).slice(0, 3).map(baseNameOf).filter((n) => n && !seen.has(n.toLowerCase())))].slice(0, 2);
+  const matchesCard = (title: string): boolean => verifyCandidate(card, { sourceId: '', animeId: '', title }).verdict === 'match';
   const perSource = await Promise.all(
-    sources.map(async (ext) => await searchOneSource(ext, names))
+    sources.map(async (ext) => await searchOneSource(ext, names, matchesCard, baseNames))
   );
 
-  const card = found.card;
   const aliases: AliasInfo[] = [];
   const needsChoice: AliasInfo[] = [];
   for (let s = 0; s < perSource.length; s++) {
@@ -334,8 +366,22 @@ export async function findTitleAliases(
       verdicts.push(verified);
     }
     stats.candidates += verdicts.filter((v) => v.verdict === 'match').length;
-    const pick = chooseCandidate(verdicts);
-    if (pick.verdict === 'none') continue;
+    let pick = chooseCandidate(verdicts);
+    if (pick.verdict === 'none') {
+      // a row named as another season that another row on the site already
+      // is: this title's when its episode count agrees
+      const spare = unclaimedSeasonRows(card, rows.map((r) => r.title), verdicts);
+      for (const i of spare) {
+        if (!card.episodes) break;
+        const eps = await ext.getEpisodes(rows[i].animeId).catch(() => null);
+        if (Array.isArray(eps) && eps.length === card.episodes) {
+          verdicts[i] = { verdict: 'match', confidence: 0.4, notes: ['site-season-name'] };
+          pick = { verdict: 'pick', index: i };
+          break;
+        }
+      }
+      if (pick.verdict === 'none') continue;
+    }
     const ambiguous = pick.verdict === 'ambiguous';
     const chosen = ambiguous
       ? (pick.indexes ?? []).slice(0, 1)

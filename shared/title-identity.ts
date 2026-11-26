@@ -72,6 +72,8 @@ export interface VerifyResult {
   /** 1 = several independent facts agree; lower = fewer facts agreed. */
   confidence: number;
   notes?: string[];
+  /** reason 'season': the AniList title in the franchise the row is named as */
+  siblingId?: number;
 }
 
 /** ------------------------------------------------------------------ *
@@ -288,7 +290,7 @@ export function verifyCandidate(card: AniCard, candidate: SourceCandidate): Veri
 
   if (!direct) {
     const sib = siblingCardId(card, candKeys);
-    if (sib !== null) return { verdict: 'reject', reason: 'season', confidence: 0 };
+    if (sib !== null) return { verdict: 'reject', reason: 'season', confidence: 0, siblingId: sib };
     return { verdict: 'reject', reason: 'title', confidence: 0 };
   }
 
@@ -429,4 +431,57 @@ export function episodeNumberMap(
     known: list.length,
     at: (n: number) => (n >= 1 && n <= list.length ? list[n - 1].id : null)
   };
+}
+
+/**
+ * The franchise name a title starts with ("Mushoku Tensei: Jobless
+ * Reincarnation Cour 2" -> "Mushoku Tensei"): the text before a subtitle colon,
+ * else the title without its season / part / cour marker. Some sites name a
+ * season differently from AniList, and searching the base name is what finds
+ * their row; the exact-name rule still decides what matches.
+ */
+export function baseNameOf(title: string): string {
+  const t = String(title ?? '').trim();
+  const colon = t.split(/\s*[:：]\s*/)[0];
+  if (colon.length >= 3 && colon.length < t.length) return colon;
+  const stripped = t
+    .replace(/\s*[-–(]?\s*(?:\d+(?:st|nd|rd|th)\s+season|season\s+\w+|part\s+\w+|cour\s+\w+|\b(?:ii|iii|iv|2|3|4)\b)\s*\)?\s*$/i, '')
+    .trim();
+  return stripped.length >= 3 && stripped !== t ? stripped : '';
+}
+
+/** Keys of a card's main titles only (romaji, English, native), not its synonyms. */
+function mainKeys(card: AniCard): Set<string> {
+  const out = new Set<string>();
+  for (const n of [card.title?.romaji, card.title?.english, card.title?.native]) {
+    if (typeof n === 'string') for (const k of titleKeys(n)) out.add(k);
+  }
+  return out;
+}
+
+/**
+ * Rows a site names as another season that another row on the same site
+ * already is. Measured: a site lists AniList's "Part 2" as "<title> 2nd Season"
+ * and the real season 2 separately as "<title> II: ...". AniList gives season
+ * 2 "2nd Season" only as a synonym, so the first row is rejected as season 2
+ * although the second row carries season 2's own title. A row qualifies when
+ * it matches the sibling only through a synonym and another row matches the
+ * sibling's main title; the caller then requires the episode count to agree.
+ */
+export function unclaimedSeasonRows(card: AniCard, titles: string[], verdicts: VerifyResult[]): number[] {
+  const nodes = new Map<number, AniCard>();
+  for (const e of card.relations?.edges ?? []) if (e.node?.id && e.node.id !== card.id) nodes.set(e.node.id, e.node);
+  const keysOf = titles.map((t) => titleKeys(t));
+  const out: number[] = [];
+  for (let i = 0; i < verdicts.length; i++) {
+    const v = verdicts[i];
+    if (v.verdict !== 'reject' || v.reason !== 'season' || v.siblingId === undefined) continue;
+    const node = nodes.get(v.siblingId);
+    if (!node) continue;
+    const main = mainKeys(node);
+    if (keysOf[i].some((k) => main.has(k))) continue; // it is the sibling by its own title
+    const other = keysOf.some((ks, j) => j !== i && ks.some((k) => main.has(k)));
+    if (other) out.push(i);
+  }
+  return out;
 }

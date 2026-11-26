@@ -5,6 +5,9 @@
  * button with its status menu, "Continue chapter N", and the chapter list
  * drawn as the episode list (number, title, page progress, read mark).
  */
+import { openDownloadMenu } from '../download-menu';
+import { episodesOfSource } from '../download-sources';
+import { titlePageButton } from '../sources';
 import { attachCover, keepAsPlaceholder } from '../cover';
 import { readerHashOf } from '../views/browse';
 import { chapterLabel, chapterRows, formatNumber, resumeTarget } from '../../shared/manga-chapters';
@@ -38,6 +41,9 @@ function dateWords(iso: string | null): string {
 function plainText(md: string): string {
   return md.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/[*_]{1,2}/g, '').replace(/^#+\s*/gm, '').trim();
 }
+
+const DOWNLOAD_ICON =
+  '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15v4h14v-4"></path><path d="M12 3v11"></path><path d="M8.2 10.4 12 14l3.8-3.6"></path></svg>';
 
 export function mangaDetailView(root: HTMLElement, params: string[]): HTMLElement {
   const [sourceId, mangaId] = params;
@@ -210,19 +216,37 @@ export function mangaDetailView(root: HTMLElement, params: string[]): HTMLElemen
         }
       }
     }
-    if (d.anilistId) {
-      const links = el('div', 'detail-links');
-      const t = el('button', 'mal-link', 'Title page');
-      t.type = 'button';
-      t.title = 'Every source for this title, and its chapters';
-      t.addEventListener('click', () => {
-        location.hash = `#/title/${d.anilistId}`;
+    const actions = el('div', 'detail-actions');
+    // download chapters from this source (ui/download-menu.ts), as the anime
+    // source page does
+    {
+      const dl = el('button', 'btn-ghost dl-src-btn detail-download');
+      dl.type = 'button';
+      dl.innerHTML = `${DOWNLOAD_ICON}<span>Download</span>`;
+      dl.addEventListener('click', () => {
+        const read = chapters.filter((c) => progress[c.id]?.completed && c.number !== null).map((c) => Number(c.number));
+        const known = d.anilistId || details?.library?.anilistId || null;
+        void openDownloadMenu({
+          media: 'manga',
+          sources: [{ sourceId, sourceName: sourceName(sourceId), animeId: mangaId }],
+          title: d.title,
+          anilistId: known ? Number(known) : null,
+          cover: /^https?:/.test(d.cover ?? '') ? String(d.cover) : '',
+          picked: null,
+          lastWatched: Math.max(0, ...read),
+          episodesOf: () => episodesOfSource('manga', { sourceId, animeId: mangaId })
+        });
       });
-      const a = el('button', 'mal-link', 'AniList page');
-      a.type = 'button';
-      a.addEventListener('click', () => void window.sakuga.openExternal(`https://anilist.co/manga/${d.anilistId}`));
-      links.append(t, a);
-      main.appendChild(links);
+      actions.appendChild(dl);
+      const known = d.anilistId || details?.library?.anilistId || null;
+      actions.appendChild(titlePageButton({ media: 'manga', sourceId, animeId: mangaId, title: () => d.title, anilistId: known ? Number(known) : null }));
+      if (known) {
+        const w = el('button', 'mal-link', 'AniList website');
+        w.type = 'button';
+        w.addEventListener('click', () => void window.sakuga.openExternal(`https://anilist.co/manga/${known}`));
+        actions.appendChild(w);
+      }
+      main.appendChild(actions);
     }
     header.appendChild(main);
     body.appendChild(header);

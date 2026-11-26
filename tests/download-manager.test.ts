@@ -347,3 +347,17 @@ test('a job switched to another source downloads from there', async () => {
   w.mgr.stop();
   db.closeDb();
 });
+
+test('a server whose host refuses it hands over to the next server', async () => {
+  const w = world({
+    'ep1|Dead 1080p': { url: `${base}/gone.mp4`, type: 'mp4' },
+    'ep1|Good 720p': { url: `${base}/tiny.mp4`, type: 'mp4' }
+  });
+  w.mgr.add(req([1]), w.folder);
+  w.mgr.start();
+  await w.idle();
+  const job = listJobs()[0];
+  assert.equal(job.state, 'done', job.error);
+  assert.equal(job.serverName, 'Good 720p');
+  w.mgr.stop();
+});

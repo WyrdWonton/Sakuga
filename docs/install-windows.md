@@ -14,7 +14,7 @@ The installer is not code-signed. SmartScreen shows "Windows protected your PC" 
 run; choose **More info → Run anyway**.
 
 If Windows Defender Firewall prompts when Sakuga starts, allow **Private networks**. This is
-only required for [phone access](phone.md).
+only required for [other devices](devices.md).
 
 ## First launch
 

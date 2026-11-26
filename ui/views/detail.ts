@@ -18,7 +18,7 @@ import type {
 } from '../../shared/ipc';
 import { findMatches } from '../cross-links';
 import { requestSearch } from '../pending-search';
-import { sourceName, missingSourceBox, sourceState } from '../sources';
+import { sourceName, missingSourceBox, sourceState, titlePageButton } from '../sources';
 import { titleSim } from '../match';
 import { malUrl, type AnimeMeta } from '../../shared/mal';
 import { STATUS_LABELS, STATUS_ORDER, toggleFixedMenu } from '../status';
@@ -246,6 +246,9 @@ export function detailView(root: HTMLElement, params?: string[]): HTMLElement {
     main.appendChild(libRow);
     renderLibButton();
 
+    // Download and the in-app AniList page, side by side
+    const actions = document.createElement('div');
+    actions.className = 'detail-actions';
     // download this source's episodes (ui/download-menu.ts)
     if (sourceId !== 'local') {
       const dl = document.createElement('button');
@@ -265,8 +268,13 @@ export function detailView(root: HTMLElement, params?: string[]): HTMLElement {
           episodesOf: async () => eps.map((e) => ({ number: Number(e.number), episodeId: e.id })).filter((e) => Number.isFinite(e.number))
         });
       });
-      main.appendChild(dl);
+      actions.appendChild(dl);
     }
+    {
+      const known = Number(libEntry?.anilistId ?? 0) > 0 ? Number(libEntry!.anilistId) : null;
+      actions.appendChild(titlePageButton({ media: 'anime', sourceId, animeId, title: () => d.title, anilistId: known }));
+    }
+    main.appendChild(actions);
     const playOn = playOnComputerToggle();
     if (playOn) main.appendChild(playOn);
 

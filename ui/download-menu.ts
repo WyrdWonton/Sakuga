@@ -5,7 +5,7 @@
  */
 import { openSheet, isPhone } from './mobile-ui';
 import { flashMessage } from './toast';
-import { nextEpisodes, type DownloadAudio, type QualityPref } from '../shared/downloads';
+import { formatNumberList, nextEpisodes, parseNumberList, type DownloadAudio, type QualityPref } from '../shared/downloads';
 import { offlineCapable } from './offline/store';
 import { addPendingPhone } from './offline/pending';
 import { phoneKeepSection, ruleEditor, saveRule } from './auto-rule';
@@ -144,6 +144,31 @@ export async function openDownloadMenu(o: DownloadMenuOptions): Promise<void> {
       picker.replaceChildren(el('p', 'error-text small', `Could not list the ${word}s: ${e instanceof Error ? e.message : String(e)}`));
       return;
     }
+    // typed ranges ("1-12, 15, 180-220") and clicked cells, kept in step
+    const rangeRow = el('div', 'dl-range');
+    const range = el('input', 'setting-input dl-range-input');
+    range.type = 'text';
+    range.inputMode = 'numeric';
+    range.placeholder = `${Word}s, e.g. 1-12, 15, ${Math.max(20, all.length - 10)}-${Math.max(all.length, 21)}`;
+    range.setAttribute('aria-label', `${Word}s to download, as numbers and ranges`);
+    range.value = formatNumberList([...chosen]);
+    const rangeNote = el('span', 'xp-hint dl-range-note');
+    rangeRow.append(range, rangeNote);
+    const cells = new Map<number, HTMLButtonElement>();
+    const paintCells = (): void => {
+      for (const [n, b] of cells) {
+        b.classList.toggle('selected', chosen.has(n));
+        b.setAttribute('aria-pressed', chosen.has(n) ? 'true' : 'false');
+      }
+      rangeNote.textContent = chosen.size ? `${chosen.size} selected` : '';
+    };
+    range.addEventListener('input', () => {
+      const r = parseNumberList(range.value, all.map((e) => e.number));
+      chosen.clear();
+      for (const n of r.numbers) chosen.add(n);
+      paintCells();
+      if (r.bad.length) rangeNote.textContent = `${chosen.size} selected · not found: ${r.bad.slice(0, 3).join(', ')}`;
+    });
     const grid = el('div', 'dl-menu-grid');
     for (const ep of all) {
       const b = el('button', 'ep-cell dl-pick-cell' + (chosen.has(ep.number) ? ' selected' : ''), String(ep.number));
@@ -152,12 +177,14 @@ export async function openDownloadMenu(o: DownloadMenuOptions): Promise<void> {
       b.addEventListener('click', () => {
         if (chosen.has(ep.number)) chosen.delete(ep.number);
         else chosen.add(ep.number);
-        b.classList.toggle('selected', chosen.has(ep.number));
-        b.setAttribute('aria-pressed', chosen.has(ep.number) ? 'true' : 'false');
+        range.value = formatNumberList([...chosen]);
+        paintCells();
       });
+      cells.set(ep.number, b);
       grid.appendChild(b);
     }
-    picker.replaceChildren(grid);
+    picker.replaceChildren(rangeRow, grid);
+    paintCells();
     if (!all.length) picker.replaceChildren(el('p', 'xp-hint', `This source lists no ${word}s.`));
   }
   const choices = el('div', 'dl-menu-choices');

@@ -1196,6 +1196,15 @@ export const MIGRATIONS: ReadonlyArray<{
         );
       `);
     }
+  },
+  {
+    version: 32,
+    // title matching searches more names and recognises a site's own season
+    // naming: every title is looked up once more on its next visit (the rows
+    // found before are kept)
+    up: (m) => {
+      m.exec(`UPDATE library SET title_resolved_at = NULL;`);
+    }
   }
 ];
 

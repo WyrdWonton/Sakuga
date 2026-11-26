@@ -26,6 +26,11 @@ slow, change or go offline; use another source when one fails. Source fixes arri
 extension updates, shown on the Sources page. **Sources** shows what each source offers (sub,
 dub, built-in player or the site's own player), its health, and a **Test this source** button.
 
+A source page (opened from a source's row on Browse) shows that site's own entry. **AniList
+page** next to **Download** opens the title's AniList page in Sakuga, with every source, the
+downloads and the library entry. On Browse, **Show more** on a source's row lists more of its titles and has a search
+box that searches that source directly.
+
 Servers marked as the site's own player run the website inside Sakuga: resume and Anime4K
 are not available there.
 
@@ -41,9 +46,11 @@ are not available there.
 
 Add a folder on the **Downloads** page first. **Download** on a title page, a source page or
 in the player offers the picked episode, the next three, episodes you choose, or all of them,
-with source, audio, quality and folder.
+with source, audio, quality and folder. For episodes you choose, click numbers or type them,
+for example `1-12, 15, 180-220`.
 
-- The queue resumes after a restart. A download that stalls is retried and resumed.
+- The queue resumes after a restart. A download that stalls is retried and resumed. A server
+  whose video host refuses the download hands over to the episode's next server.
 - **Change source** moves a queued or failed download to another source with the same title.
 - Downloaded titles play from **Downloads** on their title page, or from the Downloads page.
   When an episode is downloaded, Library and Continue watching ask whether to play the
@@ -122,7 +129,7 @@ Reader: `N` / `P` next and previous chapter, `Esc` back.
 | Sakuga does not start (Windows) | See `%APPDATA%\Sakuga\logs\startup-error.log` |
 | Anything else | Settings → Diagnostics → **Copy bug report** (paths and account names are removed) |
 
-Phone-specific problems: [Phone setup](https://github.com/WyrdWonton/Sakuga/blob/main/docs/phone.md#troubleshooting).
+Phone and other-device problems: [Other devices](https://github.com/WyrdWonton/Sakuga/blob/main/docs/devices.md#troubleshooting).
 
 ## Data location
 

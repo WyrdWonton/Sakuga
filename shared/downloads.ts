@@ -298,3 +298,63 @@ export function formatBytes(n: number): string {
   }
   return `${v >= 100 || i === 0 ? Math.round(v) : v.toFixed(1)} ${u[i]}`;
 }
+
+/**
+ * "1-12, 15, 180-220" -> the numbers it names that the list has. Spaces,
+ * commas and semicolons separate parts; a range may be written either way
+ * round; anything unreadable is reported, not guessed.
+ */
+export function parseNumberList(text: string, available: number[]): { numbers: number[]; bad: string[] } {
+  const have = new Set(available);
+  const out = new Set<number>();
+  const bad: string[] = [];
+  for (const part of String(text ?? '').split(/[,;\s]+/).filter(Boolean)) {
+    const m = /^(\d+(?:\.\d+)?)(?:[-–](\d+(?:\.\d+)?))?$/.exec(part);
+    if (!m) {
+      bad.push(part);
+      continue;
+    }
+    const a = Number(m[1]);
+    const b = m[2] !== undefined ? Number(m[2]) : a;
+    const lo = Math.min(a, b);
+    const hi = Math.max(a, b);
+    for (const n of available) if (n >= lo && n <= hi) out.add(n);
+    if (m[2] === undefined && !have.has(a)) bad.push(part);
+  }
+  return { numbers: [...out].sort((x, y) => x - y), bad };
+}
+
+/** The numbers as ranges: [1,2,3,5,7,8] -> "1-3, 5, 7-8". */
+export function formatNumberList(numbers: number[]): string {
+  const ns = [...new Set(numbers)].sort((a, b) => a - b);
+  const parts: string[] = [];
+  for (let i = 0; i < ns.length; ) {
+    let j = i;
+    while (j + 1 < ns.length && Number.isInteger(ns[j]) && ns[j + 1] === ns[j] + 1) j++;
+    parts.push(j > i ? `${ns[i]}-${ns[j]}` : String(ns[i]));
+    i = j + 1;
+  }
+  return parts.join(', ');
+}
+
+const LANG_NAMES: Record<string, string> = {
+  english: 'en', deutsch: 'de', german: 'de', french: 'fr', francais: 'fr', 'français': 'fr', spanish: 'es', espanol: 'es', 'español': 'es',
+  portuguese: 'pt', 'português': 'pt', italian: 'it', italiano: 'it', russian: 'ru', arabic: 'ar', japanese: 'ja', chinese: 'zh', korean: 'ko',
+  indonesian: 'id', thai: 'th', vietnamese: 'vi', turkish: 'tr', polish: 'pl', dutch: 'nl', hindi: 'hi', malay: 'ms'
+};
+
+/** A player's preview-image track ("thumbnails"), which is not a subtitle. */
+export function isThumbnailTrack(t: { url?: string; label?: string; lang?: string; kind?: string }): boolean {
+  const words = `${t.kind ?? ''} ${t.label ?? ''} ${t.lang ?? ''}`.toLowerCase();
+  const file = String(t.url ?? '').split(/[?#]/)[0].split('/').pop()?.toLowerCase() ?? '';
+  return /thumbnails?|sprites?|storyboard/.test(words) || /^(thumbnails?|sprites?|storyboard)[^/]*\.vtt$/.test(file);
+}
+
+/** A short language tag for a subtitle file name ("en", "de", "und"). */
+export function subtitleLang(t: { lang?: string; label?: string }): string {
+  const code = String(t.lang ?? '').trim().toLowerCase();
+  if (/^[a-z]{2,3}(-[a-z0-9]{2,4})?$/.test(code)) return code;
+  const words = `${t.lang ?? ''} ${t.label ?? ''}`.toLowerCase().normalize('NFKC');
+  for (const [name, c] of Object.entries(LANG_NAMES)) if (words.includes(name)) return c;
+  return 'und';
+}

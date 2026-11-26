@@ -880,7 +880,8 @@ function startApp(): void {
     log: (msg, data) => appLog.info('downloads', msg, data),
     episodesFor: (media, src, id) =>
       media === 'manga' ? mangaChapters(src === LOCAL_ID ? undefined : ctx.mangaById.get(src), id, prefsOf(ctx)) : animeEpisodes(src === LOCAL_ID ? undefined : ctx.byId.get(src), id),
-    autoFinished: (job) => autoDownloadedNotice(dataDirPath, job)
+    autoFinished: (job) => autoDownloadedNotice(dataDirPath, job),
+    userAgent: `Sakuga/${app.getVersion()} (desktop anime and manga app)`
   });
   const dl = downloads;
   ctx.internalAnime = [dl.localAnime];

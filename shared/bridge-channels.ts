@@ -123,6 +123,7 @@ export const BRIDGE_INVOKE: Readonly<Record<string, string>> = {
   playerRemote: 'player:remote',
   playerPlayOnComputer: 'player:playOnComputer',
   // extension repositories (computer only)
+  titleForRow: 'title:forRow',
   reposState: 'repos:state',
   reposRefresh: 'repos:refresh',
   reposAdd: 'repos:add',
