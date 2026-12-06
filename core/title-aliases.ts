@@ -107,6 +107,8 @@ export interface AliasRequest {
   deps?: AnilistDeps;
   /** The enabled extensions to ask. This module never decides what is enabled. */
   sources: AnimeExtension[];
+  /** Hears each row as soon as its source is done (the title page draws it). */
+  onAlias?: (alias: AliasInfo) => void;
 }
 
 /** The answer, in the shapes the bridge and the UI speak (shared/ipc.ts). */
@@ -139,10 +141,24 @@ export async function titleCardOf(
     return { card: { id: anilistId }, meta: null };
   }
   // the related anime (prequel, sequel, side stories) with their own names:
-  // a site row named as one of them is that title, not this one
+  // a site row named as one of them is that title, not this one. The
+  // relations answer carries their names, format and length, so this costs no
+  // lookup per related title (it used to cost one each, and AniList allows 20
+  // requests a minute for the whole app).
   const related = relations.filter((r) => r.media !== 'manga' && Number(r.anilistId) > 0 && Number(r.anilistId) !== anilistId).slice(0, RELATED_MAX);
   const nodes = await Promise.all(
     related.map(async (r) => {
+      if (Array.isArray(r.altTitles)) {
+        const node: AniCard = {
+          id: Number(r.anilistId),
+          title: { romaji: r.title },
+          synonyms: r.altTitles,
+          ...(r.mediaType ? { format: r.mediaType } : {}),
+          ...(Number(r.episodes) > 0 ? { episodes: Number(r.episodes) } : {})
+        };
+        return { relationType: r.relation, node };
+      }
+      // an answer cached before relations carried names
       const d = await getDetail({ anilistId: Number(r.anilistId) }, deps).catch(() => null);
       const node: AniCard = d
         ? { id: Number(r.anilistId), title: { romaji: d.title }, synonyms: d.altTitles, format: d.mediaType, episodes: d.episodes }
@@ -162,16 +178,24 @@ export async function titleCardOf(
   return { card, meta: detail };
 }
 
+type NameAnswer = { rows: AnimeEntry[]; error: string | null };
+type NameSearch = (ext: AnimeExtension, name: string) => Promise<NameAnswer>;
+
 /** Ask one source for one name. Never throws; a failed source is reported. */
 async function searchOneName(
   ext: AnimeExtension,
   name: string
-): Promise<{ rows: AnimeEntry[]; error: string | null }> {
-  const got = await ext.search(name, 1);
+): Promise<NameAnswer> {
+  let got: Result<AnimeEntry[]>;
+  try {
+    got = await ext.search(name, 1);
+  } catch (e) {
+    return { rows: [], error: e instanceof Error ? e.message : String(e) };
+  }
   if (isExtensionError(got)) {
     return { rows: [], error: String((got as ExtensionError).message) };
   }
-  const rows = got as AnimeEntry[];
+  const rows = Array.isArray(got) ? (got as AnimeEntry[]) : [];
   const kept: AnimeEntry[] = [];
   for (const row of rows.slice(0, SEARCH_ROWS_MAX)) {
     if (row && typeof row.id === 'string' && row.id !== '') kept.push(row);
@@ -179,12 +203,28 @@ async function searchOneName(
   return { rows: kept, error: null };
 }
 
+/** One answer per source and name for the length of one request, so a search
+ *  started early (before the AniList card arrives) is not asked twice. */
+function nameSearchMemo(): NameSearch {
+  const memo = new Map<string, Promise<NameAnswer>>();
+  return (ext, name) => {
+    const key = ext.metadata.id + '\u0000' + name.trim().toLowerCase().replace(/\s+/g, ' ');
+    let hit = memo.get(key);
+    if (!hit) {
+      hit = searchOneName(ext, name);
+      memo.set(key, hit);
+    }
+    return hit;
+  };
+}
+
 /** Search one source for a title: primary name first, stop at the first hit. */
 async function searchOneSource(
   ext: AnimeExtension,
   names: string[],
   matches: (title: string) => boolean = () => true,
-  extraNames: string[] = []
+  extraNames: string[] = [],
+  search: NameSearch = searchOneName
 ): Promise<{
   candidates: Array<SourceCandidate & { cover: string }>;
   nameSearches: number;
@@ -204,7 +244,7 @@ async function searchOneSource(
     // noise, so go straight to the base names
     if (i < regular.length && answeredWithoutMatch >= 2) continue;
     nameSearches++;
-    const got = await searchOneName(ext, name);
+    const got = await search(ext, name);
     if (got.error !== null) {
       // a source that fails fails for every name: report it once, ask no more
       failures.push({ sourceId, message: got.error });
@@ -314,6 +354,26 @@ export async function findTitleAliases(
     };
   }
 
+  const sources = req.sources.slice(0, SOURCES_MAX);
+  // A title that is not in the library has nowhere to record its answer, so
+  // the answer is kept for a while in memory: going back to a title page, or
+  // opening it again from another list, asks no source twice.
+  const memoKey = answerKey(anilistId, req.episodeNumber, sources);
+  if (!entry && !req.refresh) {
+    const kept = answerMemo.get(memoKey);
+    if (kept && Date.now() - kept.at < ANSWER_MEMO_MS) {
+      return { ...kept.answer, stats: { ...kept.answer.stats, cached: true, seconds: (Date.now() - started) / 1000 } };
+    }
+  }
+
+  // The name the caller shows is searched first on every source anyway, so
+  // those searches start now, while AniList answers with the title's other
+  // names and its related titles. Nothing is decided before the card is in:
+  // every row is still verified against it.
+  const search = nameSearchMemo();
+  const shown = String(look.title ?? '').trim();
+  if (shown) for (const ext of sources) void search(ext, shown);
+
   const found = await titleCardOf(anilistId, req.deps ?? {});
   const names: string[] = [];
   const seen = new Set<string>();
@@ -335,35 +395,24 @@ export async function findTitleAliases(
   // browse:search): one call per source, a failing source affecting only
   // itself. The cap (SOURCES_MAX) only bounds a long list of installed
   // extensions; the calls run in parallel.
-  const sources = req.sources.slice(0, SOURCES_MAX);
   stats.sourcesTried = sources.length;
   const card = found.card;
   const baseNames = [...new Set(nameSetOf(card).slice(0, 3).map(baseNameOf).filter((n) => n && !seen.has(n.toLowerCase())))].slice(0, 2);
   const matchesCard = (title: string): boolean => verifyCandidate(card, { sourceId: '', animeId: '', title }).verdict === 'match';
-  const perSource = await Promise.all(
-    sources.map(async (ext) => await searchOneSource(ext, names, matchesCard, baseNames))
-  );
-
   const aliases: AliasInfo[] = [];
   const needsChoice: AliasInfo[] = [];
-  for (let s = 0; s < perSource.length; s++) {
-    const one = perSource[s];
-    const ext = sources[s];
+  // Each source is searched, verified and recorded on its own, so a slow site
+  // holds up only its own row: the caller hears of every row the moment its
+  // source is done (`onAlias`), and the whole answer when the last one is.
+  const settle = async (ext: AnimeExtension): Promise<void> => {
+    const one = await searchOneSource(ext, names, matchesCard, baseNames, search);
     stats.nameSearches += one.nameSearches;
     stats.errors.push(...one.failures);
     const rows: Array<SourceCandidate & { cover: string }> = [];
     const verdicts: VerifyResult[] = [];
     for (const c of one.candidates) {
-      const verified = verifyCandidate(
-        card,
-        {
-          sourceId: c.sourceId,
-          animeId: c.animeId,
-          title: c.title
-        }
-      );
       rows.push(c);
-      verdicts.push(verified);
+      verdicts.push(verifyCandidate(card, { sourceId: c.sourceId, animeId: c.animeId, title: c.title }));
     }
     stats.candidates += verdicts.filter((v) => v.verdict === 'match').length;
     let pick = chooseCandidate(verdicts);
@@ -373,24 +422,22 @@ export async function findTitleAliases(
       const spare = unclaimedSeasonRows(card, rows.map((r) => r.title), verdicts);
       for (const i of spare) {
         if (!card.episodes) break;
-        const eps = await ext.getEpisodes(rows[i].animeId).catch(() => null);
+        const eps = await Promise.resolve(ext.getEpisodes(rows[i].animeId)).catch(() => null);
         if (Array.isArray(eps) && eps.length === card.episodes) {
           verdicts[i] = { verdict: 'match', confidence: 0.4, notes: ['site-season-name'] };
           pick = { verdict: 'pick', index: i };
           break;
         }
       }
-      if (pick.verdict === 'none') continue;
+      if (pick.verdict === 'none') return;
     }
     const ambiguous = pick.verdict === 'ambiguous';
-    const chosen = ambiguous
-      ? (pick.indexes ?? []).slice(0, 1)
-      : [pick.index ?? 0];
+    const chosen = ambiguous ? (pick.indexes ?? []).slice(0, 1) : [pick.index ?? 0];
     for (const i of chosen) {
       const c = rows[i];
       const verified = verdicts[i];
       if (!c || !verified) continue;
-      const map = await mappingFor(ext, c.animeId, req.episodeNumber);
+      const map = await mappingFor(ext, c.animeId, req.episodeNumber).catch(() => ({ mapping: 'number' as const, hasRequestedEpisode: false }));
       const alias: AliasInfo = {
         sourceId: c.sourceId,
         animeId: c.animeId,
@@ -405,22 +452,25 @@ export async function findTitleAliases(
       };
       // Recording the answer is what makes the next run free.
       if (entry) {
-        attachAlias(
-          entry.id,
-          alias.sourceId,
-          alias.animeId,
-          alias.title,
-          alias.cover,
-          alias.verdict,
-          alias.confidence,
-          alias.mapping,
-          alias.notes
-        );
+        attachAlias(entry.id, alias.sourceId, alias.animeId, alias.title, alias.cover, alias.verdict, alias.confidence, alias.mapping, alias.notes);
       }
       aliases.push(alias);
       if (ambiguous) needsChoice.push(alias);
+      try {
+        req.onAlias?.(alias);
+      } catch {
+        // a listener that fails never changes the answer
+      }
     }
-  }
+  };
+  await Promise.all(sources.map((ext) => settle(ext).catch((e: unknown) => {
+    stats.errors.push({ sourceId: ext.metadata.id, message: e instanceof Error ? e.message : String(e) });
+  })));
+  // the same order whichever source answered first
+  const order = new Map(sources.map((e, i) => [e.metadata.id, i]));
+  aliases.sort((x, y) => (order.get(x.sourceId) ?? 0) - (order.get(y.sourceId) ?? 0));
+  needsChoice.sort((x, y) => (order.get(x.sourceId) ?? 0) - (order.get(y.sourceId) ?? 0));
+  stats.errors.sort((x, y) => (order.get(x.sourceId) ?? 0) - (order.get(y.sourceId) ?? 0));
 
   if (entry) {
     // Say the question was asked, so a re-visit costs no searches.
@@ -436,12 +486,34 @@ export async function findTitleAliases(
       Number(b.confidence) - Number(a.confidence)
   );
   stats.seconds = (Date.now() - started) / 1000;
-  return {
+  const answer: AliasFind = {
     aliases,
     needsChoice,
     libraryId: entry ? entry.id : null,
     stats
   };
+  // only a complete answer is kept: a source that failed is asked again
+  if (!entry && stats.errors.length === 0 && found.meta) {
+    answerMemo.set(memoKey, { at: Date.now(), answer });
+    if (answerMemo.size > ANSWER_MEMO_MAX) answerMemo.delete(answerMemo.keys().next().value as string);
+  }
+  return answer;
+}
+
+/** How long an answer for a title outside the library is reused. */
+export const ANSWER_MEMO_MS = 30 * 60 * 1000;
+const ANSWER_MEMO_MAX = 200;
+const answerMemo = new Map<string, { at: number; answer: AliasFind }>();
+
+function answerKey(anilistId: number, episodeNumber: number | null | undefined, sources: AnimeExtension[]): string {
+  const ids = sources.map((e) => `${e.metadata.id}@${e.metadata.version ?? ''}`).sort().join(',');
+  return `${anilistId}|${Number(episodeNumber ?? 0) || 0}|${ids}`;
+}
+
+/** Forget every kept answer (tests; a source installed or removed changes the
+ *  key on its own). */
+export function clearAnswerMemo(): void {
+  answerMemo.clear();
 }
 
 /* ------------------------------------------------------------------ *

@@ -19,9 +19,21 @@ The **Anime | Manga** switch in the top bar switches every page between anime an
 A title page belongs to an AniList entry. Pick an episode or chapter, then a source under
 **Where to watch** / **Where to read**. The same title from several sources is one library
 entry, and progress is kept by episode number, so changing source keeps your place.
+Sources appear under **Where to watch** as each one answers, so a slow site does not hold up
+the others.
+
+### Filler episodes
+
+For shows listed on [animefillerlist.com](https://www.animefillerlist.com/shows), filler
+episodes have a dashed blue edge in the episode list (mixed canon and filler a dotted one),
+with a count and **Hide filler** above the list. Source pages tag the same episodes **Filler** or **Mixed**.
+A season that AniList lists under its own name usually has no list there, and shows none.
 
 Sources are third-party websites handled by extensions, installed from the official
-extension repository on first launch or later under **Sources → Get sources**. They can be
+extension repository on first launch or later under **Sources → Get sources**. Anime sources
+are labelled **Best** (they play in Sakuga's player: resume, Anime4K and downloads work),
+**Good** (some servers do) or **Basic** (the site's own player); first launch checks the Best
+and Good ones, and you choose the rest. They can be
 slow, change or go offline; use another source when one fails. Source fixes arrive as
 extension updates, shown on the Sources page. **Sources** shows what each source offers (sub,
 dub, built-in player or the site's own player), its health, and a **Test this source** button.

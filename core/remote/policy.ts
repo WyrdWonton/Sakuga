@@ -139,6 +139,7 @@ export const POLICY: Record<string, ChannelClass> = {
   'repos:settings': 'deny',
   'player:state:get': 'allow',
   'title:forRow': 'allow',
+  'anime:filler': 'allow',
   'player:remote': 'allow',
   'player:playOnComputer': 'allow',
   'update:check': 'deny',

@@ -29,6 +29,7 @@
  * episode 4 on another source" work. The continue hint appears only when this
  * title is in the library: an entry owns its progress.
  */
+import { FILLER_WORDS, type FillerAnswer } from '../../shared/filler';
 import { openPlayer, playOnComputerToggle } from '../remote/now-playing';
 import {
   AliasInfo,
@@ -257,6 +258,14 @@ export function titleView(
   let progressRows: TitleProgressRow[] = [];
   const pickKey = `${media}:${anilistId}`;
   let chosenEpisode: number | null = pickedMemory.get(pickKey) ?? null;
+  /** which episodes are filler (animefillerlist.com), when the site has the show */
+  let filler: FillerAnswer | null = null;
+  let hideFiller = false;
+  try {
+    hideFiller = localStorage.getItem('sakuga.hideFiller') === '1';
+  } catch {
+    /* the choice is a convenience */
+  }
   // Manga: the entry this title is (its saved place), the chapters read by
   // number (any source row), and the chapter numbers the best row lists.
   let mangaEntry: LibraryEntryInfo | null = null;
@@ -539,12 +548,17 @@ export function titleView(
     // exposure sheet: one numbered cell per episode, like the frame
     // cells of an animator's timesheet — watched cells are inked, the one to
     // continue is outlined in red, the chosen one is lifted.
+    const key = fillerKey();
+    if (key) episodesSec.appendChild(key);
     const list = document.createElement('div');
     list.className = 'title-episode-list ep-sheet';
     list.setAttribute('role', 'listbox');
     list.setAttribute('aria-label', 'Episodes');
     episodesSec.appendChild(list);
     for (let n = 1; n <= count; n++) {
+      const kind = filler?.kinds[String(n)];
+      // a hidden filler episode stays when it is the one to continue or chosen
+      if (kind === 'filler' && hideFiller && chosenEpisode !== n && Number(resume?.episodeNumber) !== n) continue;
       // The number is the TITLE's own — no source's number appears in
       // the picker, so nothing about it can be a source's idea.
       const b = document.createElement('button');
@@ -554,7 +568,11 @@ export function titleView(
       if (resume && Number(resume.episodeNumber) === n) b.classList.add('current');
       b.dataset.ep = String(n);
       b.setAttribute('role', 'option');
-      b.setAttribute('aria-label', `Episode ${n}${done.has(n) ? ', watched' : ''}`);
+      if (kind === 'filler') b.classList.add('ep-filler');
+      else if (kind === 'mixed') b.classList.add('ep-mixed');
+      const kindWords = kind && kind !== 'anime-canon' ? `, ${FILLER_WORDS[kind].toLowerCase()}` : '';
+      b.setAttribute('aria-label', `Episode ${n}${kindWords}${done.has(n) ? ', watched' : ''}`);
+      if (kind && kind !== 'anime-canon') b.title = `Episode ${n}: ${FILLER_WORDS[kind]}`;
       const num = document.createElement('span');
       num.className = 'ep-num';
       num.textContent = String(n);
@@ -566,6 +584,77 @@ export function titleView(
       list.appendChild(b);
     }
     if (chosenEpisode !== null) markChosen(chosenEpisode);
+  }
+
+  async function loadFiller(): Promise<void> {
+    try {
+      // the names this page already has (AniList title first)
+      const got = meta
+        ? await window.sakuga.fillerGet({
+          names: [meta.title, ...(meta.altTitles ?? [])],
+          episodes: Number(meta.episodes) > 0 ? Number(meta.episodes) : null
+        })
+        : await window.sakuga.fillerGet({ anilistId });
+      if (destroyed || !got || Object.keys(got.kinds).length === 0) return;
+      filler = got;
+      renderEpisodes();
+    } catch {
+      /* no filler marks: the list is complete without them */
+    }
+  }
+
+  /** The key under the episode sheet: what the marks mean, where they come
+   *  from, and a way to hide filler episodes. */
+  function fillerKey(): HTMLElement | null {
+    if (!filler) return null;
+    const kinds = Object.values(filler.kinds);
+    const nFiller = kinds.filter((k) => k === 'filler').length;
+    const nMixed = kinds.filter((k) => k === 'mixed').length;
+    const row = document.createElement('div');
+    row.className = 'filler-key';
+    const words = document.createElement('span');
+    words.className = 'small muted';
+    const sw1 = document.createElement('span');
+    sw1.className = 'filler-swatch ep-filler';
+    sw1.setAttribute('aria-hidden', 'true');
+    const sw2 = document.createElement('span');
+    sw2.className = 'filler-swatch ep-mixed';
+    sw2.setAttribute('aria-hidden', 'true');
+    const t1 = document.createElement('span');
+    t1.textContent = nFiller ? `${nFiller} filler` : '';
+    const t2 = document.createElement('span');
+    t2.textContent = nMixed ? `${nMixed} mixed canon and filler` : '';
+    if (nFiller) words.append(sw1, t1);
+    if (nMixed) words.append(sw2, t2);
+    row.appendChild(words);
+    if (nFiller) {
+      const hide = document.createElement('button');
+      hide.type = 'button';
+      hide.className = 'btn-ghost';
+      hide.textContent = hideFiller ? 'Show filler' : 'Hide filler';
+      hide.setAttribute('aria-pressed', hideFiller ? 'true' : 'false');
+      hide.addEventListener('click', () => {
+        hideFiller = !hideFiller;
+        try {
+          localStorage.setItem('sakuga.hideFiller', hideFiller ? '1' : '0');
+        } catch {
+          /* the choice is a convenience */
+        }
+        renderEpisodes();
+      });
+      row.appendChild(hide);
+    }
+    const from = document.createElement('button');
+    from.type = 'button';
+    from.className = 'btn-ghost';
+    from.textContent = 'animefillerlist.com';
+    from.title = `Filler list for ${filler.show}`;
+    const url = filler.url;
+    from.addEventListener('click', () => {
+      window.open(url, '_blank', 'noopener');
+    });
+    row.appendChild(from);
+    return row;
   }
 
   /** Manga: the same exposure sheet, one cell per chapter number. */
@@ -845,17 +934,34 @@ export function titleView(
       });
       return;
     }
-    const found = await window.sakuga.sourcesFind(
-      anilistId,
-      typed,
-      altTitles,
-      // The season of a multi-part title is stated by whoever asked about it;
-      // this page shows one AniList title, which already IS a season or a
-      // movie — nothing here reads "Season 2" out of a string.
-      '',
-      null,
-      false
-    );
+    // rows arrive one source at a time: each is drawn when its source is done,
+    // so a slow site holds up only its own row
+    const token = `t${anilistId}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+    const early: AliasInfo[] = [];
+    let settled = false;
+    const off = window.sakuga.onSourcesPartial?.((p) => {
+      if (destroyed || settled || !p || p.token !== token) return;
+      early.push(p.alias);
+      renderSources({ aliases: early.slice(), needsChoice: [], libraryId, stats: { nameSearches: 0, sourcesTried: 0, candidates: 0, cached: false, seconds: 0, errors: [] } }, true);
+    });
+    let found: SourcesFindResult;
+    try {
+      found = await window.sakuga.sourcesFind(
+        anilistId,
+        typed,
+        altTitles,
+        // The season of a multi-part title is stated by whoever asked about it;
+        // this page shows one AniList title, which already IS a season or a
+        // movie — nothing here reads "Season 2" out of a string.
+        '',
+        null,
+        false,
+        token
+      );
+    } finally {
+      settled = true;
+      off?.();
+    }
     if (destroyed) return;
     if (libraryId === null) libraryId = found.libraryId;
     renderSources(found);
@@ -868,7 +974,7 @@ export function titleView(
     });
   }
 
-  function renderSources(found: SourcesFindResult): void {
+  function renderSources(found: SourcesFindResult, stillSearching = false): void {
     // an entry imported from AniList carries a placeholder row
     // ('anilist') until a real source is found; it is never a place to watch.
     // the Downloads row is drawn by paintDownloadsRow, from the
@@ -952,6 +1058,12 @@ export function titleView(
           () => openDownloadsFor(alias)
         )
       );
+    }
+    if (stillSearching) {
+      const p = document.createElement('p');
+      p.className = 'muted sources-pending';
+      p.textContent = 'Checking the other sources…';
+      sourcesSec.appendChild(p);
     }
     void paintDownloadsRow();
   }
@@ -1229,6 +1341,7 @@ export function titleView(
     if (destroyed) return;
     void loadProgress().catch(() => void 0);
     void loadRelated().catch(() => void 0);
+    if (!isManga) void loadFiller();
     try {
       await loadSources();
     } catch (err) {

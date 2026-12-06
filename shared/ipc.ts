@@ -829,6 +829,11 @@ export interface AnimeRelationEntry {
   relation: string;
   /** which medium the related title is. */
   media?: 'anime' | 'manga';
+  /** English/native names and synonyms (AniList relations only). */
+  altTitles?: string[];
+  /** TV, Movie, … as `AnimeMeta.mediaType` (AniList relations only). */
+  mediaType?: string | null;
+  episodes?: number | null;
 }
 
 /** One recommendation row. */

@@ -63,6 +63,8 @@ export interface AnilistRelationNode {
   id: number;
   idMal?: number | null;
   title?: AnilistTitle | null;
+  /** asked for on relation edges only (the matcher reads them) */
+  synonyms?: string[] | null;
   type?: string | null;
   format?: string | null;
   status?: string | null;

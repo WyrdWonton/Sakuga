@@ -488,7 +488,7 @@ function idSpace(ref: MediaRef): string | null {
 export const MAX_RECOMMENDATIONS = 8;
 
 export function relationsCacheKey(ref: MediaRef): string {
-  return `v3:relations:${idSpace(ref) ?? 'none'}`;
+  return `v4:relations:${idSpace(ref) ?? 'none'}`;
 }
 export function recommendationsCacheKey(ref: MediaRef): string {
   return `v3:recommendations:${idSpace(ref) ?? 'none'}`;

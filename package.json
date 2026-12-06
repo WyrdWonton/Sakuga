@@ -1,7 +1,7 @@
 {
   "name": "sakuga",
   "productName": "Sakuga",
-  "version": "0.7.6",
+  "version": "0.7.7",
   "description": "Anime streaming desktop app with pluggable source extensions",
   "main": "dist/core/boot.js",
   "private": true,

@@ -16,7 +16,10 @@ import {
   parseRepoIndex,
   resolveRepoUrl,
   shouldOfferSources,
-  validRepoUrl
+  validRepoUrl,
+  playerGrade,
+  recommendedSource,
+  type AvailableRow,
 } from '../shared/extension-repo';
 import { ExtensionRepos, sha256Hex, verifyIndexSignature, type Fetcher } from '../core/extensions/repos';
 
@@ -202,4 +205,15 @@ test('build script: index, copies, version-bump refusal, signature', async () =>
   write('1.0.1', '// fix');
   assert.deepEqual(build({ src, out, appVersion: '0.7.4', changes: { demo: 'A fix' } }).changed, ['demo 1.0.1']);
   fs.rmSync(kf, { force: true });
+});
+
+test('first-launch picks: sources that play in Sakuga start checked, site-player ones do not', () => {
+  const row = (id: string, type: 'anime' | 'manga', player: 'app' | 'site' | 'mixed' | null): AvailableRow =>
+    ({ ext: { id, type, player } as AvailableRow['ext'], repo: 'r', repoName: 'r', official: true, installed: null, update: false, needsApp: false });
+  assert.equal(recommendedSource(row('a', 'anime', 'app'), []), true);
+  assert.equal(recommendedSource(row('m', 'anime', 'mixed'), []), true);
+  assert.equal(recommendedSource(row('s', 'anime', 'site'), []), false);
+  assert.equal(recommendedSource(row('s', 'anime', 'site'), ['s']), true, 'one the library uses is always checked');
+  assert.equal(recommendedSource(row('k', 'manga', null), []), true);
+  assert.deepEqual([playerGrade('app')?.label, playerGrade('mixed')?.label, playerGrade('site')?.label, playerGrade(null)], ['Best', 'Good', 'Basic', null]);
 });

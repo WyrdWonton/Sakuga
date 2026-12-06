@@ -7,6 +7,7 @@
  * Images (covers and pages) are returned as `mangacache://<hash>` links; the
  * phone client turns them into `/mcache/<hash>` (ui/manga/img.ts).
  */
+import { asUserCall } from './anilist/client';
 import { ipcMain } from 'electron';
 import { isExtensionError } from '../shared/extension-api';
 import { sanitizeMangaPrefs, type MangaPrefs } from '../shared/manga-api';
@@ -173,7 +174,8 @@ export function registerMangaIpc(ctx: AppContext): void {
     const id = posInt(anilistId);
     if (id === null) throw new Error('A manga title needs its AniList id.');
     const list = Array.isArray(names) ? names.map((n) => String(n ?? '').slice(0, 300)).slice(0, 8) : [];
-    return await findMangaRows({ anilistId: id, names: list, sources: ctx.mangaLoaded, prefs: prefsOf(ctx), refresh: refresh === true });
+    // a person is waiting on this title page: its AniList lookups go first
+    return await asUserCall(() => findMangaRows({ anilistId: id, names: list, sources: ctx.mangaLoaded, prefs: prefsOf(ctx), refresh: refresh === true }));
   });
 
   // Chapters read / in progress under an entry, by chapter number (any row).

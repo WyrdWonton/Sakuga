@@ -5,6 +5,7 @@
  * and a per-episode server picker. Clicking a server navigates to the
  * player via the hash router.
  */
+import { FILLER_WORDS, type FillerKind } from '../../shared/filler';
 import { openPlayer, playOnComputerToggle } from '../remote/now-playing';
 import { isExtensionError } from '../guards';
 import { attachCover, keepAsPlaceholder } from '../cover';
@@ -128,6 +129,8 @@ export function detailView(root: HTMLElement, params?: string[]): HTMLElement {
   let detailsRef: AnimeDetails | null = null;
   let malRef: AnimeMeta | null = null;
   let epsRef: Episode[] = [];
+  /** which episodes are filler (animefillerlist.com), once known */
+  let fillerKinds: Record<string, FillerKind> | null = null;
   let progRef: ProgressMapInfo = {};
 
   wrap.destroy = () => {
@@ -454,6 +457,38 @@ export function detailView(root: HTMLElement, params?: string[]): HTMLElement {
     serverRow = row;
 
     renderEpisodesInto(eps, prog);
+    void loadFiller();
+  }
+
+  async function loadFiller(): Promise<void> {
+    const known = Number(libEntry?.anilistId ?? 0);
+    try {
+      const got = await window.sakuga.fillerGet(
+        known > 0 ? { anilistId: known } : { sourceId, animeId, title: detailsRef?.title ?? '' }
+      );
+      if (destroyed || !got || Object.keys(got.kinds).length === 0) return;
+      fillerKinds = got.kinds;
+      paintFillerTags();
+    } catch {
+      /* no filler tags: the list is complete without them */
+    }
+  }
+
+  /** A "Filler" / "Mixed" tag on each episode row the filler list names. */
+  function paintFillerTags(): void {
+    if (!fillerKinds || !episodesEl) return;
+    for (const b of episodesEl.querySelectorAll<HTMLElement>('.episode-btn[data-num]')) {
+      if (b.querySelector('.ep-tag')) continue;
+      const kind = fillerKinds[String(b.dataset.num)];
+      if (kind !== 'filler' && kind !== 'mixed') continue;
+      const tag = document.createElement('span');
+      tag.className = `ep-tag ep-${kind}`;
+      tag.textContent = kind === 'filler' ? 'Filler' : 'Mixed';
+      tag.title = FILLER_WORDS[kind];
+      const title = b.querySelector('.ep-title');
+      if (title) title.after(tag);
+      else b.appendChild(tag);
+    }
   }
 
   /**
@@ -684,6 +719,7 @@ export function detailView(root: HTMLElement, params?: string[]): HTMLElement {
     eps.forEach((ep, i) => {
       const b = document.createElement('button');
       b.className = 'episode-btn';
+      b.dataset.num = String(ep.number);
       const num = document.createElement('span');
       num.className = 'ep-num';
       num.textContent = String(ep.number);
@@ -756,6 +792,7 @@ export function detailView(root: HTMLElement, params?: string[]): HTMLElement {
       b.addEventListener('click', () => void onPickEpisode(ep, b));
       list.appendChild(b);
     });
+    paintFillerTags();
   }
 
   function setEpErr(msg: string): void {

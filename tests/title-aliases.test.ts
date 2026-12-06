@@ -15,7 +15,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import * as db from '../db/db';
-import { findTitleAliases } from '../core/title-aliases';
+import { findTitleAliases, clearAnswerMemo } from '../core/title-aliases';
 import type { AnimeExtension, Episode } from '../shared/extension-api';
 import {
   DETAIL_DOCUMENTS,
@@ -32,6 +32,7 @@ function ints(from: number, to: number): number[] {
 
 /** The resolver records its answer in the library, so it needs a DB. */
 function fresh(): void {
+  clearAnswerMemo();
   db.closeDb();
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'sakuga-title-aliases-'));
   db.openDb(dir);
@@ -241,4 +242,85 @@ test('the answer is recorded, and the next call asks nothing', async () => {
     ['first own-row', 'one row-1'],
     'the same rows, plus the row the entry was added from'
   );
+});
+
+
+test('the shown name is searched while AniList answers, and asked only once', async () => {
+  fresh();
+  const log = { queries: [] as string[] };
+  let anilistDone = false;
+  let searchedBeforeCard = false;
+  const src = makeSource('early', { [PRIMARY]: [{ id: 'row', title: PRIMARY }] }, log);
+  const search = src.search.bind(src);
+  src.search = async (q: string, p: number) => {
+    if (!anilistDone) searchedBeforeCard = true;
+    return await search(q, p);
+  };
+  let anilistCalls = 0;
+  const slowDeps = {
+    ...stub.deps,
+    fetchImpl: (async (url: string, init: Parameters<NonNullable<typeof stub.deps.fetchImpl>>[1]) => {
+      anilistCalls++;
+      await new Promise((r) => setTimeout(r, 30));
+      anilistDone = true;
+      return await stub.deps.fetchImpl!(url, init);
+    }) as typeof stub.deps.fetchImpl
+  };
+  const r = await findTitleAliases({ look: { anilistId: ANILIST_ID, title: PRIMARY }, sources: [src], deps: slowDeps });
+  assert.ok(anilistCalls > 0, 'AniList was asked (nothing cached)');
+  assert.ok(searchedBeforeCard, 'the search did not wait for AniList');
+  assert.deepEqual(log.queries, [`early ${PRIMARY} p1`], 'one search for the shown name');
+  assert.equal(r.aliases.length, 1);
+});
+
+test('each row is reported as soon as its own source is done', async () => {
+  fresh();
+  const log = { queries: [] as string[] };
+  const fast = makeSource('fast', { [PRIMARY]: [{ id: 'f', title: PRIMARY }] }, log);
+  const slowSrc = makeSource('slow', { [PRIMARY]: [{ id: 's', title: PRIMARY }] }, log);
+  let release!: () => void;
+  const gate = new Promise<void>((r) => (release = r));
+  const slowSearch = slowSrc.search.bind(slowSrc);
+  slowSrc.search = async (q: string, p: number) => {
+    await gate;
+    return await slowSearch(q, p);
+  };
+  const heard: string[] = [];
+  const done = findTitleAliases({
+    look: { anilistId: ANILIST_ID, title: PRIMARY },
+    sources: [slowSrc, fast],
+    deps: stub.deps,
+    onAlias: (a) => {
+      heard.push(a.sourceId);
+      if (a.sourceId === 'fast') release();
+    }
+  });
+  const r = await done;
+  assert.deepEqual(heard, ['fast', 'slow'], 'the fast source was reported before the slow one finished');
+  assert.deepEqual(r.aliases.map((a) => a.sourceId), ['slow', 'fast'], 'the final answer keeps the source order');
+});
+
+test('a title outside the library is answered from memory the second time', async () => {
+  fresh();
+  const log = { queries: [] as string[] };
+  const src = makeSource('mem', { [PRIMARY]: [{ id: 'row', title: PRIMARY }] }, log);
+  const first = await ask([src], [], null);
+  const asked = log.queries.length;
+  const second = await ask([src], [], null);
+  assert.equal(log.queries.length, asked, 'no source was asked again');
+  assert.equal(second.stats.cached, true);
+  assert.deepEqual(second.aliases.map((a) => a.animeId), first.aliases.map((a) => a.animeId));
+  // refresh asks again
+  await findTitleAliases({ look: { anilistId: ANILIST_ID, title: PRIMARY }, sources: [src], deps: stub.deps, refresh: true });
+  assert.ok(log.queries.length > asked);
+});
+
+test('a failed source is not remembered: the next visit asks again', async () => {
+  fresh();
+  const log = { queries: [] as string[] };
+  const bad = makeSource('bad', {}, log, 'HTTP 503');
+  await ask([bad], [], null);
+  const asked = log.queries.length;
+  await ask([bad], [], null);
+  assert.ok(log.queries.length > asked);
 });

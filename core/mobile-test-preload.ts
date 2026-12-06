@@ -135,6 +135,14 @@ const origXhrOpen = (XhrCtor.prototype as unknown as {
 
 const origFetch = window.fetch.bind(window);
 
+// Invokes that have not answered yet (channel and start time), so a case
+// that waits on a slow answer can name what the page's connections are
+// busy with.
+const inflight = new Map<number, { ch: string; t0: number }>();
+let inflightSeq = 0;
+window.__mobileTestInflight = (): string =>
+  [...inflight.values()].map((c) => `${c.ch || '?'}:${Date.now() - c.t0}ms`).join(' ');
+
 window.fetch = async function (
   input: unknown,
   init?: unknown
@@ -161,9 +169,13 @@ window.fetch = async function (
     /* non-JSON body; channel stays '' */
   }
   let res: ResponseLike;
+  const seq = ++inflightSeq;
+  inflight.set(seq, { ch: ch || url.split('?')[0].slice(-40), t0: Date.now() });
   try {
     res = await origFetch(input, init);
+    inflight.delete(seq);
   } catch (e) {
+    inflight.delete(seq);
     // The request itself never got an answer (network down / socket reset):
     // a failed invoke, not a denial.
     calls.push({

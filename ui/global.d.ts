@@ -1,4 +1,5 @@
 import type { MangaListEntry, MangaSourceInfo, MangaDetailsInfo, MangaChapterInfo, MangaChapterProgressInfo } from '../shared/manga-api';
+import type { FillerAnswer } from '../shared/filler';
 import type {
   LibraryAddOutcome,
   ThemeMode,
@@ -107,7 +108,9 @@ export interface SakugaApi {
     altTitles: string[],
     season: string,
     episodeNumber: number | null,
-    refresh: boolean
+    refresh: boolean,
+    /** tags the rows sent through onSourcesPartial while this call runs */
+    token?: string
   ): Promise<SourcesFindResult>;
   /** the user chose this source row for this entry. */
   aliasConfirm(libraryId: number, sourceId: string, animeId: string): Promise<void>;
@@ -475,6 +478,13 @@ export interface SakugaApi {
   onPlayerRemote(cb: (c: import('../shared/player-remote').RemoteCommand) => void): () => void;
   onPlayerOpen(cb: (p: { route: string; from: string }) => void): () => void;
   titleForRow(media: 'anime' | 'manga', sourceId: string, animeId: string, title: string): Promise<{ anilistId: number | null; verdict: string }>;
+  /** which episodes are filler (animefillerlist.com), by title or by source row */
+  fillerGet(
+    ref:
+      | { names: string[]; episodes: number | null }
+      | { anilistId: number }
+      | { sourceId: string; animeId: string; title: string }
+  ): Promise<FillerAnswer | null>;
   // extension repositories
   reposState(): Promise<import('../shared/extension-repo').ReposState>;
   reposRefresh(): Promise<import('../shared/extension-repo').ReposState>;
@@ -484,6 +494,8 @@ export interface SakugaApi {
   reposInstall(items: Array<{ repo: string; id: string }>): Promise<Array<{ id: string; ok: boolean; message?: string }>>;
   reposSettings(patch: { autoUpdate?: boolean; sourcesDismissed?: boolean }): Promise<import('../shared/extension-repo').ReposState>;
   onReposChanged(cb: () => void): () => void;
+  /** one "Where to watch" row, sent as soon as its source is done */
+  onSourcesPartial(cb: (p: { token: string; anilistId: number; alias: AliasInfo }) => void): () => void;
   /** the phone's offline progress, applied on the computer */
   offlineSync(events: Array<{ channel: string; args: unknown[]; at: number }>): Promise<{ applied: number; skippedNewer: number; rejected: number }>;
   clearCache(): Promise<{ ok: boolean }>;

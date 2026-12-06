@@ -124,6 +124,7 @@ export const BRIDGE_INVOKE: Readonly<Record<string, string>> = {
   playerPlayOnComputer: 'player:playOnComputer',
   // extension repositories (computer only)
   titleForRow: 'title:forRow',
+  fillerGet: 'anime:filler',
   reposState: 'repos:state',
   reposRefresh: 'repos:refresh',
   reposAdd: 'repos:add',
@@ -262,7 +263,8 @@ export const BRIDGE_EVENTS: Readonly<Record<string, string>> = {
   onPlayerState: 'player:state',
   onPlayerRemote: 'player:remote',
   onPlayerOpen: 'player:open',
-  onReposChanged: 'repos:changed'
+  onReposChanged: 'repos:changed',
+  onSourcesPartial: 'anime:sources:partial'
 };
 
 /** Channel the renderer `log()` posts to (ipcRenderer.send, not invoke). */

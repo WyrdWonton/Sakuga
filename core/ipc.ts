@@ -198,6 +198,8 @@ import {
   libraryRowByAnilist
 } from '../db/db';
 import { getCurrentEmbed, setCurrentEmbed, wasHeaderApplied } from './embed-strict';
+import { getDetail } from './anilist/discover';
+import { fillerFor, type FillerAnswer } from './filler';
 import { findTitleAliases, recordedAlias, resolveRowToAnilist } from './title-aliases';
 import {
   effectiveProtectionLevel,
@@ -2185,7 +2187,7 @@ export function registerIpc(ctx: AppContext): void {
   );
   // a source page's "Title page": the AniList title this source row is. The
   // library's recorded answer first, else the reverse matching (anime)
-  ipcMain.handle('title:forRow', async (_e, media: unknown, sourceId: unknown, animeId: unknown, title: unknown) => {
+  const titleForRow = async (media: unknown, sourceId: unknown, animeId: unknown, title: unknown): Promise<{ anilistId: number | null; verdict: string }> => {
     const src = String(sourceId ?? '');
     const id = String(animeId ?? '');
     const owner = aliasOwner(src, id);
@@ -2194,8 +2196,36 @@ export function registerIpc(ctx: AppContext): void {
       if (r?.anilist_id) return { anilistId: Number(r.anilist_id), verdict: 'matched' };
     }
     if (media === 'manga') return { anilistId: null, verdict: 'unmatched' };
-    const res = await resolveRowToAnilist({ sourceId: src, animeId: id, title: String(title ?? '') });
+    const res = await asUserCall(() => resolveRowToAnilist({ sourceId: src, animeId: id, title: String(title ?? '') }));
     return { anilistId: res.verdict === 'matched' ? res.anilistId : null, verdict: res.verdict };
+  };
+  ipcMain.handle('title:forRow', async (_e, media: unknown, sourceId: unknown, animeId: unknown, title: unknown) => await titleForRow(media, sourceId, animeId, title));
+  // Which episodes are filler (core/filler.ts): by the AniList title, or by a
+  // source row (a source page), which is first named as its AniList title.
+  ipcMain.handle('anime:filler', async (_e, ref: unknown): Promise<FillerAnswer | null> => {
+    const r = (ref ?? {}) as {
+      anilistId?: unknown;
+      sourceId?: unknown;
+      animeId?: unknown;
+      title?: unknown;
+      names?: unknown;
+      episodes?: unknown;
+    };
+    // The title page already holds the names: no AniList call, which on a
+    // phone would hold one of its few connections while AniList's queue moves
+    if (Array.isArray(r.names)) {
+      const names = r.names.filter((n): n is string => typeof n === 'string').slice(0, 40).map((n) => n.slice(0, 300));
+      const eps = Number(r.episodes);
+      return names.length ? await fillerFor(names, Number.isFinite(eps) && eps > 0 ? eps : null) : null;
+    }
+    let id = Number(r.anilistId);
+    if (!(Number.isInteger(id) && id > 0) && typeof r.sourceId === 'string' && typeof r.animeId === 'string') {
+      id = Number((await titleForRow('anime', r.sourceId, r.animeId, r.title)).anilistId);
+    }
+    if (!(Number.isInteger(id) && id > 0)) return null;
+    const d = await asUserCall(() => getDetail({ anilistId: id })).catch(() => null);
+    if (!d) return null;
+    return await fillerFor([d.title, ...(d.altTitles ?? [])], Number(d.episodes) > 0 ? Number(d.episodes) : null);
   });
   ipcMain.handle('library:kickRefresh', () => {
     kickEpisodeRefresh({ fetchEpisodeCount: makeEpisodeCountFetcher(ctx) });
@@ -2434,9 +2464,14 @@ export function registerIpc(ctx: AppContext): void {
     altTitles: string[],
     season: string,
     episodeNumber: number | null,
-    refresh: boolean
+    refresh: boolean,
+    token?: unknown
   ): Promise<SourcesFindResult> => {
-    const found = await findTitleAliases({
+    // each row is sent the moment its source is done, tagged with the
+    // asking page's token, so a slow site does not hold up the others
+    const tag = typeof token === 'string' && token.length > 0 && token.length <= 64 ? token : null;
+    // a person is waiting on this title page: its AniList lookups go first
+    const found = await asUserCall(() => findTitleAliases({
       look: {
         anilistId: Number(anilistId),
         title: String(title ?? ''),
@@ -2448,8 +2483,9 @@ export function registerIpc(ctx: AppContext): void {
           ? episodeNumber
           : null,
       refresh: refresh === true,
-      sources: ctx.loaded
-    });
+      sources: ctx.loaded,
+      onAlias: tag ? (alias) => emitEvent('anime:sources:partial', { token: tag, anilistId: Number(anilistId), alias }) : undefined
+    }));
     return {
       aliases: found.aliases,
       needsChoice: found.needsChoice,

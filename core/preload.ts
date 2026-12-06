@@ -135,6 +135,13 @@ const api = {
       ipcRenderer.removeListener(BRIDGE_EVENTS.onPlayerState, listener);
     };
   },
+  onSourcesPartial: (cb: (p: unknown) => void): (() => void) => {
+    const listener = (_e: unknown, p: unknown): void => cb(p);
+    ipcRenderer.on(BRIDGE_EVENTS.onSourcesPartial, listener);
+    return () => {
+      ipcRenderer.removeListener(BRIDGE_EVENTS.onSourcesPartial, listener);
+    };
+  },
   onReposChanged: (cb: () => void): (() => void) => {
     const listener = (): void => cb();
     ipcRenderer.on(BRIDGE_EVENTS.onReposChanged, listener);

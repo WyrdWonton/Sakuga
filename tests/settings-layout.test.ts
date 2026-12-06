@@ -258,6 +258,20 @@ test('Ctrl/Cmd+S saves, and the listener leaves with the view', () => {
   );
 });
 
+test('nothing is saved before the stored settings are in the form', () => {
+  // A save pressed while Settings is still loading wrote the form's
+  // placeholders (defaults, empty fields) over the real settings.
+  assert.match(SETTINGS_TS, /saveBtn\.disabled = true;\s*saveStatus\.textContent = 'Loading settings\\u2026'/);
+  const saveFn = /async function save\(\): Promise<void> \{([\s\S]*?)\n  \}/.exec(SETTINGS_TS);
+  assert.ok(saveFn && /if \(!formLoaded\) return;/.test(saveFn[1]), 'save() refuses until loaded');
+  const load = /async function loadAll\(\): Promise<void> \{([\s\S]*?)\n  \}/.exec(SETTINGS_TS);
+  assert.ok(load, 'loadAll() exists');
+  const ok = load![1].indexOf('formLoaded = true');
+  assert.ok(ok > load![1].indexOf('await window.sakuga.getSettings()'), 'loaded only after the read');
+  assert.ok(ok < load![1].indexOf('catch'), 'a failed read never enables Save');
+  assert.match(SETTINGS_TS, /function syncSaveBar\(\): void \{\s*if \(!formLoaded\) return;/);
+});
+
 test('the bar states whether the form matches what was saved', () => {
   assert.match(SETTINGS_TS, /saveStatus\.className = 'settings-savebar-status'/);
   // the bar's button goes down the exact same path the old head button did, and

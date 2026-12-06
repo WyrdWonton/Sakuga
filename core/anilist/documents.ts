@@ -248,6 +248,7 @@ const RELATION_SELECT = `    id
           idMal
           type
           title { romaji english native }
+          synonyms
           coverImage { extraLarge large }
           format
           status

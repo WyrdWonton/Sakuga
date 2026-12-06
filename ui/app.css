@@ -2271,6 +2271,59 @@ body[data-route='browse'] .quick-search {
     background var(--transition);
 }
 
+/* filler episodes: a dashed blue-pencil edge, like a timesheet's rough
+   marks; mixed canon and filler: a dotted edge */
+.ep-sheet .ep-cell.ep-filler:not(.selected):not(.current),
+.filler-swatch.ep-filler {
+  border: 1px dashed var(--pencil);
+  background-color: var(--pencil-soft);
+}
+.ep-sheet .ep-cell.ep-mixed:not(.selected):not(.current),
+.filler-swatch.ep-mixed {
+  border: 1px dotted var(--pencil);
+}
+.filler-key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  margin: 0 0 var(--space-3);
+}
+.filler-key > .small {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: auto;
+}
+.filler-key > .small > span:not(.filler-swatch) + .filler-swatch {
+  margin-left: var(--space-2);
+}
+.filler-swatch {
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 3px;
+  background-color: var(--surface);
+}
+.filler-key .btn-ghost {
+  padding: 4px 10px;
+  font-size: var(--fs-sm);
+}
+.ep-tag {
+  flex-shrink: 0;
+  margin-left: auto;
+  padding: 1px 8px;
+  border: 1px dashed var(--pencil);
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-xs, 0.75rem);
+  color: var(--text-dim);
+  background: var(--pencil-soft);
+}
+.ep-tag.ep-mixed {
+  border-style: dotted;
+  background: none;
+}
+
 /* ---- where to watch ---- */
 .title-sources {
   display: grid;
@@ -6770,6 +6823,36 @@ body.is-phone .offline-banner .offline-close {
 }
 .gs-view {
   flex: none;
+}
+.gs-quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.gs-quick:empty {
+  display: none;
+}
+.gs-quick .btn-ghost {
+  padding: 4px 12px;
+  font-size: var(--fs-sm);
+}
+/* how an anime source plays: Best (Sakuga's player), Good (some servers),
+   Basic (the site's own player) */
+.gs-name .src-badge {
+  margin-left: 0;
+}
+.gs-grade-best {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-on);
+}
+.gs-grade-good {
+  border-color: var(--border-strong);
+}
+.gs-grade-basic {
+  border-color: var(--border);
+  color: var(--text-dim);
+  font-weight: 500;
 }
 .player-missing-source {
   position: absolute;

@@ -4,7 +4,7 @@
  * refers to (an update from a version that shipped them) come first.
  */
 import type { AvailableRow, ReposState } from '../shared/extension-repo';
-import { shouldOfferSources } from '../shared/extension-repo';
+import { shouldOfferSources, playerGrade, recommendedSource as recommended } from '../shared/extension-repo';
 import { formatBytes } from '../shared/downloads';
 import { openSheet, isPhone } from './mobile-ui';
 import { flashMessage } from './toast';
@@ -18,6 +18,11 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: 
   return e;
 }
 
+/** Sakuga's own player first: resume, Anime4K and downloads work there. */
+function playerRank(p: string | null | undefined): number {
+  return p === 'app' ? 0 : p === 'mixed' ? 1 : p === 'site' ? 3 : 2;
+}
+
 const isRemote = (): boolean => (window as unknown as { sakugaRemote?: boolean }).sakugaRemote === true;
 
 let open = false;
@@ -27,11 +32,12 @@ export async function openGetSources(opts: { fromStart?: boolean } = {}): Promis
   if (open || isRemote()) return;
   open = true;
   const box = el('div', 'gs-dialog');
-  const intro = el('p', 'sheet-text', 'Sakuga finds anime and manga through sources: small extensions, one per website. Choose the ones to install.');
+  const intro = el('p', 'sheet-text', "Sakuga finds anime and manga through sources: small extensions, one per website. Pick the ones to install. Sources marked Best play in Sakuga's own player, where resume, Anime4K and downloads work; you can add or remove sources later on the Sources page.");
+  const quick = el('div', 'gs-quick');
   const list = el('div', 'gs-list');
   const status = el('p', 'xp-hint gs-status');
   status.setAttribute('role', 'status');
-  box.append(intro, list, status);
+  box.append(intro, quick, list, status);
   let st: ReposState | null = null;
   const chosen = new Set<string>();
   let installing = false;
@@ -40,7 +46,29 @@ export async function openGetSources(opts: { fromStart?: boolean } = {}): Promis
     const used = new Map(s.usedIds.map((id, i) => [id, i]));
     return s.rows
       .filter((r) => r.official && !r.installed && !r.needsApp)
-      .sort((a, b) => (used.get(a.ext.id) ?? 999) - (used.get(b.ext.id) ?? 999) || (a.ext.type === b.ext.type ? a.ext.name.localeCompare(b.ext.name) : a.ext.type === 'anime' ? -1 : 1));
+      .sort(
+        (a, b) =>
+          (used.get(a.ext.id) ?? 999) - (used.get(b.ext.id) ?? 999) ||
+          (a.ext.type === b.ext.type ? playerRank(a.ext.player) - playerRank(b.ext.player) || a.ext.name.localeCompare(b.ext.name) : a.ext.type === 'anime' ? -1 : 1)
+      );
+  };
+
+  const paintQuick = (rows: AvailableRow[]): void => {
+    quick.replaceChildren();
+    if (rows.length < 2) return;
+    const pick = (label: string, which: (r: AvailableRow) => boolean): void => {
+      const b = el('button', 'btn-ghost', label);
+      b.type = 'button';
+      b.addEventListener('click', () => {
+        chosen.clear();
+        for (const r of rows) if (which(r)) chosen.add(r.ext.id);
+        paint();
+      });
+      quick.appendChild(b);
+    };
+    pick('Recommended', (r) => recommended(r, st?.usedIds ?? []));
+    pick('All', () => true);
+    pick('None', () => false);
   };
 
   const paint = (): void => {
@@ -59,6 +87,7 @@ export async function openGetSources(opts: { fromStart?: boolean } = {}): Promis
       list.appendChild(retry);
       return;
     }
+    paintQuick(rows);
     const used = new Set(st.usedIds);
     if (rows.some((r) => used.has(r.ext.id))) {
       intro.textContent = 'Sources are now installed separately from Sakuga. The ones your library uses are listed first; installing them brings everything back as it was.';
@@ -78,6 +107,8 @@ export async function openGetSources(opts: { fromStart?: boolean } = {}): Promis
         });
         const w = el('span', 'gs-words');
         const t = el('span', 'gs-name', r.ext.name);
+        const grade = kind === 'anime' ? playerGrade(r.ext.player) : null;
+        if (grade) t.appendChild(el('span', `src-badge gs-grade gs-grade-${grade.key}`, grade.label));
         if (used.has(r.ext.id)) t.appendChild(el('span', 'src-badge', 'Used by your library'));
         w.append(t, el('span', 'xp-row-meta', [r.ext.site, ...offerWords({ audio: r.ext.audio, player: r.ext.player ?? undefined }), formatBytes(r.ext.size)].filter(Boolean).join(' · ')));
         const view = el('button', 'btn-ghost gs-view', 'View code');
@@ -102,7 +133,9 @@ export async function openGetSources(opts: { fromStart?: boolean } = {}): Promis
     } catch (e) {
       status.textContent = e instanceof Error ? e.message : String(e);
     }
-    if (st) for (const r of rowsOf(st)) chosen.add(r.ext.id);
+    // the recommended ones start checked; the site's-own-player ones are a
+    // choice, not a default
+    if (st) for (const r of rowsOf(st)) if (recommended(r, st.usedIds)) chosen.add(r.ext.id);
     paint();
   }
 

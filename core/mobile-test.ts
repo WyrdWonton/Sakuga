@@ -3970,6 +3970,18 @@ async function runSettingsCases(
         }
         out.editFound = !!box;
         if (!box) return JSON.stringify(out);
+        // Edit only once the stored settings are in the form: until then Save
+        // is off and the load would overwrite the edit (as for a person).
+        const tLoad = Date.now();
+        for (let w = 0; w < 100 && btn.disabled === true; w++) {
+          await new Promise((r) => setTimeout(r, 100));
+        }
+        out.loadWaitMs = Date.now() - tLoad;
+        if (out.loadWaitMs > 1500) {
+          // what the page's few connections were busy with while it waited
+          out.inflight = typeof window.__mobileTestInflight === 'function' ? String(window.__mobileTestInflight()).slice(0, 500) : 'n/a';
+        }
+        { const tg = Date.now(); await window.sakuga.getSettings(); out.getMs = Date.now() - tg; }
         box.click();
         await new Promise((r) => setTimeout(r, 150));
         const statusEl = bar.querySelector('.settings-savebar-status');
@@ -3988,6 +4000,38 @@ async function runSettingsCases(
           await new Promise((r) => setTimeout(r, 250));
         }
         out.writeFinished = btn.disabled === false;
+        // Only a toast raised by this press counts: one left by an earlier
+        // save in the walk is still up for 4 s and once read as this press's
+        // answer while the write itself was still in flight. And the answer
+        // is read when the write has finished (the button is disabled for
+        // exactly that long), not after a fixed delay that a slow disk or a
+        // busy main process can outlast.
+        const clearToast = () => {
+          const host = document.getElementById('sakuga-toast');
+          if (host) host.innerHTML = '';
+        };
+        const settle = async () => {
+          const t0 = Date.now();
+          await new Promise((r) => setTimeout(r, 50));
+          for (let w = 0; w < 100 && btn.disabled === true; w++) {
+            await new Promise((r) => setTimeout(r, 100));
+          }
+          await new Promise((r) => setTimeout(r, 50));
+          out.writeMs = Date.now() - t0;
+        };
+        // Every form control's value, so a failure names the control that
+        // changed while the write was in flight.
+        const formState = () => {
+          const m = {};
+          const all = document.querySelectorAll('.settings input, .settings select, .settings textarea');
+          all.forEach((c, i) => {
+            const key = (c.id || c.name || c.getAttribute('aria-label') || '') + '#' + i;
+            m[key] = c.type === 'checkbox' || c.type === 'radio' ? String(c.checked) : String(c.value);
+          });
+          return m;
+        };
+        const formBefore = formState();
+        clearToast();
         const ev = new KeyboardEvent('keydown', {
           key: 's',
           code: 'KeyS',
@@ -3998,7 +4042,13 @@ async function runSettingsCases(
         window.dispatchEvent(ev);
         out.prevented = ev.defaultPrevented;
         out.wanted = box.checked;
-        await new Promise((r) => setTimeout(r, 700));
+        await settle();
+        const formAfter = formState();
+        out.formChanged = Object.keys({ ...formBefore, ...formAfter })
+          .filter((k) => formBefore[k] !== formAfter[k])
+          .map((k) => k + ':' + JSON.stringify(formBefore[k]) + '->' + JSON.stringify(formAfter[k]))
+          .join(' | ')
+          .slice(0, 400);
         out.toast = (document.querySelector('#sakuga-toast .toast')?.textContent || '').trim();
         out.savedText = (statusEl ? statusEl.textContent || '' : '').trim();
         if (!out.toast && out.savedText === out.dirtyText) {
@@ -4015,6 +4065,7 @@ async function runSettingsCases(
           // At most two extra presses; nothing asserted below changes.
           for (let attempt = 0; attempt < 2 && !out.toast && out.savedText === out.dirtyText; attempt++) {
             await new Promise((r) => setTimeout(r, 23000));
+            clearToast();
             const evRetry = new KeyboardEvent('keydown', {
               key: 's',
               code: 'KeyS',
@@ -4024,7 +4075,7 @@ async function runSettingsCases(
             });
             window.dispatchEvent(evRetry);
             if (evRetry.defaultPrevented) out.prevented = true;
-            await new Promise((r) => setTimeout(r, 700));
+            await settle();
             out.toast = (document.querySelector('#sakuga-toast .toast')?.textContent || '').trim();
             out.savedText = (statusEl ? statusEl.textContent || '' : '').trim();
           }
@@ -4073,6 +4124,11 @@ async function runSettingsCases(
     toast?: string;
     savedText?: string;
     stored?: boolean;
+    writeMs?: number;
+    formChanged?: string;
+    loadWaitMs?: number;
+    getMs?: number;
+    inflight?: string;
   };
   if (sv.err) {
     saveCase.failures.push(sv.err);
@@ -4082,7 +4138,7 @@ async function runSettingsCases(
       `onScreen=${sv.onScreen} atBottom=${sv.atBottom} clearOfTabbar=${sv.tabClearsBar} ` +
       `lastGroupBottom=${sv.lastBottom} barTop=${sv.barTop} ctrlS=${sv.prevented} ` +
       `hit=${JSON.stringify(sv.hitDesc)} toast=${JSON.stringify(sv.toast)} ` +
-      `status=${JSON.stringify(sv.savedText)}`;
+      `status=${JSON.stringify(sv.savedText)} writeMs=${sv.writeMs} loadWaitMs=${sv.loadWaitMs} getMs=${sv.getMs} inflight=${JSON.stringify(sv.inflight ?? '')} formChanged=${JSON.stringify(sv.formChanged ?? '')}`;
     if (!sv.barFound) saveCase.failures.push('the Settings page has no save bar at all');
     if (!sv.inBar) saveCase.failures.push('the Save button is not inside the save bar');
     if (!sv.btnVisible) saveCase.failures.push('the Save button is not visible on the phone');

@@ -366,7 +366,12 @@ export function relationsToEntries(m: {
       title: titleOf(node.title),
       cover: coverOfAnilist(node),
       relation: RELATION_LABEL[type] ?? type.replace(/_/g, ' ').toLowerCase(),
-      media: mediaOfNode(node)
+      media: mediaOfNode(node),
+      // the names, format and length the title matcher compares against, so
+      // matching needs no lookup per related title
+      altTitles: altTitlesAnilist(node),
+      mediaType: formatToMediaType(node.format),
+      episodes: numOrNull(node.episodes)
     });
   }
   return out;

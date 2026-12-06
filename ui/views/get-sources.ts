@@ -4,6 +4,7 @@
  * the repository list, and automatic updates for the official repository.
  */
 import type { AvailableRow, ReposState } from '../../shared/extension-repo';
+import { playerGrade } from '../../shared/extension-repo';
 import { formatBytes } from '../../shared/downloads';
 import { openSheet } from '../mobile-ui';
 import { flashMessage } from '../toast';
@@ -116,7 +117,10 @@ export function getSourcesCard(media: 'anime' | 'manga', onInstalled: () => void
     for (const r of rows) {
       const row = el('div', 'xp-row repo-row');
       const w = el('div', 'xp-row-words');
-      w.appendChild(el('div', 'xp-row-title', r.ext.name));
+      const title = el('div', 'xp-row-title gs-name', r.ext.name);
+      const grade = r.ext.type === 'anime' ? playerGrade(r.ext.player) : null;
+      if (grade) title.appendChild(el('span', `src-badge gs-grade gs-grade-${grade.key}`, grade.label));
+      w.appendChild(title);
       const meta = [r.ext.site, `v${r.ext.version}`, formatBytes(r.ext.size), r.official ? 'Official' : r.repoName].filter(Boolean).join(' · ');
       w.appendChild(el('div', 'xp-row-meta', meta));
       for (const o of offerWords({ audio: r.ext.audio, player: r.ext.player ?? undefined })) w.appendChild(el('div', 'xp-row-meta src-offer', o));

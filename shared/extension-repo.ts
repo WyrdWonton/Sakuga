@@ -195,3 +195,19 @@ export interface ReposState {
   /** anime and manga sources loaded now (with the local downloads source) */
   installedIds: string[];
 }
+
+/** The label an anime source gets for how its episodes play. */
+export function playerGrade(p: string | null | undefined): { key: 'best' | 'good' | 'basic'; label: string } | null {
+  if (p === 'app') return { key: 'best', label: 'Best' };
+  if (p === 'mixed') return { key: 'good', label: 'Good' };
+  if (p === 'site') return { key: 'basic', label: 'Basic' };
+  return null;
+}
+
+/** Checked at first: every manga source, anime sources that play in
+ *  Sakuga's player (all or some servers), and what the library already uses. */
+export function recommendedSource(r: AvailableRow, usedIds: string[]): boolean {
+  if (usedIds.includes(r.ext.id)) return true;
+  if (r.ext.type !== 'anime') return true;
+  return r.ext.player === 'app' || r.ext.player === 'mixed';
+}

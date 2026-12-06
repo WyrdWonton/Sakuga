@@ -122,6 +122,10 @@ export function settingsView(root: HTMLElement, params: string[] = []): HTMLElem
   saveBtn.textContent = 'Save settings';
   const saveStatus = document.createElement('span');
   saveStatus.className = 'settings-savebar-status';
+  // Until the stored settings are in the form, the form holds placeholders:
+  // a save then would write those over the real settings. Save waits.
+  saveBtn.disabled = true;
+  saveStatus.textContent = 'Loading settings\u2026';
   saveBar.appendChild(saveBtn);
   saveBar.appendChild(saveStatus);
 
@@ -2285,6 +2289,8 @@ export function settingsView(root: HTMLElement, params: string[] = []): HTMLElem
    */
   let savedSnapshot = '';
   let lastSavedAt: number | null = null;
+  /** the stored settings are in the form (see the save bar) */
+  let formLoaded = false;
 
   function settingsSnapshot(): string {
     try {
@@ -2310,6 +2316,7 @@ export function settingsView(root: HTMLElement, params: string[] = []): HTMLElem
   }
 
   function syncSaveBar(): void {
+    if (!formLoaded) return; // the bar says loading, or that the read failed
     if (settingsDirty()) {
       saveStatus.textContent = 'Unsaved changes';
     } else if (lastSavedAt === null) {
@@ -2323,6 +2330,9 @@ export function settingsView(root: HTMLElement, params: string[] = []): HTMLElem
     // The click path cannot fire while disabled, but the keyboard shortcut can:
     // Ctrl/Cmd+S pressed twice during a slow write must be one write, not two.
     if (saveBtn.disabled) return;
+    // before the stored settings are in the form there is nothing to save:
+    // the placeholders would overwrite the real settings
+    if (!formLoaded) return;
     const collected = collect();
     saveBtn.disabled = true;
     try {
@@ -2591,8 +2601,12 @@ export function settingsView(root: HTMLElement, params: string[] = []): HTMLElem
       // The read-out baseline: what the form shows right now is what is on
       // disk, so the bar does not open by claiming the user changed something.
       savedSnapshot = settingsSnapshot();
+      formLoaded = true;
+      saveBtn.disabled = false;
       syncSaveBar();
     } catch (e) {
+      // Save stays off: the form holds placeholders, not the user's settings
+      saveStatus.textContent = 'Settings could not be read. Reopen this page to try again.';
       flash(errText(e), true);
     }
   }
