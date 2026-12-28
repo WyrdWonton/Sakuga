@@ -30,7 +30,11 @@ import type { BackupCounts, BackupImportMode, BackupSummary } from '../shared/ip
  * through MyAnimeList, which is the only id space an earlier version knew.
  */
 /** 10: bookshelves.auto and library_bookshelves.origin (auto bookshelves). */
-export const BACKUP_SCHEMA_VERSION = 10;
+/** 11: library title variants (title_romaji/english/native +
+ *  title_variants_at, DB migration 33) and settings.titleLanguage — the
+ *  title-language option. Files from before it are normalized to null
+ *  variants (the app fetches them on the next library render). */
+export const BACKUP_SCHEMA_VERSION = 11;
 /** Files larger than this are rejected before they are parsed. */
 export const MAX_BACKUP_BYTES = 20 * 1024 * 1024;
 /** Total row cap across all tables in one backup. */
@@ -207,7 +211,9 @@ type Kind =
   /** How an alias got here: the resolver, the user, or an unresolved choice. */
   | 'aliasVerdict'
   /** who placed a title on a shelf: the user or auto bookshelves. */
-  | 'shelfOrigin';
+  | 'shelfOrigin'
+  /** which AniList title language the app shows. */
+  | 'titleLanguage';
 
 const ROW_SPECS: Record<TableName, Record<string, Kind>> = {
   bookshelves: { id: 'int', name: 'nonemptyString', position: 'int', auto: 'bool01' },
@@ -246,7 +252,14 @@ const ROW_SPECS: Record<TableName, Record<string, Kind>> = {
     /** hidden from Continue watching at this time (epoch ms, 0 = shown). */
     cw_hidden_at: 'int',
     /** (schema 9): 'anime' or 'manga'. */
-    media: 'nonemptyString'
+    media: 'nonemptyString',
+    /** (schema 11): the AniList title variants for the title-language
+     *   option, or null when never fetched (or AniList had no variant). */
+    title_romaji: 'stringOrNull',
+    title_english: 'stringOrNull',
+    title_native: 'stringOrNull',
+    /** When the variants were fetched (epoch ms), null = never. */
+    title_variants_at: 'intOrNull'
   },
   library_bookshelves: { library_id: 'int', bookshelf_id: 'int', origin: 'shelfOrigin' },
   episode_progress: {
@@ -371,6 +384,7 @@ const SETTING_SPECS: Record<string, Kind> = {
   mangaLanguages: 'stringArray',
   mangaAdult: 'bool',
   anilistAdult: 'bool',
+  titleLanguage: 'titleLanguage',
   anilistAutoSync: 'bool',
   autoShelvesAnime: 'bool',
   autoShelvesManga: 'bool',
@@ -438,6 +452,10 @@ function matchesKind(v: unknown, kind: Kind): boolean {
       return v === 'auto' || v === 'user' || v === 'ambiguous';
     case 'shelfOrigin':
       return v === 'auto' || v === 'user';
+    case 'titleLanguage':
+      // The three choices of the title-language option; anything
+      // else would leave the app without a language to show.
+      return v === 'romaji' || v === 'english' || v === 'native';
     case 'themeMode':
       return (THEME_MODES as string[]).includes(typeof v === 'string' ? v : '');
   }
@@ -588,6 +606,16 @@ export function validateBackup(value: unknown): BackupValidation {
       if (schemaVersion < 7 && t === 'library') {
         // Files from before an earlier version hid nothing from Continue watching.
         if (!('cw_hidden_at' in r)) r.cw_hidden_at = 0;
+      }
+      if (schemaVersion < 11 && t === 'library') {
+        // (schema 11): the title-language option. A file from before it
+        // carries no AniList title variants — the app fetches them on the
+        // next library render (migration 33), so null is the honest value
+        // here, never a guess at what AniList holds.
+        if (!('title_romaji' in r)) r.title_romaji = null;
+        if (!('title_english' in r)) r.title_english = null;
+        if (!('title_native' in r)) r.title_native = null;
+        if (!('title_variants_at' in r)) r.title_variants_at = null;
       }
       if (t === 'library') {
         // Files from before an earlier version hold anime only.
@@ -914,8 +942,9 @@ function mergeInto(d: Database, file: BackupFile, inserted: BackupCounts): void 
        last_watched_at, added_at, known_episode_count, known_episode_checked_at,
        mal_id, score, notes, started_at, finished_at, favorite,
        last_notified_episode, anilist_id, title_resolved_at,
-       last_source_id, last_anime_id, cw_hidden_at, media)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+       last_source_id, last_anime_id, cw_hidden_at, media,
+       title_romaji, title_english, title_native, title_variants_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
      ON CONFLICT(source_id, anime_id) DO NOTHING`
   );
   for (const r of file.data.library) {
@@ -936,7 +965,14 @@ function mergeInto(d: Database, file: BackupFile, inserted: BackupCounts): void 
       r.last_source_id,
       r.last_anime_id,
       Number(r.cw_hidden_at ?? 0),
-      r.media === 'manga' ? 'manga' : 'anime'
+      r.media === 'manga' ? 'manga' : 'anime',
+      // (schema 11): the title-language variants. A file from before the
+      // option carries nulls (the validator normalizes them); the app
+      // re-fetches what is missing on the next library render.
+      r.title_romaji ?? null,
+      r.title_english ?? null,
+      r.title_native ?? null,
+      r.title_variants_at ?? null
     );
     const got = libSel.get(r.source_id as string, r.anime_id as string) as {
       id: number;

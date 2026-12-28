@@ -60,8 +60,13 @@ import {
   mediaToTopEntry,
   relationsToEntries,
   recommendationsToEntries,
+  titleLanguage,
   trailerToUrl
 } from './normalize';
+import {
+  sanitizeTitleLanguage,
+  type TitleLanguage
+} from '../../shared/title-language';
 import type { AnilistAiringSchedule, AnilistMedia, AnilistPage } from './types';
 
 /** AniList accepts perPage up to 50; lists use 25 (one screen) like the MAL path. */
@@ -90,7 +95,12 @@ const GENRES_TTL_MS = 60 * 60 * 1000;
 export const RANDOM_ID_CEILING = 220_000;
 export const RANDOM_MAX_ATTEMPTS = 5;
 
-let scheduleCache: { at: number; entries: ScheduleEntry[] } | null = null;
+let scheduleCache: {
+  at: number;
+  /** the language these entries were normalised under */
+  lang: TitleLanguage;
+  entries: ScheduleEntry[];
+} | null = null;
 let genresCache: { at: number; entries: GenreEntry[] } | null = null;
 
 /** Drop in-memory discovery caches (Settings "Clear cache" + tests). */
@@ -103,21 +113,41 @@ export function clearAnilistDiscoverCache(): void {
 // cache keys (v3: = AniList-shaped payloads; see file header)
 // ---------------------------------------------------------------------------
 
-export function seasonCacheKey(): string {
-  return 'v3:season';
+/**
+ * The title-language choice is part of every key that can hold a title:
+ * a row normalised under one language must never be served under
+ * another. The chains in core/anilist/normalize.ts all end in the same
+ * fallback order, but a cached page is a finished answer — re-deriving it
+ * under a new language means asking again.
+ */
+function langSeg(lang?: TitleLanguage): string {
+  return sanitizeTitleLanguage(lang ?? titleLanguage());
 }
-export function scheduleCacheKey(): string {
-  return 'v3:schedule';
+
+export function seasonCacheKey(lang?: TitleLanguage): string {
+  return `v3:season:${langSeg(lang)}`;
 }
-export function topCacheKey(kind: TopKind, page: number): string {
-  return `v3:top:${kind}:${normPage(page)}`;
+export function scheduleCacheKey(lang?: TitleLanguage): string {
+  return `v3:schedule:${langSeg(lang)}`;
 }
+export function topCacheKey(
+  kind: TopKind,
+  page: number,
+  lang?: TitleLanguage
+): string {
+  return `v3:top:${kind}:${langSeg(lang)}:${normPage(page)}`;
+}
+/** Genre NAMES carry no titles, so this key has no language segment. */
 export function genresCacheKey(): string {
   return 'v3:genres';
 }
 /** Genre identity on AniList is the name (there is no numeric genre id). */
-export function genreAnimeCacheKey(genre: string, page: number): string {
-  return `v3:genreAnime:${genre}:${normPage(page)}`;
+export function genreAnimeCacheKey(
+  genre: string,
+  page: number,
+  lang?: TitleLanguage
+): string {
+  return `v3:genreAnime:${genre}:${langSeg(lang)}:${normPage(page)}`;
 }
 
 // ---------------------------------------------------------------------------
@@ -262,16 +292,23 @@ export async function fetchScheduleRows(
   return { entries: [...seen.values()], hasNextPage: more };
 }
 
-/** Weekly schedule, cached in memory for one hour (it changes slowly). */
+/** Weekly schedule, cached in memory for one hour (it changes slowly). The
+ *  cache remembers the language it was filled under: switching the setting
+ *  must not serve the other language's words from memory. */
 export async function getSchedule(
   deps: AnilistDeps = {}
 ): Promise<ScheduleEntry[] | null> {
-  if (scheduleCache && Date.now() - scheduleCache.at < SCHEDULE_TTL_MS)
+  const lang = titleLanguage();
+  if (
+    scheduleCache &&
+    scheduleCache.lang === lang &&
+    Date.now() - scheduleCache.at < SCHEDULE_TTL_MS
+  )
     return scheduleCache.entries;
   const one = await fetchScheduleRows(deps);
   if (one === null) return null;
-  scheduleCache = { at: Date.now(), entries: one.entries };
-  malCacheSet(scheduleCacheKey(), { entries: one.entries, via: 'anilist' });
+  scheduleCache = { at: Date.now(), lang, entries: one.entries };
+  malCacheSet(scheduleCacheKey(lang), { entries: one.entries, via: 'anilist' });
   return one.entries;
 }
 
@@ -487,17 +524,21 @@ function idSpace(ref: MediaRef): string | null {
 /** The Details pane shows eight recommendations, in AniList rating order. */
 export const MAX_RECOMMENDATIONS = 8;
 
-export function relationsCacheKey(ref: MediaRef): string {
-  return `v4:relations:${idSpace(ref) ?? 'none'}`;
+export function relationsCacheKey(ref: MediaRef, lang?: TitleLanguage): string {
+  return `v4:relations:${langSeg(lang)}:${idSpace(ref) ?? 'none'}`;
 }
-export function recommendationsCacheKey(ref: MediaRef): string {
-  return `v3:recommendations:${idSpace(ref) ?? 'none'}`;
+export function recommendationsCacheKey(
+  ref: MediaRef,
+  lang?: TitleLanguage
+): string {
+  return `v3:recommendations:${langSeg(lang)}:${idSpace(ref) ?? 'none'}`;
 }
+/** A trailer is a url, not a title: no language segment. */
 export function trailerCacheKey(ref: MediaRef): string {
   return `v3:trailer:${idSpace(ref) ?? 'none'}`;
 }
-export function detailCacheKey(ref: MediaRef): string {
-  return `v3:detail:${idSpace(ref) ?? 'none'}`;
+export function detailCacheKey(ref: MediaRef, lang?: TitleLanguage): string {
+  return `v3:detail:${langSeg(lang)}:${idSpace(ref) ?? 'none'}`;
 }
 
 /** Detail sections share the one discover TTL (core/mal/cache.ts) — a row is

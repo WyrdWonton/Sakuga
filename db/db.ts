@@ -85,6 +85,15 @@ export interface LibraryRow {
   tags: string[];
   /** hidden from Continue watching at this time (epoch ms; 0 = not hidden). */
   cw_hidden_at?: number;
+  /** AniList title variants (migration 33) for the title-language option:
+   *  what AniList holds for a matched entry, stored once. Undefined on rows
+   *  that predate the migration and on test-built rows; null once fetched
+   *  with no answer for that language. */
+  title_romaji?: string | null;
+  title_english?: string | null;
+  title_native?: string | null;
+  /** When the variants were fetched (epoch ms); null/undefined = never. */
+  title_variants_at?: number | null;
 }
 
 export interface EpisodeProgress {
@@ -1205,6 +1214,25 @@ export const MIGRATIONS: ReadonlyArray<{
     up: (m) => {
       m.exec(`UPDATE library SET title_resolved_at = NULL;`);
     }
+  },
+  {
+    // The title-language option. A matched library entry can be
+    // shown in any of AniList's title languages; the variants are fetched
+    // once per entry (library:list asks for what is missing) and stored
+    // here, so the choice is a display-time pick and never a second network
+    // round per render. `title_variants_at` stamps "the variants were
+    // fetched": NULL = never (or the fetch failed — retried on a later
+    // render), a number = fetched at that time, even when AniList had no
+    // variant to give (a title with no English is not re-asked every render).
+    // Unmatched entries (anilist_id NULL) keep their own words: there is no
+    // AniList title behind them to translate.
+    version: 33,
+    up: (d) => {
+      d.exec(`ALTER TABLE library ADD COLUMN title_romaji TEXT;`);
+      d.exec(`ALTER TABLE library ADD COLUMN title_english TEXT;`);
+      d.exec(`ALTER TABLE library ADD COLUMN title_native TEXT;`);
+      d.exec(`ALTER TABLE library ADD COLUMN title_variants_at INTEGER;`);
+    }
   }
 ];
 
@@ -1415,6 +1443,11 @@ interface LibraryRowDb {
   title_resolved_at: number | null;
   cw_hidden_at?: number;
   media: LibraryMedia;
+  /** AniList title variants (migration 33), NULL until fetched. */
+  title_romaji: string | null;
+  title_english: string | null;
+  title_native: string | null;
+  title_variants_at: number | null;
 }
 
 /** Separator used by group_concat for tag names (record separator, not user text). */
@@ -3300,6 +3333,52 @@ export function titleResolvedAt(libraryId: number): number | null {
     .prepare('SELECT title_resolved_at FROM library l WHERE id = ?')
     .get(libraryId) as { title_resolved_at: number | null } | undefined;
   return row ? (row.title_resolved_at as number | null) : null;
+}
+
+/**
+ * Matched entries of one medium whose AniList title variants were never
+ * fetched (migration 33 backfill): the ids the title-language option still
+ * needs. Unmatched entries are absent — there is no AniList title behind
+ * them to translate.
+ */
+export function libraryVariantCandidates(
+  media: LibraryMedia
+): Array<{ libraryId: number; anilistId: number }> {
+  return d()
+    .prepare(
+      `SELECT id AS libraryId, anilist_id AS anilistId
+       FROM library
+       WHERE media = ? AND anilist_id IS NOT NULL AND title_variants_at IS NULL`
+    )
+    .all(media) as Array<{ libraryId: number; anilistId: number }>;
+}
+
+/**
+ * Store the AniList title variants for one entry (migration 33). `variants`
+ * null stamps "asked, nothing there" (the id is gone or adult-hidden) so the
+ * entry is not re-asked on every render; the stored words keep showing.
+ */
+export function storeTitleVariants(
+  libraryId: number,
+  variants: {
+    romaji: string | null;
+    english: string | null;
+    native: string | null;
+  } | null
+): void {
+  d()
+    .prepare(
+      `UPDATE library
+       SET title_romaji = ?, title_english = ?, title_native = ?, title_variants_at = ?
+       WHERE id = ?`
+    )
+    .run(
+      variants?.romaji ?? null,
+      variants?.english ?? null,
+      variants?.native ?? null,
+      Date.now(),
+      libraryId
+    );
 }
 
 /** Entries with no AniList identity — the honest "unmatched" list. */

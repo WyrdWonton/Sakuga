@@ -22,6 +22,12 @@ entry, and progress is kept by episode number, so changing source keeps your pla
 Sources appear under **Where to watch** as each one answers, so a slow site does not hold up
 the others.
 
+AniList titles can appear in the language you prefer. **Title language** under Settings →
+Anime data chooses **Romaji** (romanized Japanese, the default), **English** or the **native**
+title; it covers the Search grid, Discover, title pages and the library. Source names — the
+Browse rows and source pages — keep the source's own words, and a title AniList has no variant
+for in your chosen language keeps its own.
+
 ### Filler episodes
 
 For shows listed on [animefillerlist.com](https://www.animefillerlist.com/shows), filler

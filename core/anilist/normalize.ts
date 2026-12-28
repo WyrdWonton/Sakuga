@@ -19,6 +19,11 @@ import type {
   TopAnimeEntry
 } from '../../shared/ipc';
 import type { AnimeMeta } from '../../shared/mal';
+import {
+  pickTitle,
+  sanitizeTitleLanguage,
+  type TitleLanguage
+} from '../../shared/title-language';
 import type {
   AnilistAiringSchedule,
   AnilistMedia,
@@ -59,34 +64,56 @@ const RELATION_LABEL: Record<string, string> = {
   OTHER: 'Other'
 };
 
-function titleOf(t: AnilistTitle | null | undefined): string {
-  if (!t) return '';
-  for (const key of ['romaji', 'english', 'native'] as const) {
-    const v = typeof t[key] === 'string' ? (t[key] as string).trim() : '';
-    if (v) return v;
-  }
-  return '';
+/**
+ * The title-language choice (Settings > Anime data > Title language), held
+ * here because every AniList surface normalises through this file. Set once
+ * at startup and after every settings save (core/ipc.ts); the default keeps
+ * today's behaviour — romaji first, english, then native.
+ */
+let titleLanguagePref: TitleLanguage = 'romaji';
+
+export function setTitleLanguagePref(lang: unknown): void {
+  titleLanguagePref = sanitizeTitleLanguage(lang);
 }
 
-/** Secondary names used by the matcher (English/native titles + synonyms). */
+export function titleLanguage(): TitleLanguage {
+  return titleLanguagePref;
+}
+
+function titleOf(t: AnilistTitle | null | undefined): string {
+  // The pref chains (shared/title-language.ts) all end in the old
+  // romaji → english → native order, so the default is byte-identical to
+  // the loop this replaced.
+  return pickTitle(t, titleLanguagePref);
+}
+
+/**
+ * The names the matcher compares a source row against: every title AniList
+ * carries (romaji, english, native) plus the synonyms, deduped.
+ *
+ * This is deliberately LANGUAGE-INDEPENDENT: the title-language setting
+ * decides which title is DISPLAYED (titleOf), and a matcher that only saw
+ * the displayed one would stop recognising rows named in another language —
+ * a source row named in romaji must still match an entry shown in english,
+ * and vice versa. Consumers that SHOW these names drop the one already
+ * shown (the title page's AKA list filters the displayed title out).
+ */
 export function altTitlesAnilist(m: {
   title?: AnilistTitle | null;
   synonyms?: string[] | null;
 }): string[] {
-  const main = titleOf(m.title);
-  const seen = new Set<string>([main.toLowerCase()]);
   const out: string[] = [];
-  const raw = [
-    m.title?.english ?? '',
-    m.title?.native ?? '',
-    ...(Array.isArray(m.synonyms) ? m.synonyms : [])
-  ];
-  for (const s of raw) {
+  const seen = new Set<string>();
+  const push = (s: unknown): void => {
     const v = typeof s === 'string' ? s.trim() : '';
-    if (!v || seen.has(v.toLowerCase())) continue;
+    if (!v || seen.has(v.toLowerCase())) return;
     seen.add(v.toLowerCase());
     out.push(v);
-  }
+  };
+  push(m.title?.romaji);
+  push(m.title?.english);
+  push(m.title?.native);
+  if (Array.isArray(m.synonyms)) for (const s of m.synonyms) push(s);
   return out;
 }
 

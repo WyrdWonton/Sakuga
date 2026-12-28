@@ -637,6 +637,19 @@ function startApp(): void {
   // the manga image cache - apart from the anime covers. With
   // auto-clear on (the default) the oldest images go once it passes its cap,
   // trimmed to 85 % so a full cache does not evict on every page.
+  // Cover CDN hosts that manga sources declare as needing a Referer (MangaK's
+  // rx.resmk.org). Chapter page images rotate across CDN hosts and carry the
+  // Referer per image instead (MangaPage.headers); this map is for the stable,
+  // declared hosts (covers).
+  const mangaImageReferers: Array<{ host: string; referer: string }> = [];
+  for (const m of report.manga) {
+    const ir = m.metadata.imageReferer;
+    if (ir && typeof ir.referer === 'string' && Array.isArray(ir.hosts)) {
+      for (const h of ir.hosts) {
+        if (typeof h === 'string' && h) mangaImageReferers.push({ host: h.toLowerCase(), referer: ir.referer });
+      }
+    }
+  }
   const mangaCache = new CoverCache({
     dir: path.join(dataDirPath, 'cache', 'manga'),
     fetchImpl: net.fetch,
@@ -644,6 +657,17 @@ function startApp(): void {
     evictTo: 0.85,
     manifestDebounceMs: 800,
     userAgent: `Sakuga/${app.getVersion()} (desktop anime and manga app)`,
+    refererFor: (url) => {
+      if (mangaImageReferers.length === 0) return undefined;
+      let host = '';
+      try {
+        host = new URL(url).hostname.toLowerCase();
+      } catch {
+        return undefined;
+      }
+      for (const r of mangaImageReferers) if (r.host === host) return r.referer;
+      return undefined;
+    },
     capBytes: () => {
       const s = loadSettings(dataDirPath);
       return s.mangaCacheAutoClear === false

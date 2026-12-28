@@ -21,7 +21,7 @@ import {
   setMangaChapterRead
 } from '../db/manga';
 import { loadSettings } from './settings';
-import { toEntryInfo, type AppContext } from './ipc';
+import { toEntryInfo, backfillVariantsForList, type AppContext } from './ipc';
 import type { LoadedMangaExtension } from './extensions/loader';
 import { readUserRegistry } from './extensions/user-extensions';
 import { findMangaRows } from './manga-find';
@@ -42,10 +42,14 @@ function str(v: unknown, name: string): string {
   return v;
 }
 
-function img(ctx: AppContext, url: string, key?: string): string {
+function img(ctx: AppContext, url: string, key?: string, headers?: Record<string, string>): string {
   if (!url) return '';
   if (!/^https?:\/\//i.test(url)) return url;
-  return ctx.mangaCache ? ctx.mangaCache.urlFor(url, key) : url;
+  if (!ctx.mangaCache) return url;
+  // a source whose images require a Referer (MangaK) states it per page; the
+  // cache sends it when it fetches, exactly as the downloader already does.
+  const referer = headers?.Referer ?? headers?.referer;
+  return ctx.mangaCache.urlFor(url, key, typeof referer === 'string' && referer ? referer : undefined);
 }
 
 const posInt = (v: unknown): number | null => (Number.isInteger(Number(v)) && Number(v) > 0 ? Number(v) : null);
@@ -141,12 +145,17 @@ export function registerMangaIpc(ctx: AppContext): void {
     const ext = source(ctx, sourceId);
     const r = await ext.getPages(str(chapterId, 'chapter id'), prefsOf(ctx));
     if (isExtensionError(r)) throw new Error(r.message);
-    return r.pages.map((p) => ({ src: img(ctx, p.url, p.key) }));
+    return r.pages.map((p) => ({ src: img(ctx, p.url, p.key, p.headers) }));
   });
 
-  ipcMain.handle('manga:library:get', (_e, sourceId: unknown, mangaId: unknown) => {
+  ipcMain.handle('manga:library:get', async (_e, sourceId: unknown, mangaId: unknown) => {
     const r = getMangaEntry(str(sourceId, 'source'), str(mangaId, 'manga id'));
-    return r ? toEntryInfo(r) : null;
+    if (!r) return null;
+    // matched manga entries get their AniList title variants once (the
+    // title-language setting), like the anime library handlers.
+    if (r.anilist_id !== null && r.title_variants_at === null)
+      await backfillVariantsForList(ctx, 'manga');
+    return toEntryInfo(r);
   });
 
   // One entry per AniList title: adding a second source's row joins the entry.

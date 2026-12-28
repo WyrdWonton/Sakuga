@@ -79,7 +79,9 @@ test('page arguments are normalised into the key, so junk pages cannot fork the 
   assert.equal(topCacheKey('popular', 0), topCacheKey('popular', 1));
   assert.equal(topCacheKey('popular', -1), topCacheKey('popular', 1));
   assert.equal(genreAnimeCacheKey('Action', 0), genreAnimeCacheKey('Action', 1));
-  assert.equal(topCacheKey('popular', 3), 'v3:top:popular:3');
+  // the title-language segment sits between the kind and the page;
+  // the default pref keeps it 'romaji'.
+  assert.equal(topCacheKey('popular', 3), 'v3:top:popular:romaji:3');
 });
 
 test('a legacy row is never served as an AniList row', async () => {

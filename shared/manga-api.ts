@@ -70,6 +70,14 @@ export interface MangaMetadata {
   version: string;
   baseUrl: string;
   type: 'manga';
+  /**
+   * Images this source serves from hosts OUTSIDE its baseUrl that require a
+   * Referer header — typically a cover CDN on an unrelated domain (MangaK's
+   * rx.resmk.org). The app fetches images on `hosts` with this `referer`.
+   * Chapter page images instead carry the Referer per image via
+   * MangaPage.headers, because their CDN hosts rotate and cannot be listed.
+   */
+  imageReferer?: { referer: string; hosts: string[] };
 }
 
 /** The raw module shape a manga extension exports. */

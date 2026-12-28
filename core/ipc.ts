@@ -104,6 +104,9 @@ import {
   sanitizeRemoteExtraHosts
 } from '../shared/remote';
 import { loadSettings, saveSettings } from './settings';
+import { setTitleLanguagePref, titleLanguage } from './anilist/normalize';
+import { backfillLibraryVariants } from './anilist/variants';
+import { sanitizeTitleLanguage } from '../shared/title-language';
 import { runSelfTest, type SelfTestDeps } from './remote/selftest';
 import type { SelfTestResult } from '../shared/selftest';
 import { testMalConnection } from './mal';
@@ -151,6 +154,7 @@ import {
   setAnimeOpening,
   listBookshelves,
   listLibrary,
+  libraryVariantCandidates,
   isLibraryMedia,
   type LibraryMedia,
   markUpToWatched,
@@ -479,6 +483,10 @@ export function installSnapshot(
 }
 
 export function registerIpc(ctx: AppContext): void {
+  // The title-language choice is read once here and after every
+  // settings save: every AniList surface normalises through
+  // core/anilist/normalize.ts, which holds the choice in one place.
+  setTitleLanguagePref(loadSettings(ctx.dataDirPath).titleLanguage);
   // automatic AniList sync listens to the calls that change an entry.
   const autoSync = createAutoSync({
     dataDir: ctx.dataDirPath,
@@ -1267,6 +1275,7 @@ export function registerIpc(ctx: AppContext): void {
       mangaLanguages: sanitizeMangaPrefs({ languages: settings.mangaLanguages }).languages,
       mangaAdult: settings.mangaAdult === true,
       anilistAdult: settings.anilistAdult === true,
+      titleLanguage: sanitizeTitleLanguage(settings.titleLanguage),
       anilistAutoSync: settings.anilistAutoSync === true,
       autoShelvesAnime: settings.autoShelvesAnime === true,
       autoShelvesManga: settings.autoShelvesManga === true,
@@ -1323,6 +1332,9 @@ export function registerIpc(ctx: AppContext): void {
     saveSettings(ctx.dataDirPath, clean);
     // the adult-titles choice takes effect on the next request.
     setAdultAllowed({ anime: clean.anilistAdult === true, manga: clean.mangaAdult === true });
+    // the title-language choice takes effect on the next request
+    // too: every AniList surface normalises through core/anilist/normalize.ts.
+    setTitleLanguagePref(clean.titleLanguage);
     // Main-process reactions (tray) run after the save.
     ctx.onSettingsSaved?.(clean);
     ctx.applyProtectionSettings?.(clean);
@@ -2175,14 +2187,31 @@ export function registerIpc(ctx: AppContext): void {
 
   ipcMain.handle(
     'library:list',
-    (_e, bookshelfId: number | null, media?: unknown): LibraryEntryInfo[] =>
-      listLibrary(bookshelfId, isLibraryMedia(media) ? media : 'anime').map(toEntryInfo)
+    async (
+      _e,
+      bookshelfId: number | null,
+      media?: unknown
+    ): Promise<LibraryEntryInfo[]> => {
+      const m = isLibraryMedia(media) ? media : 'anime';
+      // matched entries get their AniList title variants once (the
+      // title-language setting); the wait is bounded so a slow or
+      // unreachable AniList cannot hold the library open.
+      await backfillVariantsForList(ctx, m);
+      return listLibrary(bookshelfId, m).map(toEntryInfo);
+    }
   );
   ipcMain.handle(
     'library:get',
-    (_e, sourceId: string, animeId: string): LibraryEntryInfo | null => {
+    async (
+      _e,
+      sourceId: string,
+      animeId: string
+    ): Promise<LibraryEntryInfo | null> => {
       const row = getLibraryEntry(sourceId, animeId);
-      return row ? toEntryInfo(row) : null;
+      if (row === null) return null;
+      if (row.anilist_id !== null && row.title_variants_at === null)
+        await backfillVariantsForList(ctx, row.media);
+      return toEntryInfo(row);
     }
   );
   // a source page's "Title page": the AniList title this source row is. The
@@ -2687,23 +2716,56 @@ export function isMangaImageHost(ctx: AppContext, url: string): boolean {
   }
   if (!host) return false;
   const site = siteOf(host);
+  const lower = host.toLowerCase();
   for (const m of ctx.mangaLoaded) {
     try {
       if (siteOf(new URL(m.metadata.baseUrl).hostname) === site) return true;
     } catch {
       /* a source without a usable baseUrl names no site */
     }
+    // a host a source declares as needing its Referer (a cover CDN) is that
+    // source's image host: route it to the manga cache, which sends the referer.
+    const ir = m.metadata.imageReferer;
+    if (ir && Array.isArray(ir.hosts) && ir.hosts.some((h) => typeof h === 'string' && h.toLowerCase() === lower)) {
+      return true;
+    }
   }
   return false;
 }
 
 export function toEntryInfo(r: LibraryRow): LibraryEntryInfo {
+  // The title-language option: a matched entry shows the AniList
+  // variant for the current setting when its variants were fetched (the
+  // library:list/get handlers backfill them, migration 33); anything else —
+  // an unmatched row, a fetch that has not answered yet, a language AniList
+  // has no variant for — shows the stored words, exactly as before.
+  const lang = titleLanguage();
+  const stored = r.title;
+  const variant =
+    lang === 'english'
+      ? r.title_english
+      : lang === 'native'
+        ? r.title_native
+        : null;
+  const title =
+    typeof variant === 'string' && variant.trim() !== '' ? variant.trim() : stored;
+  // Every name the entry answers to, so the library's Search box finds it in
+  // any language it could be shown in (shared/library-filter.ts).
+  const searchTitles: string[] = [];
+  const seen = new Set<string>();
+  for (const name of [stored, r.title_romaji, r.title_english, r.title_native]) {
+    const s = typeof name === 'string' ? name.trim() : '';
+    if (s === '' || seen.has(s.toLowerCase())) continue;
+    seen.add(s.toLowerCase());
+    searchTitles.push(s);
+  }
   return {
     id: r.id,
     media: r.media === 'manga' ? 'manga' : 'anime',
     sourceId: r.source_id,
     animeId: r.anime_id,
-    title: r.title,
+    title,
+    searchTitles,
     cover: r.cover,
     bookshelfIds: r.bookshelf_ids,
     status: r.status,
@@ -2744,6 +2806,52 @@ export function toEntryInfo(r: LibraryRow): LibraryEntryInfo {
         .filter((a) => a.sourceId !== r.source_id || a.animeId !== r.anime_id)
     ]
   };
+}
+
+/**
+ * Title-language backfill: the matched entries of one medium whose
+ * AniList title variants were never fetched (migration 33), asked for in one
+ * pass. Called from the library handlers before they convert rows, so a
+ * language switch shows the new words on the next render instead of a
+ * second network round per card.
+ *
+ * Best-effort by contract: one pass per medium runs at a time (a second call
+ * while one is in flight returns at once — the rows it fills are picked up by
+ * the render after), and the caller waits only VARIANT_BACKFILL_WAIT_MS for
+ * it. AniList down or slow leaves the rows exactly as they were (the stored
+ * words show) and the pass runs again on a later render, because a failed
+ * batch stamps nothing (core/anilist/variants.ts).
+ */
+const variantBackfillsInFlight = new Set<LibraryMedia>();
+export const VARIANT_BACKFILL_WAIT_MS = 3500;
+
+export async function backfillVariantsForList(
+  ctx: AppContext,
+  media: LibraryMedia
+): Promise<void> {
+  if (variantBackfillsInFlight.has(media)) return;
+  if (libraryVariantCandidates(media).length === 0) return;
+  variantBackfillsInFlight.add(media);
+  const run = backfillLibraryVariants(media)
+    .then((r) => {
+      ctx.logger.info('title-language', 'library title variants backfilled', {
+        media,
+        ...r
+      });
+    })
+    .catch((e: unknown) => {
+      ctx.logger.warn('title-language', 'library title variants backfill failed', {
+        media,
+        error: e instanceof Error ? e.message : String(e)
+      });
+    })
+    .finally(() => {
+      variantBackfillsInFlight.delete(media);
+    });
+  await Promise.race([
+    run,
+    new Promise((resolve) => setTimeout(resolve, VARIANT_BACKFILL_WAIT_MS))
+  ]);
 }
 
 /** The row itself, as an alias. `db/db.ts` records this row in `source_map`

@@ -133,7 +133,7 @@ export class CoverCache {
    * returned URL is stable for the URL (sha256), so repeated renders
    * reuse the same file.
    */
-  urlFor(url: string, stableKey?: string): string {
+  urlFor(url: string, stableKey?: string, referer?: string): string {
     // a link that expires (MangaDex page links) is cached under a
     // stable key; the manifest keeps the newest link for a later refetch.
     const key = coverKey(stableKey ?? url);
@@ -145,7 +145,7 @@ export class CoverCache {
         this.saveManifest();
       }
     }
-    if (!fs.existsSync(this.filePath(key))) this.ensureFetch(url, key);
+    if (!fs.existsSync(this.filePath(key))) this.ensureFetch(url, key, referer);
     return `${this.scheme}://${key}`;
   }
 
@@ -287,7 +287,7 @@ export class CoverCache {
     return Math.min(SERVE_MAX_WAIT_MS, waves * SERVE_TIMEOUT_MS);
   }
 
-  private ensureFetch(url: string, key: string): void {
+  private ensureFetch(url: string, key: string, referer?: string): void {
     // the manifest entry is registered BEFORE the fetch
     // starts. `urlFor` returns the protocol URL synchronously and the protocol
     // handler calls `serve(hash)` right away; with the entry written only AFTER
@@ -300,7 +300,7 @@ export class CoverCache {
     if (!this.manifest[key]) {
       this.manifest[key] = {
         url,
-        referer: this.refererFor?.(url),
+        referer: referer ?? this.refererFor?.(url),
         type: guessContentType(url)
       };
       this.saveManifest();

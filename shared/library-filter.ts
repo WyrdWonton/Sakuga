@@ -197,7 +197,11 @@ export function filterLibrary(
 ): LibraryEntryInfo[] {
   const q = view.search.trim().toLowerCase();
   return entries.filter((e) => {
-    if (q && !e.title.toLowerCase().includes(q)) return false;
+    // The search box matches the shown title AND every name the entry
+    // answers to (searchTitles: stored words + the AniList variants), so a
+    // row is findable in any language the title-language setting could show
+    // it in.
+    if (q && !entryMatchesSearch(e, q)) return false;
     if (view.statuses.length > 0 && !view.statuses.includes(e.status))
       return false;
     if (view.bookshelf === 'none') {
@@ -215,6 +219,15 @@ export function filterLibrary(
     if (view.favoritesOnly && !e.favorite) return false;
     return true;
   });
+}
+
+/** The shown title, or any recorded name of the entry: a row must be
+ *  findable in every language it could be shown in, not only the one the
+ *  setting happens to display. */
+function entryMatchesSearch(e: LibraryEntryInfo, q: string): boolean {
+  if (String(e.title ?? '').toLowerCase().includes(q)) return true;
+  const extra = Array.isArray(e.searchTitles) ? e.searchTitles : [];
+  return extra.some((t) => String(t ?? '').toLowerCase().includes(q));
 }
 
 function cmpTitle(a: LibraryEntryInfo, b: LibraryEntryInfo): number {

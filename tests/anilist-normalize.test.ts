@@ -73,12 +73,24 @@ test('alt titles keep the AniList name fields MAL does not carry', () => {
   assert.ok(alt.includes('シュタインズ・ゲート')); // native
   assert.ok(alt.includes('S;G')); // synonym
   assert.ok(alt.includes('命运石之门')); // synonym (CJK)
-  assert.ok(!alt.includes('Steins;Gate'), 'the main title is not an alt title');
+  // The matcher's name set is EVERY title AniList carries, whatever the
+  // display setting shows: a source row named in romaji still matches an
+  // entry shown in english, and vice versa. Consumers that show these
+  // names drop the one already shown (the title page filters it out).
+  assert.ok(alt.includes('Steins;Gate'), 'romaji is in the set too');
   assert.deepEqual(altTitlesAnilist({}), []);
-  // romaji/english/native order: the first non-empty title is the card title
+  // every title field, in romaji → english → native order, then synonyms
   assert.deepEqual(
     altTitlesAnilist({ title: { romaji: 'A', english: 'B', native: 'C' } }),
-    ['B', 'C']
+    ['A', 'B', 'C']
+  );
+  assert.deepEqual(
+    altTitlesAnilist({
+      title: { romaji: 'A', english: 'A', native: '' },
+      synonyms: ['A ', 'B', 'b']
+    }),
+    ['A', 'B'],
+    'deduped case-insensitively, trimmed'
   );
   assert.equal(
     mediaToAnimeMeta({ id: 1, title: { romaji: '', english: 'Eng only', native: '' } }).title,

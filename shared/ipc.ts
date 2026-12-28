@@ -21,6 +21,7 @@ import type { LogEntry } from './log';
 import type { SubDubPref } from './server-pick';
 import type { OpeningRange } from './opening';
 import type { ThemeMode } from './appearance';
+import type { TitleLanguage } from './title-language';
 
 /** What the renderer receives for an installed extension. */
 export interface ExtensionInfo {
@@ -388,6 +389,9 @@ export interface SettingsData {
   /** auto bookshelves by AniList genre, per media (off by default). */
   autoShelvesAnime?: boolean;
   autoShelvesManga?: boolean;
+  /** which AniList title language the app shows. 'romaji' keeps
+   *  today's behaviour; source names (Browse rows) are never touched. */
+  titleLanguage?: TitleLanguage;
   /** downloads (core/downloads/service.ts) */
   downloadFolders?: string[];
   downloadDefaultFolder?: string | null;
@@ -719,7 +723,15 @@ export interface LibraryEntryInfo {
   media?: 'anime' | 'manga';
   sourceId: string;
   animeId: string;
+  /** The title shown for this entry: the stored words, or the AniList
+   *  variant for the current title-language setting when the entry is
+   *  matched and its variants were fetched. Unmatched rows keep
+   *  their own words. */
   title: string;
+  /** Every name this entry answers to (stored words + all fetched AniList
+   *  variants, deduped). The library's Search box matches against this so a
+   *  row is findable in any language it could be shown in. */
+  searchTitles?: string[];
   cover: string;
   bookshelfIds: number[];
   status: LibraryStatus;

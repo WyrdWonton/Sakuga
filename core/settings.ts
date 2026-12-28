@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import type { SettingsData } from '../shared/ipc';
 import { sanitizeThemeMode } from '../shared/appearance';
+import { sanitizeTitleLanguage } from '../shared/title-language';
 
 const DEFAULTS: SettingsData = {
   defaultExtensionId: null,
@@ -62,6 +63,7 @@ const DEFAULTS: SettingsData = {
   mangaAdult: false,
   // AniList adult anime titles (Settings > Anime data)
   anilistAdult: false,
+  titleLanguage: 'romaji',
   // automatic AniList sync (needs the AniList connection)
   anilistAutoSync: false,
   // auto bookshelves by genre (Library), per media
@@ -90,6 +92,9 @@ export function loadSettings(dataDirPath: string): SettingsData {
     // corrupt/hand-edited file must not leave the renderer with a mode it
     // cannot resolve.
     merged.themeMode = sanitizeThemeMode(merged.themeMode);
+    // titleLanguage gets the same treatment: an unknown value falls back to
+    // the default rather than leaving every AniList title untranslated.
+    merged.titleLanguage = sanitizeTitleLanguage(merged.titleLanguage);
     return merged;
   } catch {
     return { ...DEFAULTS };

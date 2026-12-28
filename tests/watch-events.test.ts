@@ -26,9 +26,9 @@ function sleep(ms: number): Promise<void> {
 // added migration 23 (mal_map.anilist_id + id_space);
 // added migration 24 (the title identity: library.anilist_id,
 // source_map, title_progress).
-test('migration 18: watch_events exists and is empty, LATEST_DB_VERSION is 30', () => {
+test('migration 18: watch_events exists and is empty, LATEST_DB_VERSION is 33', () => {
   fresh();
-  assert.equal(db.LATEST_DB_VERSION, 32); // bumped with migration 32
+  assert.equal(db.LATEST_DB_VERSION, 33); // bumped with migration 33 (title variants)
   assert.equal(db.listWatchEvents(10).length, 0);
   finish();
 });

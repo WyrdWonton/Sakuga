@@ -19,8 +19,13 @@ Sakuga ships without sources. The official ones are published in the
 | `animegg` | animegg.org | Anime | Direct MP4, sub and dub |
 | `anikoto` | anikototv.to | Anime | Site players, sub and dub |
 | `reanime` | reanime.to | Anime | Site players, sub and dub |
+| `xanime` | xanime.me | Anime | Server-rendered, direct signed HLS |
+| `anizone` | anizone.to | Anime | Livewire, direct multi-audio HLS |
 | `mangadex` | mangadex.org | Manga | Public API |
 | `atsumaru` | atsu.moe | Manga | |
+| `weebcentral` | weebcentral.com | Manga | 11k+ series, states AniList ids |
+| `kuramanga` | kuramanga.com | Manga | ajax JSON search, referer-free CDN |
+| `mangak` | mangak.io | Manga | JSON API, referer-locked CDN handled |
 
 `extensions/mock` in this repository is an offline test source, loaded only with
 `SAKUGA_ENABLE_MOCK=1`.

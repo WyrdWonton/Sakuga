@@ -37,6 +37,11 @@ import {
   effectiveReduceMotion,
   sanitizeThemeMode
 } from '../../shared/appearance';
+import {
+  TITLE_LANGUAGES,
+  TITLE_LANGUAGE_LABELS,
+  sanitizeTitleLanguage
+} from '../../shared/title-language';
 import { applyThemeMode, watchSystemTheme } from '../theme-mode';
 import {
   WATCHED_THRESHOLD_DEFAULT,
@@ -497,6 +502,15 @@ export function settingsView(root: HTMLElement, params: string[] = []): HTMLElem
     malSec,
     'Show adult titles',
     'Include anime AniList marks as adult (hentai) in search, Discover and title pages. Off by default. Manga has its own switch under Manga.'
+  );
+  // The title-language option: which of AniList's title variants the
+  // app shows. Saved like every other field (the Save button / Ctrl+S); the
+  // main process picks titles with it on the next request.
+  const titleLanguageEl = rowSelect(
+    malSec,
+    'Title language',
+    'Which language AniList titles appear in: Romaji (romanized Japanese, the default), English, or the native title. Covers the Search grid, Discover, title pages and the library. Source names — the Browse rows and source pages — keep the source’s own words, and titles AniList has no variant for keep theirs.',
+    TITLE_LANGUAGES.map((l) => ({ value: l, label: TITLE_LANGUAGE_LABELS[l] }))
   );
 
   const malRow = document.createElement('div');
@@ -2209,6 +2223,7 @@ export function settingsView(root: HTMLElement, params: string[] = []): HTMLElem
       mangaLanguages: [...langBoxes.values()].filter((b) => b.checked).map((b) => b.value),
       mangaAdult: mangaAdultEl.checked,
       anilistAdult: anilistAdultEl.checked,
+      titleLanguage: sanitizeTitleLanguage(titleLanguageEl.value),
       anilistAutoSync: anilistSyncEl.checked,
       readerWidth: Number(readerWidthEl.value),
       readerGap: readerGapEl.checked,
@@ -2572,6 +2587,7 @@ export function settingsView(root: HTMLElement, params: string[] = []): HTMLElem
         for (const [code, b] of langBoxes) b.checked = langs.has(code);
         mangaAdultEl.checked = s.mangaAdult === true;
         anilistAdultEl.checked = s.anilistAdult === true;
+        titleLanguageEl.value = sanitizeTitleLanguage(s.titleLanguage);
         anilistSyncEl.checked = s.anilistAutoSync === true;
         readerWidthEl.value = String(s.readerWidth ?? 900);
         readerGapEl.checked = s.readerGap === true;
